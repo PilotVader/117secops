@@ -11,6 +11,7 @@ Last updated: 11 December 2026 (written by Claude during the hand-over from Sams
 - **Repo:** https://github.com/PilotVader/117secops (public, default branch `main`).
 - **Local copy on Samson's PC:** `C:\Projects\117secops`
 - **Hosting:** Hostinger (Apache). The site is a **static export**: `npm run build` creates the `out/` folder and those files are what Hostinger serves. `.htaccess` in the repo root handles routing.
+- **Sister site:** RialWrites (https://rialwrites.com) is also managed by the Website agent and has its own SITE.md in its own repo. It is also listed on this site as a Build (`content/builds/rialwrites.md`).
 - **Not on Vercel.** Ignore Vercel references in the code; some images are still hosted on Vercel Blob (see section 6).
 
 ## 2. Who Samson is (keep the site in line with this)
@@ -67,7 +68,7 @@ If any step fails, stop and fix it, or tell Samson. Never move to the next step 
 
 - **Today:** there is no automatic deployment in the repo. Assume Samson built the site and uploaded `out/` to Hostinger by hand. Confirm this with him on the first job.
 - **Target (to set up):** merging to `main` should update Hostinger automatically. Preferred: a GitHub Actions workflow that runs `npm ci && npm run build` and uploads `out/` (plus `.htaccess`) to Hostinger over SFTP/FTP. The Hostinger deploy credentials are stored **only as GitHub repository secrets**.
-- **Security rule:** the agent never holds Samson's Hostinger account login or password. Samson creates the FTP/SFTP deploy account in Hostinger and enters it into GitHub secrets himself. GitHub access for the agent is a fine-grained token limited to this repo (and the Real Rights repo), not his whole account.
+- **Security rule:** the agent never holds Samson's Hostinger account login or password. Samson creates the FTP/SFTP deploy account in Hostinger and enters it into GitHub secrets himself. GitHub access for the agent is a fine-grained token limited to this repo (and the RialWrites repo, for rialwrites.com), not his whole account.
 
 ## 6. Open to-do list (in priority order)
 
