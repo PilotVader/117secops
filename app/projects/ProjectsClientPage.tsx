@@ -119,9 +119,9 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
         return tags.includes("cloud")
       }
       if (category === "AI & Builds") {
-        return project.category === "AI & Builds" || project.category === "Agentic Workflows" || project.category === "Software Development"
+        return project.category === "AI & Builds" || project.category === "AI & Agent Systems" || project.category === "Software Development"
       }
-      if (category === "Software Development" || category === "Agentic Workflows") {
+      if (category === "Software Development" || category === "AI & Agent Systems") {
         return project.category === category
       }
       return project.category === category
@@ -200,10 +200,12 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
               <TabsTrigger value="red">Red Team</TabsTrigger>
               <TabsTrigger value="Cloud">Cloud</TabsTrigger>
               <TabsTrigger value="Infrastructure">Infrastructure</TabsTrigger>
+              <TabsTrigger value="Software Development">Software Development</TabsTrigger>
+              <TabsTrigger value="AI & Agent Systems">AI &amp; Agent Systems</TabsTrigger>
             </TabsList>
           </motion.div>
 
-          {["all", "blue", "red", "Cloud", "Infrastructure", "Software Development", "Agentic Workflows"].map((category) => {
+          {["all", "blue", "red", "Cloud", "Infrastructure", "Software Development", "AI & Agent Systems"].map((category) => {
             const isActive = category === activeCategory
             const allCategoryEntries = isActive ? filteredEntries : filterProjects(category)
             const categoryEntries = isActive ? paginatedEntries : allCategoryEntries.slice(0, ITEMS_PER_PAGE)
@@ -347,6 +349,10 @@ function SeriesCard({ seriesName, projects, index, openLightbox, openSeriesModal
         return { color: '#16a34a' } // green-600
       case "cloud":
         return { color: '#7c3aed' } // purple-600
+      case "Software Development":
+        return { color: '#0891b2' } // cyan-600
+      case "AI & Agent Systems":
+        return { color: '#d97706' } // amber-600
       default:
         return { color: '#2563eb' } // blue-600
     }
@@ -358,14 +364,16 @@ function SeriesCard({ seriesName, projects, index, openLightbox, openSeriesModal
     if (normalizedTags.includes("blue team")) teamBadges.push("Blue")
     if (normalizedTags.includes("red team")) teamBadges.push("Red")
     if (normalizedTags.includes("cloud")) teamBadges.push("Cloud")
+    if (normalizedTags.includes("software development")) teamBadges.push("Software Development")
+    if (normalizedTags.includes("ai & agent systems")) teamBadges.push("AI & Agent Systems")
 
-    return teamBadges.length > 0 ? teamBadges : [project.category === "red" ? "Red" : project.category === "Infrastructure" ? "Infra" : "Blue"]
+    return teamBadges.length > 0 ? teamBadges : [project.category === "red" ? "Red" : project.category === "Infrastructure" ? "Infra" : project.category]
   }
 
   const labelToCategory = (label: string) =>
     label === "Red" || label === "Red Team" ? "red" :
       label === "Infra" || label === "Infrastructure" ? "Infrastructure" :
-        label === "Cloud" ? "cloud" : "blue"
+        label === "Cloud" ? "cloud" : label
 
   // Helper to render badges
   const renderBadges = (isMobile: boolean) => {
@@ -408,7 +416,7 @@ function SeriesCard({ seriesName, projects, index, openLightbox, openSeriesModal
             {renderBadges(true)}
           </div>
 
-          <Link href={firstProject.source === "build" ? `/builds/${firstProject.slug}/` : `/projects/${firstProject.slug}/`}>
+          <Link href={`/projects/${firstProject.slug}/`}>
             <Image
               src={firstProject.image || "/images/project-placeholder.svg"}
               alt={firstProject.title}

@@ -25,8 +25,10 @@ export default async function ProjectsPage() {
     date: "2026-12-12",
     author: "Samson Otori",
     client: "117 SecOps",
-    category: build.slug === "rialwrites" ? "Software Development" as const : "Agentic Workflows" as const,
-    tags: [build.slug === "rialwrites" ? "Software Development" : "Agentic Workflows", ...build.techStack],
+    category: build.slug === "rialwrites" ? "Software Development" as const : "AI & Agent Systems" as const,
+    tags: build.slug === "rialwrites"
+      ? ["Software Development", ...build.techStack]
+      : ["AI & Agent Systems", ...build.techStack],
     content: build.content,
     image: build.image,
     technologies: build.techStack,

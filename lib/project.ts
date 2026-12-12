@@ -18,7 +18,7 @@ export interface Project {
   challenge?: string
   solution?: string
   results?: string[]
-  category?: "red" | "blue" | "Infrastructure" | "AI & Builds" | "Software Development" | "Agentic Workflows"
+  category?: "red" | "blue" | "Infrastructure" | "AI & Builds" | "Software Development" | "AI & Agent Systems"
   source?: "project" | "build"
   tags?: string[]
   content: string

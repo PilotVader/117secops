@@ -39,6 +39,10 @@ const getCategoryColor = (category: string) => {
       return { color: '#16a34a' } // green-600
     case "cloud":
       return { color: '#7c3aed' } // purple-600
+    case "Software Development":
+      return { color: '#0891b2' } // cyan-600
+    case "AI & Agent Systems":
+      return { color: '#d97706' } // amber-600
     default:
       return { color: '#2563eb' } // blue-600
   }
@@ -161,6 +165,8 @@ export default function ProjectClientPage({
                 if (normalizedTags.includes("blue team")) teamBadges.push("Blue Team")
                 if (normalizedTags.includes("red team")) teamBadges.push("Red Team")
                 if (normalizedTags.includes("cloud")) teamBadges.push("Cloud")
+                if (normalizedTags.includes("software development")) teamBadges.push("Software Development")
+                if (normalizedTags.includes("ai & agent systems")) teamBadges.push("AI & Agent Systems")
 
                 const labels = teamBadges.length > 0
                   ? teamBadges
@@ -169,11 +175,11 @@ export default function ProjectClientPage({
                         ? "Red Team"
                         : project.category === "Infrastructure"
                           ? "Infrastructure"
-                          : "Blue Team",
+                          : project.category || "Software Development",
                     ]
 
                 const labelToCategory = (label: string) =>
-                  label === "Red Team" ? "red" : label === "Infrastructure" ? "Infrastructure" : label === "Cloud" ? "cloud" : "blue"
+                  label === "Red Team" ? "red" : label === "Infrastructure" ? "Infrastructure" : label === "Cloud" ? "cloud" : label
 
                 return labels.slice(0, 3).map((label) => {
                   const cat = labelToCategory(label)
