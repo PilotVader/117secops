@@ -1,0 +1,130 @@
+# Build the static export and optionally upload it to Hostinger over SSH.
+# Deployment is manual and starts in dry-run mode until the production setup is approved.
+name: Build and deploy to Hostinger
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: list changes without uploading'
+        type: boolean
+        default: true
+      delete_removed:
+        description: 'Delete removed server files (protected files are kept)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build static export
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Check export
+        run: |
+          set -euo pipefail
+          test -f out/index.html
+          if grep -rIlE 'github_pat_|ghp_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY' out; then
+            echo 'Credential-like string found in build output'
+            exit 1
+          fi
+          echo "Files: $(find out -type f | wc -l)"
+
+      - name: Store build
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-out
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Upload to Hostinger
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - name: Get build
+        uses: actions/download-artifact@v4
+        with:
+          name: site-out
+          path: out
+
+      - name: Check deployment settings
+        env:
+          HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          USER_NAME: ${{ secrets.HOSTINGER_SSH_USER }}
+          KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          KNOWN: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+          REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+        run: |
+          missing=0
+          for v in HOST PORT USER_NAME KEY KNOWN REMOTE_PATH; do
+            [ -n "${!v}" ] || { echo "Missing deployment setting: $v"; missing=1; }
+          done
+          exit $missing
+
+      - name: Configure pinned SSH access
+        env:
+          KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          KNOWN: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+      - name: Upload with rsync
+        env:
+          HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          USER_NAME: ${{ secrets.HOSTINGER_SSH_USER }}
+          REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          DELETE_REMOVED: ${{ inputs.delete_removed }}
+        run: |
+          set -euo pipefail
+          case "${REMOTE_PATH%/}" in
+            /*/public_html) ;;
+            *) echo 'Refusing: target must be an absolute public_html path'; exit 1 ;;
+          esac
+          flags=(-rltz --itemize-changes --human-readable --stats
+                 --chmod=D755,F644 --exclude=.htaccess --exclude=.well-known/)
+          [ "$DRY_RUN" = 'true' ] && flags+=(--dry-run) && echo 'DRY RUN: nothing will be uploaded'
+          [ "$DELETE_REMOVED" = 'true' ] && flags+=(--delete) && echo 'Stale files will be deleted'
+          rsync "${flags[@]}" \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o BatchMode=yes" \
+            out/ "$USER_NAME@$HOST:${REMOTE_PATH%/}/"
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$HOME/.ssh/deploy_key"
