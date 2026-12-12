@@ -79,7 +79,7 @@ export default function Footer() {
 
           <div className="mt-8 border-t border-border pt-4">
             <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} 117 SecOps
+              &copy; {new Date().getFullYear()} 117SecOps
             </p>
           </div>
         </div>
