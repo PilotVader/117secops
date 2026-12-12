@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <div className="flex items-center gap-3">
-                <div className="relative h-10 w-10 shrink-0">
+                <div className="relative hidden h-10 w-10 shrink-0 sm:block">
                   <Image
                     src="/images/117-corporation.png"
                     alt="117 SecOps logo"
@@ -18,37 +18,37 @@ export default function Footer() {
                     className="object-contain"
                   />
                 </div>
-                <p className="text-lg font-semibold text-foreground">Samson&apos;s Portfolio</p>
+                <p className="text-xl font-semibold text-foreground sm:text-lg">Samson&apos;s Portfolio</p>
               </div>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              <p className="mt-3 text-base leading-6 text-muted-foreground sm:mt-2 sm:text-sm">
                 Cybersecurity professional building, breaking, and securing digital systems.
               </p>
             </div>
 
             <nav aria-label="Footer navigation" className="lg:pt-2">
-              <ul className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:justify-center">
+              <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-base sm:gap-x-7 sm:text-sm lg:justify-center">
               <li>
-                <Link href="/" className="text-sm text-muted-foreground hover:text-primary">
+                <Link href="/" className="text-muted-foreground hover:text-primary">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="text-sm text-muted-foreground hover:text-primary">
+                <Link href="/blog" className="text-muted-foreground hover:text-primary">
                   Blog
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="text-sm text-muted-foreground hover:text-primary">
+                <Link href="/projects" className="text-muted-foreground hover:text-primary">
                   Projects
                 </Link>
               </li>
               <li>
-                <Link href="/certifications" className="text-sm text-muted-foreground hover:text-primary">
+                <Link href="/certifications" className="text-muted-foreground hover:text-primary">
                   Certifications
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-sm text-muted-foreground hover:text-primary">
+                <Link href="/about" className="text-muted-foreground hover:text-primary">
                   About
                 </Link>
               </li>
@@ -77,7 +77,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-border pt-4">
+          <div className="mt-10 border-t-0 pt-0 text-center md:border-t md:border-border md:pt-4 md:text-left">
             <p className="text-sm text-muted-foreground">
               &copy; {new Date().getFullYear()} 117SecOps
             </p>

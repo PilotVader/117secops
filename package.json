@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/generate-project-data.js && node scripts/generate-blog-data.js && node scripts/generate-builds-data.js",
+    "predev": "node scripts/generate-project-data.js --include-drafts && node scripts/generate-blog-data.js --include-drafts && node scripts/generate-builds-data.js --include-drafts && node scripts/generate-terminal-index.js --include-drafts",
+    "prebuild": "node scripts/generate-project-data.js && node scripts/generate-blog-data.js && node scripts/generate-builds-data.js && node scripts/generate-terminal-index.js",
+    "test:terminal": "node --experimental-strip-types --no-warnings scripts/test-terminal.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

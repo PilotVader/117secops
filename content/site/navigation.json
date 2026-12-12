@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "name": "Home", "href": "/" },
+    { "name": "Blog", "href": "/blog" },
+    { "name": "Projects", "href": "/projects" },
+    { "name": "Certifications", "href": "/certifications" },
+    { "name": "About", "href": "/about" }
+  ]
+}

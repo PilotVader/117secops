@@ -22,13 +22,12 @@ export default async function ProjectsPage() {
     slug: build.slug,
     title: build.title,
     description: build.summary,
-    date: "2026-12-12",
+    // date and category come from scripts/generate-builds-data.js (shared with Terminal Mode)
+    date: build.date,
     author: "Samson Otori",
     client: "117 SecOps",
-    category: build.slug === "rialwrites" ? "Software Development" as const : "AI & Agent Systems" as const,
-    tags: build.slug === "rialwrites"
-      ? ["Software Development", ...build.techStack]
-      : ["AI & Agent Systems", ...build.techStack],
+    category: build.category as "Software Development" | "AI & Agent Systems",
+    tags: [build.category, ...build.techStack],
     content: build.content,
     image: build.image,
     technologies: build.techStack,

@@ -1,0 +1,2021 @@
+{
+  "version": 1,
+  "drafts": false,
+  "user": {
+    "name": "user"
+  },
+  "pages": [
+    {
+      "name": "Home",
+      "slug": "home",
+      "route": "/"
+    },
+    {
+      "name": "Blog",
+      "slug": "blog",
+      "route": "/blog/"
+    },
+    {
+      "name": "Projects",
+      "slug": "projects",
+      "route": "/projects/"
+    },
+    {
+      "name": "Certifications",
+      "slug": "certifications",
+      "route": "/certifications/"
+    },
+    {
+      "name": "About",
+      "slug": "about",
+      "route": "/about/"
+    }
+  ],
+  "folders": {
+    "projects": [
+      {
+        "name": "blue-team",
+        "label": "Blue Team",
+        "count": 57,
+        "cards": 23
+      },
+      {
+        "name": "cloud",
+        "label": "Cloud",
+        "count": 17,
+        "cards": 16
+      },
+      {
+        "name": "infrastructure",
+        "label": "Infrastructure",
+        "count": 3,
+        "cards": 3
+      },
+      {
+        "name": "red-team",
+        "label": "Red Team",
+        "count": 2,
+        "cards": 2
+      },
+      {
+        "name": "software-development",
+        "label": "Software Development",
+        "count": 1,
+        "cards": 1
+      }
+    ],
+    "blog": [
+      {
+        "name": "insights",
+        "label": "Insights",
+        "count": 5
+      },
+      {
+        "name": "incidents",
+        "label": "Incidents",
+        "count": 4
+      },
+      {
+        "name": "foundations",
+        "label": "Foundations",
+        "count": 3
+      },
+      {
+        "name": "ai-automation",
+        "label": "AI & Automation",
+        "count": 1
+      },
+      {
+        "name": "resources",
+        "label": "Resources",
+        "count": 1
+      },
+      {
+        "name": "trends",
+        "label": "Trends",
+        "count": 1
+      }
+    ]
+  },
+  "counts": {
+    "projects": 62,
+    "projectCards": 28,
+    "blog": 15,
+    "certifications": 4,
+    "videos": 0
+  },
+  "projects": [
+    {
+      "slug": "rialwrites",
+      "title": "Multi-Tenant Digital Content Workspace",
+      "category": "Software Development",
+      "categoryLabel": "Software Development",
+      "folders": [
+        "software-development"
+      ],
+      "tags": [
+        "Software Development",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "Node.js"
+      ],
+      "date": "2026-12-12",
+      "description": "A role-based platform for managing structured content requests and secure digital asset delivery.",
+      "source": "build",
+      "route": "/projects/rialwrites/"
+    },
+    {
+      "slug": "project-6-4-agent-based-monitoring-linux",
+      "title": "Project 6.4: Agent-Based Vulnerability Monitoring on Linux with Tenable Nessus Agent",
+      "number": "6.4",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Vulnerability Management",
+        "Tenable",
+        "Nessus Agent",
+        "Linux",
+        "Ubuntu",
+        "Agent-Based Scanning",
+        "Azure",
+        "Host Security"
+      ],
+      "date": "2025-12-05",
+      "description": "This project demonstrates the deployment and configuration of a Tenable Nessus Agent on an Ubuntu Linux VM in Azure. It covers agent group creation, valid trigger configuration, installation via command line, and troubleshooting of trigger file mismatches.",
+      "source": "project",
+      "route": "/projects/project-6-4-agent-based-monitoring-linux/"
+    },
+    {
+      "slug": "project-6-3-agent-based-monitoring-windows-11",
+      "title": "Project 6.3: Agent-Based Monitoring on Windows 11 Using Tenable Nessus Agents",
+      "number": "6.3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Vulnerability Management",
+        "Tenable",
+        "Nessus Agent",
+        "Windows 11",
+        "Agent-Based Scanning",
+        "Azure",
+        "Host Security"
+      ],
+      "date": "2025-11-28",
+      "description": "This project focuses on implementing agent-based vulnerability assessment on a Windows 11 host using the Tenable Nessus Agent. The assessment involves deploying a VM, linking it to Tenable, configuring a triggered scan, and validating vulnerability reporting.",
+      "source": "project",
+      "route": "/projects/project-6-3-agent-based-monitoring-windows-11/"
+    },
+    {
+      "slug": "project-6-2-log-n-pacific-internship-windows-11-compliance-scanning",
+      "title": "Project 6.2: LOG(N) Pacific Internship – Windows 11 Compliance Scanning Using a Custom Tenable Scan Template",
+      "number": "6.2",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Vulnerability Management",
+        "Tenable",
+        "Windows 11",
+        "Compliance Scanning",
+        "DISA STIG",
+        "Azure",
+        "Configuration Auditing"
+      ],
+      "date": "2025-11-25",
+      "description": "In this project, I built a custom Tenable scan template tailored specifically for Windows 11 DISA STIG compliance auditing. This report captures the full execution, from VM preparation to customized scan engineering, as well as an in-depth analysis of the results.",
+      "source": "project",
+      "route": "/projects/project-6-2-log-n-pacific-internship-windows-11-compliance-scanning/"
+    },
+    {
+      "slug": "project-6-1-log-n-pacific-internship-vulnerability-management-linux",
+      "title": "Project 6.1: LOG(N) Pacific Internship – Vulnerability Management: Linux Authenticated vs Unauthenticated Scanning with Tenable",
+      "number": "6.1",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Vulnerability Management",
+        "Tenable",
+        "Azure",
+        "Linux",
+        "Ubuntu",
+        "Authenticated Scanning",
+        "Unauthenticated Scanning",
+        "Blue Team",
+        "Cloud Security"
+      ],
+      "date": "2025-11-22",
+      "description": "In this project, I followed the same workflow used previously for Windows, but this time focusing on an Ubuntu 22.04 Linux virtual machine. The objective was to understand how Tenable evaluates Linux systems differently when scanning with and without authentication.",
+      "source": "project",
+      "route": "/projects/project-6-1-log-n-pacific-internship-vulnerability-management-linux/"
+    },
+    {
+      "slug": "project-6-0-log-n-pacific-internship-vulnerability-management",
+      "title": "Project 6.0: LOG(N) Pacific Internship – Vulnerability Management: Windows Authenticated vs Unauthenticated Scanning with Tenable",
+      "number": "6.0",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Vulnerability Management",
+        "Tenable",
+        "Azure",
+        "Windows",
+        "Authenticated Scanning",
+        "Unauthenticated Scanning",
+        "Blue Team",
+        "Cloud Security"
+      ],
+      "date": "2025-11-21",
+      "description": "In this project, I walked through the practical difference between authenticated and unauthenticated scans by deploying a Windows virtual machine in Azure and scanning it using Tenable’s cloud-based scanner.",
+      "source": "project",
+      "route": "/projects/project-6-0-log-n-pacific-internship-vulnerability-management/"
+    },
+    {
+      "slug": "project-5-9-log-n-pacific-internship-final-project-detecting-tor-browser-usage-threat-hunting-part2",
+      "title": "Project 5.9: LOG(N) Pacific Internship Final Project – Detecting Tor Browser Usage on Corporate Endpoint - Threat Hunting Scenario (Part 2: The Threat Hunt)",
+      "number": "5.9",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Threat Hunting",
+        "Microsoft Defender for Endpoint",
+        "TOR Browser",
+        "KQL",
+        "SOC Operations",
+        "Endpoint Security",
+        "Advanced Hunting"
+      ],
+      "date": "2025-11-17",
+      "description": "Conducting a full threat-hunting investigation using Microsoft Defender for Endpoint to identify and reconstruct Tor Browser misuse on a corporate endpoint, correlating file system activity, process execution logs, and network telemetry.",
+      "series": "Project 5.9: LOG(N) Pacific Internship Final Project – Detecting Tor Browser Usage on Corporate Endpoint - Threat Hunting Scenario",
+      "part": 2,
+      "source": "project",
+      "route": "/projects/project-5-9-log-n-pacific-internship-final-project-detecting-tor-browser-usage-threat-hunting-part2/"
+    },
+    {
+      "slug": "project-5-9-log-n-pacific-internship-final-project-detecting-tor-browser-usage-threat-hunting-part1",
+      "title": "Project 5.9: LOG(N) Pacific Internship Final Project – Detecting Tor Browser Usage on Corporate Endpoint - Threat Hunting Scenario (Part 1: Malicious Activity Simulation)",
+      "number": "5.9",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Threat Hunting",
+        "Microsoft Defender for Endpoint",
+        "TOR Browser",
+        "Dark Web",
+        "SOC Operations",
+        "KQL",
+        "Endpoint Security"
+      ],
+      "date": "2025-11-17",
+      "description": "Simulating malicious employee behaviour in a controlled cyber-range environment by downloading and using TOR Browser on a corporate workstation, generating telemetry for threat hunting analysis in Microsoft Defender for Endpoint.",
+      "series": "Project 5.9: LOG(N) Pacific Internship Final Project – Detecting Tor Browser Usage on Corporate Endpoint - Threat Hunting Scenario",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/project-5-9-log-n-pacific-internship-final-project-detecting-tor-browser-usage-threat-hunting-part1/"
+    },
+    {
+      "slug": "project-5-8-log-n-pacific-internship-incident-response-scenario-excessive-azure-resource-creation-deletion",
+      "title": "Project 5.8: LOG(N) Pacific Internship – Incident Response Scenario: Excessive Azure Resource Creation or Deletion",
+      "number": "5.8",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Incident Response",
+        "Microsoft Sentinel",
+        "Azure",
+        "SOC Operations",
+        "KQL",
+        "Cloud Security",
+        "Resource Management"
+      ],
+      "date": "2025-11-16",
+      "description": "Detecting and investigating anomalous Azure resource lifecycle operations using Microsoft Sentinel, identifying excessive resource creation and deletion patterns that may indicate unauthorized automation or compromised service principals.",
+      "series": "Project 5.8: LOG(N) Pacific Internship – Incident Response Scenario: Excessive Azure Resource Creation or Deletion",
+      "source": "project",
+      "route": "/projects/project-5-8-log-n-pacific-internship-incident-response-scenario-excessive-azure-resource-creation-deletion/"
+    },
+    {
+      "slug": "project-5-7-log-n-pacific-internship-incident-response-scenario-impossible-travel-detection",
+      "title": "Project 5.7: LOG(N) Pacific Internship – Incident Response Scenario: Impossible Travel Detection with Microsoft Sentinel",
+      "number": "5.7",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Incident Response",
+        "Microsoft Sentinel",
+        "Azure AD",
+        "Entra ID",
+        "Identity Security",
+        "SOC Operations",
+        "KQL",
+        "Impossible Travel",
+        "Geographic Detection"
+      ],
+      "date": "2025-11-15",
+      "description": "Analysing identity-based threat scenarios through impossible travel detection in Microsoft Sentinel, evaluating Azure AD authentication patterns, and executing full incident response following NIST 800-61 guidelines.",
+      "series": "Project 5.7: LOG(N) Pacific Internship – Incident Response Scenario: Impossible Travel Detection with Microsoft Sentinel",
+      "source": "project",
+      "route": "/projects/project-5-7-log-n-pacific-internship-incident-response-scenario-impossible-travel-detection/"
+    },
+    {
+      "slug": "project-5-6-log-n-pacific-internship-incident-response-scenario2",
+      "title": "Project 5.6: LOG(N) Pacific Internship – Incident Response Scenario 2: PowerShell Suspicious Web Request with Microsoft Sentinel",
+      "number": "5.6",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Incident Response",
+        "Microsoft Sentinel",
+        "Microsoft Defender for Endpoint",
+        "PowerShell",
+        "SOC Operations",
+        "KQL",
+        "Post-Exploitation Detection"
+      ],
+      "date": "2025-11-10",
+      "description": "Detecting PowerShell-based web payload staging, building Sentinel analytics for Invoke-WebRequest abuse, and walking through end-to-end incident response with Microsoft Defender for Endpoint and Sentinel.",
+      "series": "Project 5.6: LOG(N) Pacific Internship – Incident Response Scenario 2: PowerShell Suspicious Web Request with Microsoft Sentinel",
+      "source": "project",
+      "route": "/projects/project-5-6-log-n-pacific-internship-incident-response-scenario2/"
+    },
+    {
+      "slug": "project-5-5-log-n-pacific-internship-incident-response-scenario1",
+      "title": "Project 5.5: LOG(N) Pacific Internship – Incident Response Scenario 1: Brute Force Attack Detection with Microsoft Sentinel",
+      "number": "5.5",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Incident Response",
+        "Microsoft Sentinel",
+        "Microsoft Defender for Endpoint",
+        "KQL",
+        "SOC Operations",
+        "Azure",
+        "Brute Force Detection"
+      ],
+      "date": "2025-11-08",
+      "description": "Investigating a simulated brute-force attack scenario using Microsoft Sentinel and Defender for Endpoint, following the NIST 800-61 incident response lifecycle.",
+      "series": "Project 5.5: LOG(N) Pacific Internship – Incident Response Scenario 1: Brute Force Attack Detection with Microsoft Sentinel",
+      "source": "project",
+      "route": "/projects/project-5-5-log-n-pacific-internship-incident-response-scenario1/"
+    },
+    {
+      "slug": "project-5-4-log-n-pacific-internship-threat-hunting-scenario4",
+      "title": "Project 5.4: LOG(N) Pacific Internship: Threat Hunting Scenario 4: PwnCrypt Ransomware Outbreak",
+      "number": "5.4",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Threat Hunting",
+        "Microsoft Defender for Endpoint",
+        "Ransomware Analysis",
+        "Incident Response",
+        "EDR",
+        "KQL",
+        "PowerShell"
+      ],
+      "date": "2025-10-24",
+      "description": "A comprehensive threat hunting exercise investigating a PwnCrypt ransomware outbreak, using Microsoft Defender for Endpoint to analyze file encryption activities, process execution chains, and ransomware indicators of compromise.",
+      "series": "Project 5.4: LOG(N) Pacific Internship: Threat Hunting Scenario 4: PwnCrypt Ransomware Outbreak",
+      "source": "project",
+      "route": "/projects/project-5-4-log-n-pacific-internship-threat-hunting-scenario4/"
+    },
+    {
+      "slug": "project-5-3-log-n-pacific-internship-threat-hunting-scenario3",
+      "title": "Project 5.3: LOG(N) Pacific Internship: Threat Hunting Scenario 3: Suspected Data Exfiltration",
+      "number": "5.3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Threat Hunting",
+        "Microsoft Defender for Endpoint",
+        "Data Exfiltration",
+        "Insider Threat",
+        "EDR",
+        "KQL",
+        "PowerShell"
+      ],
+      "date": "2025-10-20",
+      "description": "A comprehensive threat hunting exercise investigating suspected data exfiltration by a disgruntled employee, using Microsoft Defender for Endpoint to identify unauthorized archiving and data transfer activities within the network.",
+      "series": "Project 5.3: LOG(N) Pacific Internship: Threat Hunting Scenario 3: Suspected Data Exfiltration",
+      "source": "project",
+      "route": "/projects/project-5-3-log-n-pacific-internship-threat-hunting-scenario3/"
+    },
+    {
+      "slug": "project-5-2-log-n-pacific-internship-threat-hunting-scenario2",
+      "title": "Project 5.2: LOG(N) Pacific Internship: Threat Hunting Scenario 2: Sudden Network Slowdown",
+      "number": "5.2",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Threat Hunting",
+        "Microsoft Defender for Endpoint",
+        "Network Security",
+        "Port Scanning",
+        "EDR",
+        "KQL",
+        "PowerShell"
+      ],
+      "date": "2025-10-14",
+      "description": "A comprehensive threat hunting exercise investigating sudden network performance degradation caused by internal port scanning activity, using Microsoft Defender for Endpoint to identify unauthorized reconnaissance within the network.",
+      "series": "Project 5.2: LOG(N) Pacific Internship: Threat Hunting Scenario 2: Sudden Network Slowdown",
+      "source": "project",
+      "route": "/projects/project-5-2-log-n-pacific-internship-threat-hunting-scenario2/"
+    },
+    {
+      "slug": "project-5-1-log-n-pacific-internship-threat-hunting-scenario1",
+      "title": "Project 5.1: LOG(N) Pacific Internship: Threat Hunting Scenario 1: Devices Exposed to the Internet",
+      "number": "5.1",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "Threat Hunting",
+        "Microsoft Security",
+        "Incident Response",
+        "Brute Force Analysis",
+        "Security Investigation",
+        "MDE"
+      ],
+      "date": "2025-09-14",
+      "description": "A comprehensive threat hunting exercise investigating devices accidentally exposed to the internet, using Microsoft Defender for Endpoint and Microsoft 365 Security suite to analyze brute-force attempts and validate unauthorized access.",
+      "series": "Project 5.1: LOG(N) Pacific Internship: Threat Hunting Scenario 1: Devices Exposed to the Internet",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/project-5-1-log-n-pacific-internship-threat-hunting-scenario1/"
+    },
+    {
+      "slug": "project-5-cyber-range-internship-journey",
+      "title": "Project 5: LOG(N) Pacific Internship: Cyber Range Journey",
+      "number": "5",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Blue Team",
+        "Cloud",
+        "SOC",
+        "Internship",
+        "Microsoft Security",
+        "Enterprise Tools",
+        "Threat Hunting",
+        "Incident Response"
+      ],
+      "date": "2025-08-28",
+      "description": "An immersive journey into enterprise-grade cybersecurity tools through the Cyber Range internship program, focusing on Microsoft Azure, Sentinel, Defender for Endpoint, and Tenable vulnerability management.",
+      "series": "Project 5: LOG(N) Pacific Internship: Cyber Range Journey",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/project-5-cyber-range-internship-journey/"
+    },
+    {
+      "slug": "project-4-7-thehive-cortex-deployment",
+      "title": "Project 4.7: TheHive & Cortex Deployment in My Cybersecurity Home Lab",
+      "number": "4.7",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "TheHive",
+        "Cortex",
+        "Incident Response",
+        "SOC",
+        "Docker",
+        "Portainer",
+        "Cassandra",
+        "Elasticsearch",
+        "Case Management",
+        "Automated Analysis",
+        "Blue Team",
+        "Incident Management"
+      ],
+      "date": "2025-08-15",
+      "description": "Deploying TheHive incident response platform and Cortex automated analysis engine in my segmented cybersecurity home lab for enhanced SOC workflow capabilities.",
+      "source": "project",
+      "route": "/projects/project-4-7-thehive-cortex-deployment/"
+    },
+    {
+      "slug": "project-4-6-windows-server-2022-windows-10-domain-integration",
+      "title": "Project 4.6: Windows Server 2022 & Windows 10 Domain Integration in My Cybersecurity Home Lab",
+      "number": "4.6",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Windows Server 2022",
+        "Active Directory",
+        "Domain Controller",
+        "Windows 10",
+        "DHCP",
+        "DNS",
+        "Group Policy",
+        "VLAN",
+        "Network Security",
+        "Blue Team"
+      ],
+      "date": "2025-08-08",
+      "description": "Deploying Windows Server 2022 domain controller and integrating Windows 10 workstation into Active Directory domain within my segmented cybersecurity home lab.",
+      "source": "project",
+      "route": "/projects/project-4-6-windows-server-2022-windows-10-domain-integration/"
+    },
+    {
+      "slug": "project-4-5-caldera-security-onion-deployment",
+      "title": "Project 4.5: Caldera & Security Onion Deployment in my Cybersecurity Home Lab",
+      "number": "4.5",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "red-team"
+      ],
+      "tags": [
+        "Caldera",
+        "Security Onion",
+        "MITRE",
+        "Adversary Emulation",
+        "Threat Hunting",
+        "SOC",
+        "Network Security",
+        "Blue Team",
+        "Red Team"
+      ],
+      "date": "2025-08-08",
+      "description": "Deploying MITRE Caldera for adversary emulation and Security Onion for network-based detection and threat hunting in my cybersecurity home lab.",
+      "source": "project",
+      "route": "/projects/project-4-5-caldera-security-onion-deployment/"
+    },
+    {
+      "slug": "project-4-4-wazuh-nessus-integration",
+      "title": "Project 4.4: Integrating Wazuh SIEM/XDR and Nessus in a Cybersecurity Home Lab",
+      "number": "4.4",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Wazuh",
+        "SIEM",
+        "XDR",
+        "Nessus",
+        "Vulnerability Scanning",
+        "Security Monitoring",
+        "OPNsense",
+        "Docker",
+        "Parrot OS",
+        "Ubuntu",
+        "Proxmox",
+        "VLAN",
+        "Homelab",
+        "Blue Team"
+      ],
+      "date": "2025-08-03",
+      "description": "A comprehensive walkthrough of deploying Wazuh SIEM/XDR for log correlation and Nessus for vulnerability scanning in a segmented cybersecurity homelab environment.",
+      "series": "Project 4.4: Integrating Wazuh SIEM/XDR and Nessus in a Cybersecurity Home Lab",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/project-4-4-wazuh-nessus-integration/"
+    },
+    {
+      "slug": "upgrade-1-4tb-sata-hard-drive-proxmox",
+      "title": "Upgrade 1: Installing a 4TB SATA Hard Drive in My Proxmox Server",
+      "category": "Infrastructure",
+      "categoryLabel": "Infrastructure",
+      "folders": [
+        "infrastructure"
+      ],
+      "tags": [
+        "Proxmox",
+        "Storage",
+        "Hardware",
+        "SATA",
+        "Linux",
+        "System Administration",
+        "Troubleshooting",
+        "Infrastructure",
+        "Homelab"
+      ],
+      "date": "2025-07-18",
+      "description": "A detailed walkthrough of expanding Proxmox VE storage with a 4TB SATA drive, including troubleshooting detection issues and proper system integration.",
+      "series": "Upgrade 1: Installing a 4TB SATA Hard Drive in My Proxmox Server",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/upgrade-1-4tb-sata-hard-drive-proxmox/"
+    },
+    {
+      "slug": "vulnerable-machines-installation",
+      "title": "Vulnerable Machines Installation (Metasploitable2, DVWA, bWAPP, WebGoat)",
+      "number": "4.3",
+      "category": "red",
+      "categoryLabel": "Red Team",
+      "folders": [
+        "red-team"
+      ],
+      "tags": [
+        "Metasploitable2",
+        "DVWA",
+        "bWAPP",
+        "WebGoat",
+        "Vulnerable Machines",
+        "Penetration Testing",
+        "Docker",
+        "MacVLAN",
+        "VLAN",
+        "Homelab",
+        "Proxmox",
+        "Cybersecurity",
+        "Security Training",
+        "Web Vulnerabilities",
+        "Containerization"
+      ],
+      "date": "2025-07-05",
+      "description": "A comprehensive guide to installing and configuring vulnerable machines and applications in a segmented cybersecurity homelab for penetration testing and security training.",
+      "series": "Project 4.3: Vulnerable Machines Installation (Metasploitable2, DVWA, bWAPP, WebGoat)",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/vulnerable-machines-installation/"
+    },
+    {
+      "slug": "ubuntu-server-docker-portainer",
+      "title": "Ubuntu Server, Docker and Portainer Installation in My Homelab",
+      "number": "4.2",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Ubuntu Server",
+        "Docker",
+        "Portainer",
+        "SSH",
+        "VLAN",
+        "Containerization",
+        "Homelab",
+        "Proxmox",
+        "Remote Management"
+      ],
+      "date": "2025-07-03",
+      "description": "A detailed walkthrough of deploying Ubuntu Server with Docker and Portainer in my segmented cybersecurity homelab, including remote SSH management and VLAN integration.",
+      "series": "Project 4.2: Ubuntu Server, Docker and Portainer Installation",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/ubuntu-server-docker-portainer/"
+    },
+    {
+      "slug": "vlans-segmentation-homelab",
+      "title": "Segmenting My Cybersecurity Homelab Using VLANs",
+      "number": "4.1",
+      "category": "Infrastructure",
+      "categoryLabel": "Infrastructure",
+      "folders": [
+        "infrastructure"
+      ],
+      "tags": [
+        "VLAN",
+        "Network Segmentation",
+        "OPNsense",
+        "Cisco Switch",
+        "Proxmox",
+        "Infrastructure",
+        "Homelab"
+      ],
+      "date": "2025-06-29",
+      "description": "A detailed walkthrough of implementing VLAN segmentation in my cybersecurity homelab using OPNsense, Cisco switches, and Proxmox for better traffic control and security isolation.",
+      "series": "Project 4.1: VLANs Segmentation In My Homelab",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/vlans-segmentation-homelab/"
+    },
+    {
+      "slug": "building-full-hardware-cybersecurity-homelab",
+      "title": "Building a Full Hardware Cybersecurity Home Lab",
+      "number": "4",
+      "category": "Infrastructure",
+      "categoryLabel": "Infrastructure",
+      "folders": [
+        "infrastructure"
+      ],
+      "tags": [
+        "Home Lab",
+        "Hardware",
+        "Networking",
+        "Infrastructure",
+        "Virtualization"
+      ],
+      "date": "2025-05-15",
+      "description": "A comprehensive guide on transitioning from VirtualBox to building a fully equipped hardware cybersecurity home lab, complete with network design, hardware choices, and virtual machine configurations.",
+      "series": "Project 4: Building a Full Hardware Cybersecurity Home Lab",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/building-full-hardware-cybersecurity-homelab/"
+    },
+    {
+      "slug": "soc-automation-project-part2",
+      "title": "Part 3: Generating and Ingesting Telemetry",
+      "number": "2",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Blue Team",
+        "SOC",
+        "Automation",
+        "SIEM",
+        "Telemetry"
+      ],
+      "date": "2025-03-21",
+      "description": "Setting up telemetry generation and ingestion in our SOC environment using Mimikatz and configuring Wazuh for detection",
+      "series": "Project 2: SOC Automation Project",
+      "part": 3,
+      "source": "project",
+      "route": "/projects/soc-automation-project-part2/"
+    },
+    {
+      "slug": "soc-automation-project-part1",
+      "title": "Part 2: Infrastructure Setup",
+      "number": "2",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Blue Team",
+        "SOC",
+        "Automation",
+        "SIEM"
+      ],
+      "date": "2025-03-05",
+      "description": "Setting up the core infrastructure components for our SOC automation environment including Wazuh, Windows client, and TheHive",
+      "series": "Project 2: SOC Automation Project",
+      "part": 2,
+      "source": "project",
+      "route": "/projects/soc-automation-project-part1/"
+    },
+    {
+      "slug": "soc-automation-project",
+      "title": "Part 1: Planning the Infrastructure",
+      "number": "2",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Blue Team",
+        "SIEM",
+        "SOAR"
+      ],
+      "date": "2024-11-30",
+      "description": "Building a home lab SOC environment for hands-on experience with SOAR tools like Wazuh, The Hive, and Shuffle.",
+      "series": "Project 2: SOC Automation Project",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/soc-automation-project/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part30",
+      "title": "Part 30: Conclusion of the 30-Day MyDFIR SOC Analyst Challenge",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Conclusion",
+        "SOC",
+        "Security",
+        "Learning",
+        "Career Development"
+      ],
+      "date": "2024-11-30",
+      "description": "Day 30 of the 30-Day MYDFIR SOC Analyst Challenge: Reflecting on the journey and key learnings in SOC operations and cybersecurity.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 30,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part30/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part29",
+      "title": "Part 29: Installing and Exploring Elastic Defend on Windows Server",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Elastic Defend",
+        "EDR",
+        "SOC",
+        "Security",
+        "Windows Server"
+      ],
+      "date": "2024-11-29",
+      "description": "Day 29 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up and testing Elastic Defend EDR solution for comprehensive endpoint protection.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 29,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part29/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part28",
+      "title": "Part 28: Investigating the Mythic C2 Framework",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "C2",
+        "Mythic",
+        "SOC",
+        "Security",
+        "Investigation"
+      ],
+      "date": "2024-11-28",
+      "description": "Day 28 of the 30-Day MYDFIR SOC Analyst Challenge: Analyzing and investigating Command and Control (C2) framework activities using network telemetry and process logs.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 28,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part28/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part27",
+      "title": "Part 27: Investigating an RDP Brute Force Attack",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "RDP",
+        "Brute Force",
+        "SOC",
+        "Security",
+        "Investigation"
+      ],
+      "date": "2024-11-27",
+      "description": "Day 27 of the 30-Day MYDFIR SOC Analyst Challenge: Analyzing and investigating RDP brute force attacks using security tools and automated ticketing.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 27,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part27/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part26",
+      "title": "Part 26: Investigating an SSH Brute Force Alert",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "SSH",
+        "Brute Force",
+        "SOC",
+        "Security",
+        "Investigation"
+      ],
+      "date": "2024-11-26",
+      "description": "Day 26 of the 30-Day MYDFIR SOC Analyst Challenge: Analyzing and investigating SSH brute force attacks using security tools and threat intelligence.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 26,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part26/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part25",
+      "title": "Part 25: Integrating OS Ticket with Elastic Stack",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "OS Ticket",
+        "Elastic Stack",
+        "SOC",
+        "Security",
+        "Integration"
+      ],
+      "date": "2024-11-25",
+      "description": "Day 25 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up integration between OS Ticket and Elastic Stack for automated alert ticketing.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 25,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part25/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part24",
+      "title": "Part 24: Setting Up and Configuring OS Ticket",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "OS Ticket",
+        "XAMPP",
+        "SOC",
+        "Security",
+        "Windows Server"
+      ],
+      "date": "2024-11-24",
+      "description": "Day 24 of the 30-Day MYDFIR SOC Analyst Challenge: Deploying and configuring OS Ticket on a Windows Server for efficient SOC alert management.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 24,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part24/"
+    },
+    {
+      "slug": "building-cybersecurity-home-lab-part2",
+      "title": "Part 2: Generating Telemetry and Analyzing Attacks",
+      "number": "1",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Blue Team",
+        "Home Lab",
+        "SIEM"
+      ],
+      "date": "2024-11-23",
+      "description": "Generating telemetry and analyzing attacks in our cybersecurity home lab.",
+      "series": "Project 1: Building a Cybersecurity Home Lab",
+      "part": 2,
+      "source": "project",
+      "route": "/projects/building-cybersecurity-home-lab-part2/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part23",
+      "title": "Part 23: Understanding and Implementing a Ticketing System",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Ticketing",
+        "OS Ticket",
+        "SOC",
+        "Security",
+        "Incident Management"
+      ],
+      "date": "2024-11-23",
+      "description": "Day 23 of the 30-Day MYDFIR SOC Analyst Challenge: Exploring ticketing systems and their crucial role in tracking security alerts and managing SOC operations.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 23,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part23/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part22",
+      "title": "Part 22: Creating Alerts and Dashboards for Mythic C2 Detection",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Alerts",
+        "Dashboards",
+        "SOC",
+        "Security",
+        "Threat Detection"
+      ],
+      "date": "2024-11-22",
+      "description": "Day 22 of the 30-Day MYDFIR SOC Analyst Challenge: Building alerts and dashboards to detect and monitor Mythic C2 activity in the SOC environment.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 22,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part22/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part21",
+      "title": "Part 21: Brute Force Attack & Establishing a C2 Session",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Brute Force",
+        "C2",
+        "SOC",
+        "Security",
+        "Windows Security"
+      ],
+      "date": "2024-11-21",
+      "description": "Day 21 of the 30-Day MYDFIR SOC Analyst Challenge: Executing a brute force attack, generating a Mythic agent, and establishing a Command and Control session on a Windows Server.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 21,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part21/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part20",
+      "title": "Part 20: Setting Up Mythic C2",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Mythic",
+        "C2",
+        "SOC",
+        "Security",
+        "Cloud Security"
+      ],
+      "date": "2024-11-20",
+      "description": "Day 20 of the 30-Day MYDFIR SOC Analyst Challenge: Deploying and configuring Mythic C2 framework on a cloud server with enhanced security settings.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 20,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part20/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part19",
+      "title": "Part 19: Creating an Attack Diagram",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Attack Diagram",
+        "Draw.io",
+        "SOC",
+        "Security",
+        "Threat Detection"
+      ],
+      "date": "2024-11-19",
+      "description": "Day 19 of the 30-Day MYDFIR SOC Analyst Challenge: Mapping out a comprehensive attack plan using Draw.io, from initial access to data exfiltration.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 19,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part19/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part18",
+      "title": "Part 18: Understanding Command and Control (C2)",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "C2",
+        "Mythic",
+        "Security",
+        "SOC",
+        "Threat Detection"
+      ],
+      "date": "2024-11-18",
+      "description": "Day 18 of the 30-Day MYDFIR SOC Analyst Challenge: Exploring C2 frameworks, their importance in cyberattacks, and preparing for Mythic implementation.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 18,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part18/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part17",
+      "title": "Part 17: Building a Dashboard for RDP And SSH Activity",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "RDP",
+        "SSH",
+        "Dashboards",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-17",
+      "description": "Day 17 of the 30-Day MYDFIR SOC Analyst Challenge: Creating comprehensive dashboards to monitor and analyze RDP and SSH authentication attempts.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 17,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part17/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part16",
+      "title": "Part 16: Windows Authentication Logs and RDP/SSH Brute Force Alerts",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Windows",
+        "Authentication",
+        "Alerts",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-16",
+      "description": "Day 16 of the 30-Day MYDFIR SOC Analyst Challenge: Analyzing Windows authentication logs and creating sophisticated alerts for brute force detection.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 16,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part16/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part15",
+      "title": "Part 15: Remote Desktop Protocol Introduction",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "RDP",
+        "Remote Access",
+        "Security",
+        "SOC",
+        "Network Security"
+      ],
+      "date": "2024-11-15",
+      "description": "Day 15 of the 30-Day MYDFIR SOC Analyst Challenge: Understanding RDP vulnerabilities, detection tools, and security best practices.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 15,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part15/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part14",
+      "title": "Part 14: Creating an SSH Brute Force Alert and Dashboard",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "SSH",
+        "Alerts",
+        "Dashboards",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-14",
+      "description": "Day 14 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up real-time alerts and dashboards to monitor and visualize SSH brute-force attacks.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 14,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part14/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part13",
+      "title": "Part 13: Installing Elastic Agent On Ubuntu",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Elastic Agent",
+        "Log Collection",
+        "Security Monitoring",
+        "SOC",
+        "Ubuntu"
+      ],
+      "date": "2024-11-13",
+      "description": "Day 13 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up Elastic Agent for centralized log collection and analysis from our SSH server.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 13,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part13/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part12",
+      "title": "Part 12: Setting Up an SSH Server and Monitoring Authentication Logs in Real-Time",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "SSH",
+        "Log Analysis",
+        "Server Security",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-12",
+      "description": "Day 12 of the 30-Day MYDFIR SOC Analyst Challenge: Deploying a cloud server and analyzing real-time authentication logs to detect brute force attempts.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 12,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part12/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part11",
+      "title": "Part 11: Brute Force Attacks – Techniques, Tools, and Defense Strategies",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Brute Force",
+        "Security Defense",
+        "Attack Prevention",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-11",
+      "description": "Day 11 of the 30-Day MYDFIR SOC Analyst Challenge: Understanding brute force attacks and implementing effective defense strategies.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 11,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part11/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part10",
+      "title": "Part 10: Ingesting Sysmon and Microsoft Defender Logs",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Sysmon",
+        "Windows Defender",
+        "Log Ingestion",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-10",
+      "description": "Day 10 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up log ingestion from Windows Server to Elasticsearch for enhanced security monitoring.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 10,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part10/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part9",
+      "title": "Part 9: Installing and Configuring Sysmon on Windows Server",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Sysmon",
+        "Windows Server",
+        "Endpoint Security",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-09",
+      "description": "Day 9 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up Sysmon for enhanced endpoint monitoring and security logging.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 9,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part9/"
+    },
+    {
+      "slug": "building-cybersecurity-home-lab",
+      "title": "Part 1: Setting Up My Virtual Home Lab Environment",
+      "number": "1",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Blue Team",
+        "Home Lab",
+        "SIEM"
+      ],
+      "date": "2024-11-08",
+      "description": "Establishing a home lab to gain hands-on experience in cybersecurity.",
+      "series": "Project 1: Building a Cybersecurity Home Lab",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/building-cybersecurity-home-lab/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part8",
+      "title": "Part 8: Sysmon",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Sysmon",
+        "Endpoint Monitoring",
+        "Windows Security",
+        "SOC",
+        "Threat Detection"
+      ],
+      "date": "2024-11-08",
+      "description": "Day 8 of the 30-Day MYDFIR SOC Analyst Challenge: Enhancing endpoint visibility with Microsoft's System Monitor (Sysmon).",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 8,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part8/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part7",
+      "title": "Part 7: Installing Elastic Agent and Setting Up Fleet Server",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Elastic Agent",
+        "Fleet Server",
+        "Log Management",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-07",
+      "description": "Day 7 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up Elastic Agent and Fleet Server for centralized log management.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 7,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part7/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part6",
+      "title": "Part 6: Centralized Management with Fleet Server and Elastic Agent",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Fleet Server",
+        "Elastic Agent",
+        "Centralized Management",
+        "SOC",
+        "Security Monitoring"
+      ],
+      "date": "2024-11-06",
+      "description": "Day 6 of the 30-Day MYDFIR SOC Analyst Challenge: Exploring centralized management solutions for security agents across multiple endpoints.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 6,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part6/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part5",
+      "title": "Part 5: Deploying Windows Server in the Cloud",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Windows Server",
+        "Cloud Security",
+        "Network Architecture",
+        "SOC",
+        "Security Analysis"
+      ],
+      "date": "2024-11-05",
+      "description": "Day 5 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up a Windows Server instance in the cloud for security analysis.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 5,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part5/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part4",
+      "title": "Part 4: Setting Up Kibana",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Kibana",
+        "Visualization",
+        "Elastic Stack",
+        "SOC",
+        "Security Analysis"
+      ],
+      "date": "2024-11-04",
+      "description": "Day 4 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up Kibana for powerful data visualization and analysis.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 4,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part4/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part3",
+      "title": "Part 3: Setting up Elastic Search",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team",
+        "cloud"
+      ],
+      "tags": [
+        "Elastic Search",
+        "Vultr",
+        "Cloud",
+        "SOC",
+        "Security Analysis"
+      ],
+      "date": "2024-11-03",
+      "description": "Day 3 of the 30-Day MYDFIR SOC Analyst Challenge: Setting up your own Elastic Search instance for foundational security analysis.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 3,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part3/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part2",
+      "title": "Part 2: Diving into the ELK Stack",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "ELK Stack",
+        "Elasticsearch",
+        "Logstash",
+        "Kibana",
+        "Log Management"
+      ],
+      "date": "2024-11-02",
+      "description": "Explore the powerful ELK stack—Elasticsearch, Logstash, and Kibana—and understand their crucial roles in security operations and log management.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 2,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part2/"
+    },
+    {
+      "slug": "30-day-soc-analyst-challenge-part1",
+      "title": "Part 1: Foundation, A Logical Network Diagram",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Network Diagram",
+        "SOC",
+        "Architecture",
+        "Documentation"
+      ],
+      "date": "2024-11-01",
+      "description": "Learn how to create a comprehensive logical network diagram for your SOC environment, establishing the foundation for my 30-day security monitoring journey.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 1,
+      "source": "project",
+      "route": "/projects/30-day-soc-analyst-challenge-part1/"
+    },
+    {
+      "slug": "30-day-mydfir-soc-analyst-challenge-part0",
+      "title": "Introduction to the MYDFIR SOC Analyst Challenge",
+      "number": "3",
+      "category": "blue",
+      "categoryLabel": "Blue Team",
+      "folders": [
+        "blue-team"
+      ],
+      "tags": [
+        "Blue Team",
+        "SOC",
+        "Security Monitoring",
+        "Training"
+      ],
+      "date": "2024-10-31",
+      "description": "An introduction to the comprehensive 30-day challenge for aspiring SOC analysts.",
+      "series": "Project 3: 30-Day MYDFIR SOC Analyst Challenge",
+      "part": 0,
+      "source": "project",
+      "route": "/projects/30-day-mydfir-soc-analyst-challenge-part0/"
+    }
+  ],
+  "blog": [
+    {
+      "slug": "one-email-mailbox-access-exchange-xss",
+      "title": "How One Email Can Become Mailbox Access Without Stealing a Password",
+      "category": "Incidents",
+      "folder": "incidents",
+      "date": "2026-12-12",
+      "year": "2026",
+      "readTime": 8,
+      "excerpt": "A critical Microsoft Exchange Server flaw shows how a crafted email can turn a normal Outlook on the web session into a mailbox-access risk. Here is what beginners, small organisations, and home-lab builders need to know.",
+      "tags": [
+        "Exchange Server",
+        "Outlook on the web",
+        "OWA",
+        "XSS",
+        "CVE-2026-145693",
+        "email security",
+        "blue team",
+        "SOC",
+        "patch management",
+        "homelab security"
+      ],
+      "route": "/blog/one-email-mailbox-access-exchange-xss/"
+    },
+    {
+      "slug": "ai-powered-attacks-2026",
+      "title": "AI-Powered Attacks: How Threat Actors Are Using AI in 2026",
+      "category": "Insights",
+      "folder": "insights",
+      "date": "2026-04-24",
+      "year": "2026",
+      "readTime": 10,
+      "excerpt": "Launching a sophisticated cyberattack once required great technical skill and patience. In 2026, the primary barrier is a small amount of capital. AI has not created new categories of attack — it has removed the friction that used to slow attackers down.",
+      "tags": [
+        "AI",
+        "Cybersecurity",
+        "Threat Actors",
+        "2026"
+      ],
+      "route": "/blog/ai-powered-attacks-2026/"
+    },
+    {
+      "slug": "openclaw-explained-2026",
+      "title": "What Is OpenClaw? The AI Agent Everyone Is Talking About — And Why Security Experts Are Worried",
+      "category": "AI & Automation",
+      "folder": "ai-automation",
+      "date": "2026-03-30",
+      "year": "2026",
+      "readTime": 10,
+      "excerpt": "There is a meaningful difference between an AI that tells you what to do and an AI that does it for you. OpenClaw is the second kind, and that single distinction is what sent the internet into a spin in early 2026.",
+      "tags": [
+        "OpenClaw",
+        "OpenClaw AI agent",
+        "What is OpenClaw",
+        "OpenClaw setup",
+        "OpenClaw security risks",
+        "AI agent",
+        "cybersecurity",
+        "Clawdbot",
+        "Moltbot",
+        "OpenClaw Prompt injection"
+      ],
+      "route": "/blog/openclaw-explained-2026/"
+    },
+    {
+      "slug": "practical-soc-analyst-toolkit-2026",
+      "title": "A Practical SOC Analyst Toolkit: What to Bookmark, Automate, and Ignore in 2026",
+      "category": "Insights",
+      "folder": "insights",
+      "date": "2026-03-08",
+      "year": "2026",
+      "readTime": 12,
+      "excerpt": "As the attack surface expands across identity, complex cloud and SaaS environments, and AI-assisted threats, SOC analysts face severe tool sprawl that has dramatically increased their cognitive load.",
+      "tags": [
+        "SOC Operations",
+        "SOC Analyst",
+        "Toolkit",
+        "Automation",
+        "Detection Engineering",
+        "Security Operations"
+      ],
+      "route": "/blog/practical-soc-analyst-toolkit-2026/"
+    },
+    {
+      "slug": "soc-analyst-logs-siem-2026",
+      "title": "What Every SOC Analyst Must Understand About Logs (Before Touching a SIEM)",
+      "category": "Foundations",
+      "folder": "foundations",
+      "date": "2026-02-27",
+      "year": "2026",
+      "readTime": 9,
+      "excerpt": "Security does not live in alerts; it lives in raw telemetry. Without deep log literacy, a SIEM is little more than a high-priced alarm clock. This is what every analyst must understand before they open that dashboard.",
+      "tags": [
+        "Log Analysis",
+        "SIEM",
+        "SOC Analyst",
+        "Detection Engineering",
+        "Security Foundations",
+        "Blue Team"
+      ],
+      "route": "/blog/soc-analyst-logs-siem-2026/"
+    },
+    {
+      "slug": "moveit-transfer-exploitation-2026",
+      "title": "MOVEit Transfer Exploitation: How One Zero-Day Caused Hundreds of Data Breaches",
+      "category": "Incidents",
+      "folder": "incidents",
+      "date": "2026-02-23",
+      "year": "2026",
+      "readTime": 10,
+      "excerpt": "In late May 2023, a single SQL injection vulnerability in MOVEit Transfer compromised over 2,700 organisations and exposed the data of an estimated 93 million individuals. This is how it happened, and what it means for security teams.",
+      "tags": [
+        "MOVEit",
+        "Zero-Day",
+        "Supply Chain Security",
+        "CVE-2023-34362",
+        "Cl0p",
+        "Vulnerability Management",
+        "Data Breach"
+      ],
+      "route": "/blog/moveit-transfer-exploitation-2026/"
+    },
+    {
+      "slug": "alert-fatigue-process-problem-2026",
+      "title": "Alert Fatigue Is a Process Problem, Not a Tool Problem",
+      "category": "Insights",
+      "folder": "insights",
+      "date": "2026-02-16",
+      "year": "2026",
+      "readTime": 9,
+      "excerpt": "Alert fatigue persists not because detection technologies are incapable, but because detection engineering, triage processes, prioritisation models and ownership structures are misaligned with operational reality.",
+      "tags": [
+        "Alert Fatigue",
+        "SOC Operations",
+        "Detection Engineering",
+        "Process Improvement",
+        "Security Operations"
+      ],
+      "route": "/blog/alert-fatigue-process-problem-2026/"
+    },
+    {
+      "slug": "identity-based-attacks-primary-breach-vector-2026",
+      "title": "Why Identity-Based Attacks Are Replacing Exploits as the Primary Breach Vector",
+      "category": "Insights",
+      "folder": "insights",
+      "date": "2026-02-09",
+      "year": "2026",
+      "readTime": 10,
+      "excerpt": "Modern attackers are moving from code exploits to credential abuse. Discover why identity is the new primary breach vector and how to defend against it.",
+      "tags": [
+        "Identity Security",
+        "ITDR",
+        "MFA",
+        "Detection Engineering",
+        "Zero Trust"
+      ],
+      "route": "/blog/identity-based-attacks-primary-breach-vector-2026/"
+    },
+    {
+      "slug": "snowflake-customer-data-breaches-2024",
+      "title": "Snowflake Customer Data Breaches: How Stolen Credentials Led to Mass Data Exposure",
+      "category": "Incidents",
+      "folder": "incidents",
+      "date": "2026-02-02",
+      "year": "2026",
+      "readTime": 10,
+      "excerpt": "An analysis of the mid-2024 identity-centric campaign that targeted Snowflake customer environments, highlighting the shift toward identity as the new perimeter.",
+      "tags": [
+        "Data Breach",
+        "Cloud Security",
+        "Snowflake",
+        "Identity Security",
+        "MFA",
+        "Incident Analysis"
+      ],
+      "route": "/blog/snowflake-customer-data-breaches-2024/"
+    },
+    {
+      "slug": "essential-resources-soc-analyst-2026",
+      "title": "Essential Resources Every SOC Analyst Should Be Using in 2026",
+      "category": "Resources",
+      "folder": "resources",
+      "date": "2026-01-26",
+      "year": "2026",
+      "readTime": 8,
+      "excerpt": "A curated list of practical tools, frameworks, and intelligence sources that help SOC analysts distinguish signal from noise.",
+      "tags": [
+        "SOC Resources",
+        "Threat Intelligence",
+        "Incident Response",
+        "Blue Team",
+        "Career Growth"
+      ],
+      "route": "/blog/essential-resources-soc-analyst-2026/"
+    },
+    {
+      "slug": "detection-speed-over-prevention-2026",
+      "title": "Detection Speed Over Prevention: The Security Mindset Defining 2026",
+      "category": "Trends",
+      "folder": "trends",
+      "date": "2026-01-19",
+      "year": "2026",
+      "readTime": 8,
+      "excerpt": "A deep dive into why 2026 marks the shift from prevention-first to detection-first security strategies, and how SOC teams must adapt.",
+      "tags": [
+        "SOC Strategy",
+        "Detection Engineering",
+        "Cybersecurity Trends",
+        "Incident Response",
+        "Threat Hunting"
+      ],
+      "route": "/blog/detection-speed-over-prevention-2026/"
+    },
+    {
+      "slug": "goshen-medical-centre-data-breach-sep-2025",
+      "title": "Goshen Medical Centre Data Breach (Sep 2025): What Happened, Why Healthcare Is a High-Risk Target, and Incident Response Lessons",
+      "category": "Incidents",
+      "folder": "incidents",
+      "date": "2026-01-12",
+      "year": "2026",
+      "readTime": 8,
+      "excerpt": "An analysis of the Goshen Medical Centre data breach, exposing 456,385 records. We explore the timeline, the risks of PHI, and key incident response lessons for SOC teams.",
+      "tags": [
+        "Data Breach",
+        "Healthcare Security",
+        "Incident Response",
+        "Ransomware",
+        "HIPAA",
+        "SOC Analysis"
+      ],
+      "route": "/blog/goshen-medical-centre-data-breach-sep-2025/"
+    },
+    {
+      "slug": "cve-2025-9074-docker-desktop-vulnerability",
+      "title": "Breaking Out: Understanding CVE-2025-9074 in Docker Desktop",
+      "category": "Insights",
+      "folder": "insights",
+      "date": "2025-09-04",
+      "year": "2025",
+      "readTime": 5,
+      "excerpt": "A deep dive into CVE-2025-9074, a critical vulnerability in Docker Desktop that allowed complete host compromise from any container with just two HTTP requests.",
+      "tags": [
+        "CVE",
+        "Docker",
+        "Container Security",
+        "Vulnerability Analysis",
+        "Exploit",
+        "Zero Trust",
+        "Security Research"
+      ],
+      "route": "/blog/cve-2025-9074-docker-desktop-vulnerability/"
+    },
+    {
+      "slug": "vulnerability-management-explained",
+      "title": "Vulnerability Management Explained: What Every Cybersecurity Professional Needs to Master",
+      "category": "Foundations",
+      "folder": "foundations",
+      "date": "2025-09-03",
+      "year": "2025",
+      "readTime": 5,
+      "excerpt": "A comprehensive guide to vulnerability management, covering core concepts, lifecycle processes, and practical implementation strategies for cybersecurity professionals.",
+      "tags": [
+        "Vulnerability Management",
+        "Cybersecurity",
+        "Risk Management",
+        "Security Operations",
+        "Best Practices"
+      ],
+      "route": "/blog/vulnerability-management-explained/"
+    },
+    {
+      "slug": "practical-guide-cybersecurity-frameworks-policies",
+      "title": "A Practical Guide to Cybersecurity Frameworks and Policies",
+      "category": "Foundations",
+      "folder": "foundations",
+      "date": "2025-08-31",
+      "year": "2025",
+      "readTime": 5,
+      "excerpt": "In the constantly evolving landscape of cybersecurity, frameworks and policies have become the backbone of how organizations protect their systems, safeguard their data, and respond to emerging threats. This comprehensive guide explores the core frameworks, compliance requirements, and practical implementation…",
+      "tags": [
+        "Cybersecurity Frameworks",
+        "NIST CSF",
+        "ISO 27001",
+        "MITRE ATT&CK",
+        "Compliance",
+        "Security Policies",
+        "Risk Management",
+        "SOC Optimization"
+      ],
+      "route": "/blog/practical-guide-cybersecurity-frameworks-policies/"
+    }
+  ],
+  "certifications": [
+    {
+      "slug": "microsoft-security-compliance-and-identity-fundamentals",
+      "name": "Microsoft Security, Compliance, and Identity Fundamentals",
+      "issuer": "Microsoft",
+      "year": "2025",
+      "description": "Mastered fundamentals of security, compliance, and identity across Microsoft services and platforms.",
+      "route": "/certifications/"
+    },
+    {
+      "slug": "iso-iec-27001-2022-lead-auditor-certification",
+      "name": "ISO/IEC 27001:2022 Lead Auditor Certification",
+      "issuer": "Mastermind Assurance & Certification Ltd",
+      "year": "2025",
+      "description": "Completed intensive training covering ISMS principles, audit planning, evidence gathering, reporting, risk assessment, Annex A controls, and ISO 19011 auditing guidelines.",
+      "route": "/certifications/"
+    },
+    {
+      "slug": "ibm-it-support-professional-certificate",
+      "name": "IBM IT Support Professional Certificate",
+      "issuer": "IBM & Coursera",
+      "year": "2022",
+      "description": "Completed 7 courses covering IT fundamentals, hardware, software, networking, cybersecurity, cloud computing, and database essentials.",
+      "route": "/certifications/"
+    },
+    {
+      "slug": "google-it-support-professional-certificate",
+      "name": "Google IT Support Professional Certificate",
+      "issuer": "Google & Coursera",
+      "year": "2022",
+      "description": "Completed 5 courses covering troubleshooting, customer service, networking, operating systems, system administration, and security.",
+      "route": "/certifications/"
+    }
+  ],
+  "videos": [],
+  "about": {
+    "roles": 7,
+    "qualifications": 2,
+    "contactLinks": 2,
+    "skills": [
+      {
+        "name": "Hardware/Software Troubleshooting",
+        "description": "System administration and technical support for various hardware and software environments."
+      },
+      {
+        "name": "Operating Systems Management",
+        "description": "Administration and configuration of Windows and Linux operating systems."
+      },
+      {
+        "name": "Data Analysis & Programming",
+        "description": "Development and analysis using Java, Excel, Python, and SQL."
+      },
+      {
+        "name": "Network Administration",
+        "description": "Setting up, managing, and securing network infrastructure."
+      },
+      {
+        "name": "Technical Documentation",
+        "description": "Creating comprehensive documentation for systems, processes, and procedures."
+      },
+      {
+        "name": "Problem-Solving & Troubleshooting",
+        "description": "Identifying and resolving complex technical issues efficiently."
+      }
+    ],
+    "expertise": [
+      {
+        "area": "Offensive Security",
+        "description": "Specialized in identifying vulnerabilities and security weaknesses through ethical hacking and penetration testing.",
+        "skills": [
+          "Penetration Testing",
+          "Vulnerability Assessment",
+          "Red Teaming",
+          "Social Engineering"
+        ]
+      },
+      {
+        "area": "Defensive Security",
+        "description": "Expert in implementing robust security controls and monitoring systems to protect against cyber threats.",
+        "skills": [
+          "SIEM Implementation",
+          "Threat Hunting",
+          "Incident Response",
+          "Security Monitoring"
+        ]
+      },
+      {
+        "area": "Cloud Security",
+        "description": "Specialized in securing cloud environments and implementing security best practices across major cloud platforms.",
+        "skills": [
+          "AWS Security",
+          "Azure Security",
+          "GCP Security",
+          "Cloud Architecture"
+        ]
+      },
+      {
+        "area": "Security Architecture",
+        "description": "Designing comprehensive security frameworks and architectures for organizations of all sizes.",
+        "skills": [
+          "Zero Trust",
+          "Security Frameworks",
+          "Risk Assessment",
+          "Compliance"
+        ]
+      }
+    ]
+  }
+}
