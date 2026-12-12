@@ -19,7 +19,7 @@ export function Breadcrumbs({ items, truncateLimit = 40 }: BreadcrumbsProps) {
   }
 
   return (
-    <nav className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6 font-mono overflow-hidden whitespace-nowrap">
+    <nav className="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6 font-mono overflow-hidden break-words">
       {items.map((item, index) => {
         const isLast = index === items.length - 1
         return (

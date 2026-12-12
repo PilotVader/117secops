@@ -49,12 +49,16 @@ const parseBlogData = async () => {
                 return Array.isArray(field) ? field : [field]
             }
 
+            const normalizedDate = data.date instanceof Date
+                ? data.date.toISOString().split("T")[0]
+                : (data.date || new Date().toISOString().split("T")[0])
+
             return {
                 slug,
                 title: data.title || slug.replace(/-/g, " "),
                 excerpt: data.description || data.excerpt || "",
                 content: content,
-                date: data.date || new Date().toISOString().split("T")[0],
+                date: normalizedDate,
                 author: data.author || "Samson Otori",
                 category: data.category || "General",
                 readTime: parseInt(data.readTime || data.read_time || "5", 10), // Default read time if missing
@@ -66,11 +70,9 @@ const parseBlogData = async () => {
 
     // Sort blog posts by date
     return blogPosts.sort((a, b) => {
-        if (a.date < b.date) {
-            return 1
-        } else {
-            return -1
-        }
+        const dateA = new Date(a.date).getTime()
+        const dateB = new Date(b.date).getTime()
+        return dateB - dateA
     })
 }
 

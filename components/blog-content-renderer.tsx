@@ -106,6 +106,13 @@ export function BlogContentRenderer({
       // Images - Standard Markdown syntax ![alt](url) - handle before paragraph wrapping to avoid nesting div in p
       .replace(/!\[([^\]]+)\]\(([^)]+)\)/g, '<div class="my-6 flex justify-center"><img src="$2" alt="$1" class="w-full max-w-4xl rounded-xl shadow-lg border border-slate-200 dark:border-slate-700" /></div>')
 
+      // Convert fenced code before paragraph wrapping so commands become
+      // interactive simulated terminals with a copy button.
+      .replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
+        const cleanCode = code.trim()
+        const title = lang ? `${lang} terminal` : "terminal"
+        return `{{CYBER_TERMINAL:${encodeURIComponent(cleanCode)}:${encodeURIComponent(title)}}}`
+      })
 
       // Ensure all text lines are wrapped in paragraphs, but avoid double-wrapping
       // This regex matches lines that don't start with a tag or common markdown structures
@@ -135,11 +142,6 @@ export function BlogContentRenderer({
       // Fallback: Replace any remaining Terminal → text
       .replace(/Terminal →/g, '<div class="my-6"><div class="text-red-500 font-semibold mb-2 text-sm uppercase tracking-wider">Terminal →</div></div>')
 
-      // Code blocks - style as italic text
-      .replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
-        const cleanCode = code.trim()
-        return `<pre class="not-italic font-normal bg-gray-50 dark:bg-gray-800 p-6 rounded-lg my-8 overflow-x-auto border border-gray-200 dark:border-gray-700 shadow-sm"><code class="text-sm font-mono leading-relaxed text-gray-800 dark:text-gray-200">${cleanCode}</code></pre>`
-      })
       .replace(/`([^`]+)`/g, '<code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono text-purple-600 dark:text-purple-400 font-medium">$1</code>')
 
 

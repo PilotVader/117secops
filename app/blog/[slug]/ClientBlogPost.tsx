@@ -59,7 +59,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
 
         {/* Hero Section */}
         <div className="bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-950 border-b border-slate-200 dark:border-slate-800">
-          <div className="container mx-auto px-4 py-12 md:py-16 max-w-4xl">
+          <div className="container mx-auto w-full min-w-0 px-4 py-12 md:py-16 max-w-4xl">
             {/* Category Badge */}
             <div className="flex justify-center mb-6">
               <Badge className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-1.5 text-sm font-semibold rounded-full">
@@ -68,7 +68,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
             </div>
 
             {/* Title */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-center text-slate-900 dark:text-white mb-6 leading-tight">
+            <h1 className="w-full min-w-0 text-3xl md:text-5xl lg:text-6xl font-bold text-center text-slate-900 dark:text-white mb-6 leading-tight whitespace-normal break-all max-w-full">
               {postData.title}
             </h1>
 
