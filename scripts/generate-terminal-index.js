@@ -182,7 +182,6 @@ const certifications = [...(profile.certifications || [])]
     issuer: c.organization,
     year: c.year,
     description: shorten(c.description),
-    url: c.certificateUrl,
     route: "/certifications/",
   }))
 
@@ -221,6 +220,15 @@ const index = {
   blog,
   certifications,
   videos,
+  // Identity-free About summary: counts and generic topics only. No name, handle,
+  // employers, job titles, schools, dates, certificate links or profile URLs.
+  about: {
+    roles: (profile.experience || []).length,
+    qualifications: (profile.education || []).length,
+    contactLinks: (profile.contact || []).length,
+    skills: (profile.skills || []).map((s) => ({ name: s.name, description: s.description })),
+    expertise: (profile.expertise || []).map((e) => ({ area: e.area, description: e.description, skills: e.skills })),
+  },
 }
 
 fs.writeFileSync(path.join(dataDir, "terminal-index.json"), JSON.stringify(index, null, 2) + "\n")

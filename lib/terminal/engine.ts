@@ -1,8 +1,9 @@
 // Terminal Mode engine: a small, pure command interpreter over the generated site index.
 // No React, no "@/" imports, so it can be unit-tested with plain Node (scripts/test-terminal.mjs).
 //
-// Data comes from public/data/terminal-index.json (scripts/generate-terminal-index.js) and
-// content/site/profile.json. Nothing about the site's content is hard-coded here.
+// Data comes only from public/data/terminal-index.json (scripts/generate-terminal-index.js).
+// Terminal Mode is anonymous: it never prints the site owner's name, handle, employers,
+// schools or personal profile links. Those stay on the real site pages.
 
 // ---------- data types ----------
 
@@ -22,7 +23,7 @@ export interface TVideo { slug: string; title: string; date: string; description
 export interface TerminalIndex {
   version: number
   drafts?: boolean
-  user: { name: string; handle?: string; headline?: string }
+  user: { name: string }
   pages: TPage[]
   folders: { projects: TFolder[]; blog: TFolder[] }
   counts: { projects: number; projectCards: number; blog: number; certifications: number; videos: number }
@@ -30,18 +31,16 @@ export interface TerminalIndex {
   blog: TPost[]
   certifications: TCert[]
   videos: TVideo[]
+  // Generic, identity-free About summary (counts and topics only).
+  about?: TAbout
 }
 
-export interface TerminalProfile {
-  name: string
-  headline: string
-  summary: string
-  story: string[]
-  education: { degree: string; institution: string; note?: string; period: string; focus: string }[]
-  experience: { title: string; company: string; period: string; description: string; achievements: string[] }[]
+export interface TAbout {
+  roles: number
+  qualifications: number
+  contactLinks: number
   skills: { name: string; description: string }[]
   expertise: { area: string; description: string; skills: string[] }[]
-  contact: { label: string; url: string; description: string }[]
 }
 
 // ---------- output types ----------
@@ -131,7 +130,6 @@ const ABOUT_FILES = ["bio", "experience", "education", "skills", "contact"] as c
 
 export interface Terminal {
   index: TerminalIndex
-  profile: TerminalProfile
   commands: CommandDef[]
   prompt: (cwd: string[]) => string
   execute: (input: string, state: State) => Result
@@ -173,7 +171,8 @@ export interface CommandDef {
   run: (args: string[], state: State, raw: string) => Result
 }
 
-export function createTerminal(index: TerminalIndex, profile: TerminalProfile): Terminal {
+export function createTerminal(index: TerminalIndex): Terminal {
+  const about: TAbout = index.about ?? { roles: 0, qualifications: 0, contactLinks: 0, skills: [], expertise: [] }
   const prompt = (cwd: string[]) => `${SITE_USER}@${SITE_HOST}:${wrapPath(cwd)}$`
 
   // Root folders follow the site menu (Home is the root itself). A menu page with
@@ -429,7 +428,6 @@ export function createTerminal(index: TerminalIndex, profile: TerminalProfile): 
         const out: Line[] = [line(seg(c.name, "head")), line(seg(`${c.issuer} • ${c.year}`, "dim"))]
         if (c.description) out.push(blank(), line(c.description))
         out.push(blank(), ...linkLine(c.route))
-        if (c.url) out.push(line(seg("certificate: ", "dim"), seg(c.url, "item", { type: "external", url: c.url })))
         return out
       }
       case "video": {
@@ -446,54 +444,64 @@ export function createTerminal(index: TerminalIndex, profile: TerminalProfile): 
     }
   }
 
-  // ---------- profile output (exactly the About / Certifications page text) ----------
+  // ---------- About output: anonymous, site-focused summaries ----------
+  // The real About page keeps the full profile. The terminal only points to it.
+
+  const aboutRoute = () => routeFor("about")
+  const aboutLink = (label = "About page") => seg(label, "item", { type: "nav", route: aboutRoute() })
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
   function bioLines(): Line[] {
-    const out: Line[] = [line(seg(profile.name, "head")), line(seg(profile.headline, "accent")), blank(), line(profile.summary), blank()]
-    out.push(line(seg("My Story", "head")))
-    for (const p of profile.story) out.push(line(p))
-    out.push(blank(), line(seg("more: ", "dim"), run("experience"), seg(" · ", "dim"), run("education"), seg(" · ", "dim"), run("skills"), seg(" · ", "dim"), run("certs"), seg(" · ", "dim"), run("contact")))
-    return out
+    const c = index.counts
+    return [
+      line(seg("About this portfolio", "head")),
+      line(seg("Site owner: ", "dim"), seg("security practitioner", "accent")),
+      blank(),
+      line(`A public lab notebook for defensive and offensive security work: ${plural(c.projects, "project write-up", "project write-ups")}, ${plural(c.blog, "blog post", "blog posts")} and ${plural(c.certifications, "certification", "certifications")}.`),
+      line(seg("The full profile is on the ", "dim"), aboutLink(), seg(".", "dim")),
+      blank(),
+      line(seg("more: ", "dim"), run("experience"), seg(" · ", "dim"), run("education"), seg(" · ", "dim"), run("skills"), seg(" · ", "dim"), run("certs"), seg(" · ", "dim"), run("contact")),
+    ]
   }
 
   function experienceLines(): Line[] {
-    const out: Line[] = [line(seg("Experience", "head"))]
-    for (const job of profile.experience) {
-      out.push(blank(), line(seg(job.title, "accent"), seg(" — ", "dim"), job.company), line(seg(job.period, "dim"), seg(" · ", "dim"), seg(job.description, "dim")))
-      for (const a of job.achievements) out.push(line(seg("  • ", "dim"), a))
-    }
-    return out
+    return [
+      line(seg("Experience", "head")),
+      line(`${plural(about.roles, "role", "roles")} listed in the site owner's work history.`),
+      line(seg("Details are on the ", "dim"), aboutLink(), seg(".", "dim")),
+    ]
   }
 
   function educationLines(): Line[] {
-    const out: Line[] = [line(seg("Educational Background", "head"))]
-    for (const e of profile.education) {
-      out.push(blank(), line(seg(e.degree, "accent")), line(seg([e.institution, e.note, e.period].filter(Boolean).join(" | "), "dim")), line(`Focus: ${e.focus}`))
-    }
-    return out
+    return [
+      line(seg("Education", "head")),
+      line(`${plural(about.qualifications, "qualification", "qualifications")} listed in the site owner's education.`),
+      line(seg("Details are on the ", "dim"), aboutLink(), seg(".", "dim")),
+    ]
   }
 
   function skillsLines(): Line[] {
     const out: Line[] = [line(seg("Skills", "head"))]
-    for (const s of profile.skills) out.push(line(seg("  • ", "dim"), seg(s.name, "accent"), seg(` — ${s.description}`, "dim")))
+    for (const s of about.skills) out.push(line(seg("  • ", "dim"), seg(s.name, "accent"), seg(` — ${s.description}`, "dim")))
     out.push(blank(), line(seg("Expertise", "head")))
-    for (const e of profile.expertise) {
+    for (const e of about.expertise) {
       out.push(line(seg("  • ", "dim"), seg(e.area, "accent"), seg(` — ${e.description}`, "dim")), line(seg(`      ${e.skills.join(" · ")}`)))
     }
     return out
   }
 
   function contactLines(): Line[] {
-    const out: Line[] = [line(seg("Connect with me", "head"))]
-    for (const c of profile.contact) out.push(line(seg(`${c.label.padEnd(9)} `, "accent"), seg(c.url, "item", { type: "external", url: c.url }), seg(`  ${c.description}`, "dim")))
-    return out
+    return [
+      line(seg("Contact", "head")),
+      line("Contact links are available on the site."),
+      line(seg("see: ", "dim"), aboutLink(aboutRoute())),
+    ]
   }
 
   function certsLines(): Line[] {
     const out: Line[] = [line(seg("Certifications", "head"))]
     for (const c of index.certifications) {
       out.push(blank(), line(seg(c.name, "item", { type: "run", command: `cat ${c.slug}` })), line(seg(`${c.issuer} • ${c.year}`, "dim")))
-      if (c.url) out.push(line(seg("View Certificate: ", "dim"), seg(c.url, "item", { type: "external", url: c.url })))
     }
     out.push(blank(), line(seg(`${index.certifications.length} certifications · `, "dim"), seg(routeFor("certifications"), "item", { type: "nav", route: routeFor("certifications") })))
     return out
@@ -690,17 +698,17 @@ export function createTerminal(index: TerminalIndex, profile: TerminalProfile): 
           ? ok(state, lsLines(nodeAt(["videos"])!, true))
           : ok(state, [line(seg("No videos published yet.", "dim"))]),
     },
-    { name: "about", usage: "about", aliases: ["bio"], description: "about the site owner (same as the About page)", run: (_a, state) => ok(state, bioLines()) },
+    { name: "about", usage: "about", aliases: ["bio"], description: "about this portfolio", run: (_a, state) => ok(state, bioLines()) },
     {
       name: "whoami",
       usage: "whoami",
       description: "your session",
       run: (_a, state) => ok(state, [line(seg(SITE_USER, "accent")), line(seg("anonymous visitor on ", "dim"), seg(`${SITE_HOST}.com`, "dim"), seg(" · for the site owner's profile type ", "dim"), run("about"))]),
     },
-    { name: "experience", usage: "experience", description: "work experience (same as the About page)", run: (_a, state) => ok(state, experienceLines()) },
-    { name: "education", usage: "education", description: "education (same as the About page)", run: (_a, state) => ok(state, educationLines()) },
+    { name: "experience", usage: "experience", description: "experience summary (details on the About page)", run: (_a, state) => ok(state, experienceLines()) },
+    { name: "education", usage: "education", description: "education summary (details on the About page)", run: (_a, state) => ok(state, educationLines()) },
     { name: "skills", usage: "skills", description: "skills and expertise", run: (_a, state) => ok(state, skillsLines()) },
-    { name: "contact", usage: "contact", description: "GitHub and LinkedIn", run: (_a, state) => ok(state, contactLines()) },
+    { name: "contact", usage: "contact", description: "where to find contact links", run: (_a, state) => ok(state, contactLines()) },
     {
       name: "help",
       usage: "help",
@@ -734,7 +742,7 @@ export function createTerminal(index: TerminalIndex, profile: TerminalProfile): 
         if (args.join(" ").trim() === "su")
           return ok(state, [
             line(seg("Nice try! You can never be root.", "error")),
-            line(seg(" Only Samson can be root.", "error")),
+            line(seg(" Only the site owner can be root.", "error")),
             line(seg(" But I like how you think — you're thinking like a security professional.", "error")),
           ])
         return err(state, `sudo: permission denied`)
@@ -860,5 +868,5 @@ export function createTerminal(index: TerminalIndex, profile: TerminalProfile): 
     return rows
   }
 
-  return { index, profile, commands, prompt, execute, complete, welcome, treeRows }
+  return { index, commands, prompt, execute, complete, welcome, treeRows }
 }

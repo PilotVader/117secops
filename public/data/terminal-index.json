@@ -1925,7 +1925,6 @@
       "issuer": "Mastermind Assurance & Certification Ltd",
       "year": "2025",
       "description": "Completed intensive training covering ISMS principles, audit planning, evidence gathering, reporting, risk assessment, Annex A controls, and ISO 19011 auditing guidelines.",
-      "url": "https://learn.mastermindassurance.com/certificates/ezndpc9m98",
       "route": "/certifications/"
     },
     {
@@ -1945,5 +1944,78 @@
       "route": "/certifications/"
     }
   ],
-  "videos": []
+  "videos": [],
+  "about": {
+    "roles": 7,
+    "qualifications": 2,
+    "contactLinks": 2,
+    "skills": [
+      {
+        "name": "Hardware/Software Troubleshooting",
+        "description": "System administration and technical support for various hardware and software environments."
+      },
+      {
+        "name": "Operating Systems Management",
+        "description": "Administration and configuration of Windows and Linux operating systems."
+      },
+      {
+        "name": "Data Analysis & Programming",
+        "description": "Development and analysis using Java, Excel, Python, and SQL."
+      },
+      {
+        "name": "Network Administration",
+        "description": "Setting up, managing, and securing network infrastructure."
+      },
+      {
+        "name": "Technical Documentation",
+        "description": "Creating comprehensive documentation for systems, processes, and procedures."
+      },
+      {
+        "name": "Problem-Solving & Troubleshooting",
+        "description": "Identifying and resolving complex technical issues efficiently."
+      }
+    ],
+    "expertise": [
+      {
+        "area": "Offensive Security",
+        "description": "Specialized in identifying vulnerabilities and security weaknesses through ethical hacking and penetration testing.",
+        "skills": [
+          "Penetration Testing",
+          "Vulnerability Assessment",
+          "Red Teaming",
+          "Social Engineering"
+        ]
+      },
+      {
+        "area": "Defensive Security",
+        "description": "Expert in implementing robust security controls and monitoring systems to protect against cyber threats.",
+        "skills": [
+          "SIEM Implementation",
+          "Threat Hunting",
+          "Incident Response",
+          "Security Monitoring"
+        ]
+      },
+      {
+        "area": "Cloud Security",
+        "description": "Specialized in securing cloud environments and implementing security best practices across major cloud platforms.",
+        "skills": [
+          "AWS Security",
+          "Azure Security",
+          "GCP Security",
+          "Cloud Architecture"
+        ]
+      },
+      {
+        "area": "Security Architecture",
+        "description": "Designing comprehensive security frameworks and architectures for organizations of all sizes.",
+        "skills": [
+          "Zero Trust",
+          "Security Frameworks",
+          "Risk Assessment",
+          "Compliance"
+        ]
+      }
+    ]
+  }
 }

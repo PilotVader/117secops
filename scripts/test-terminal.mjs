@@ -7,11 +7,12 @@ import { createTerminal } from "../lib/terminal/engine.ts"
 const root = process.cwd()
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"))
 const index = readJson("public/data/terminal-index.json")
+// profile.json is read only to build the list of personal strings Terminal Mode must never print.
 const profile = readJson("content/site/profile.json")
 const projectsJson = readJson("public/data/projects.json")
 const buildsJson = readJson("public/data/builds-projects.json")
 const postsJson = readJson("public/data/blog-posts.json")
-const term = createTerminal(index, profile)
+const term = createTerminal(index)
 
 let pass = 0
 let fail = 0
@@ -135,7 +136,7 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   results.push(`      find ${word}: ${out.split("\n").filter((l) => /^(Projects|Blog) \(/.test(l)).join(", ")}`)
 }
 
-// 7. profile output equals the pages' data
+// 7. certs follow the Certifications page; About commands are anonymous summaries
 {
   const sorted = [...profile.certifications].sort((a, b) => {
     const ya = parseInt(a.year, 10)
@@ -146,17 +147,22 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   const out = text(exec("certs").lines)
   const positions = sorted.map((c) => out.indexOf(c.name))
   check("certs = Certifications page (same names, same order, issuer • year)", positions.every((p, i) => p >= 0 && (i === 0 || p > positions[i - 1])) && sorted.every((c) => out.includes(`${c.organization} • ${c.year}`)))
+  check("certs print no personal certificate links", !/https?:\/\//.test(out) && index.certifications.every((c) => !("url" in c)))
   const exp = text(exec("experience").lines)
-  const expMissing = profile.experience.flatMap((j) => [j.title, j.company, j.period, j.description, ...j.achievements]).filter((s) => !exp.includes(s))
-  check("experience = About page (every job, period and bullet)", expMissing.length === 0, expMissing.slice(0, 2).join(" | "))
+  check("experience = anonymous summary (role count + About link)", exp.includes(`${profile.experience.length} roles`) && exp.includes("About page"), exp)
   const edu = text(exec("education").lines)
-  const eduMissing = profile.education.flatMap((e) => [e.degree, [e.institution, e.note, e.period].filter(Boolean).join(" | "), `Focus: ${e.focus}`]).filter((s) => !edu.includes(s))
-  check("education = About page", eduMissing.length === 0, eduMissing.join(" | "))
+  check("education = anonymous summary (qualification count + About link)", edu.includes(`${profile.education.length} qualifications`) && edu.includes("About page"), edu)
+  const about = exec("about")
+  check("about = 'About this portfolio' with a Site owner label and an About page link", /^About this portfolio\nSite owner: /.test(text(about.lines)) && about.lines.flat().some((x) => x.action?.type === "nav" && x.action.route === "/about/"), text(about.lines).split("\n").slice(0, 2).join(" | "))
+  const contact = exec("contact")
+  check("contact says links are on the site and has no external links", text(contact.lines).includes("Contact links are available on the site") && !contact.lines.flat().some((x) => x.action?.type === "external"), text(contact.lines))
+  const skills = text(exec("skills").lines)
+  check("skills keeps the generic skill and expertise topics", [...profile.skills.map((x) => x.name), ...profile.expertise.map((x) => x.area)].every((n) => skills.includes(n)))
   const aboutHtml = path.join(root, "out/about/index.html")
   if (fs.existsSync(aboutHtml)) {
     const html = fs.readFileSync(aboutHtml, "utf8").replace(/<!-- -->/g, "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"')
     const notInPage = [...profile.experience.flatMap((j) => [j.title, j.company, j.period, ...j.achievements]), ...profile.education.map((e) => e.degree)].filter((s) => !html.includes(s.replace(/"/g, '"')))
-    check("built About page contains every experience/education line the terminal prints", notInPage.length === 0, notInPage.slice(0, 2).join(" | "))
+    check("real About page still shows the full profile (unchanged outside Terminal Mode)", notInPage.length === 0 && html.includes(profile.name), notInPage.slice(0, 2).join(" | "))
   }
   const certHtml = path.join(root, "out/certifications/index.html")
   if (fs.existsSync(certHtml)) {
@@ -182,14 +188,15 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   const want = ["ls", "cd", "pwd", "tree", "open", "cat", "find", "latest", "projects", "blog", "certs", ...(index.videos.length ? ["videos"] : []), "about", "whoami", "experience", "education", "skills", "contact", "help", "clear", "history", "exit"]
   const missing = want.filter((w) => !new RegExp(`(^|\\s|\\()${w}\\b`, "m").test(help))
   check("help lists every command (generated from the registry)", missing.length === 0, missing.join(", "))
-  check("whoami is the anonymous visitor", text(exec("whoami").lines).startsWith("user\n") && !text(exec("whoami").lines).includes(profile.name))
+  check("whoami is the anonymous visitor", text(exec("whoami").lines).startsWith("user\n"))
   check("latest shows 5 posts + 5 projects", (text(exec("latest").lines).match(/^\d{4}-\d{2}-\d{2}/gm) || []).length === 10)
   check("history lists commands", text(term.execute("history", { cwd: [], history: ["ls", "help"] }).lines).includes("help"))
   check("clear effect", exec("clear").effect?.type === "clear")
   check("exit effect", exec("exit").effect?.type === "exit")
   check(
-    "sudo su easter egg text unchanged",
-    text(exec("sudo su").lines) === "Nice try! You can never be root.\n Only Samson can be root.\n But I like how you think — you're thinking like a security professional.",
+    "sudo su easter egg is anonymous",
+    text(exec("sudo su").lines) === "Nice try! You can never be root.\n Only the site owner can be root.\n But I like how you think — you're thinking like a security professional.",
+    text(exec("sudo su").lines),
   )
   check("tree runs", text(exec("tree").lines).includes("projects/"))
   check("ls -l shows date + category", /\d{4}-\d{2}-\d{2} {2}Blue Team/.test(text(exec("ls -l projects/blue-team").lines)))
@@ -222,6 +229,69 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   const tree = term.treeRows([], [])
   check("tree has no personal name", !personal.test(tree.map((x) => x.name + (x.label || "")).join(" ")))
   check("help has no personal name", !personal.test(text(exec("help").lines)))
+}
+
+// 12. command-output redaction: no personal identity anywhere in Terminal Mode
+{
+  const urlParts = profile.contact.flatMap((c) => [c.url, ...new URL(c.url).pathname.split("/").filter((x) => x.length > 3)])
+  const forbidden = [
+    ...profile.name.split(/\s+/),
+    profile.handle,
+    profile.summary,
+    ...profile.story,
+    ...urlParts,
+    // Job titles and training-programme names also appear in real project/blog titles
+    // ("SOC Analyst toolkit", "LOG(N) Pacific internship" write-ups), which the terminal must
+    // mirror from the Projects/Blog pages, so they are checked below on About-style output only.
+    ...profile.experience.flatMap((j) => [j.period, ...j.achievements]),
+    ...profile.education.flatMap((e) => [e.degree, e.institution, e.period, e.focus]),
+    ...profile.certifications.map((c) => c.certificateUrl).filter(Boolean),
+    "linkedin.com/in", "github.com/",
+  ].filter(Boolean)
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  const leakRe = new RegExp(forbidden.map(esc).join("|"), "i")
+  const flat = (lines) => lines.map((l) => l.map((x) => x.text + (x.action ? " " + JSON.stringify(x.action) : "")).join("")).join("\n")
+  const leaks = []
+  const scan = (where, s) => { const m = s.match(leakRe); if (m) leaks.push(`${where}: "${m[0].slice(0, 40)}"`) }
+  // every registered command, with no argument and with its usage example
+  for (const c of term.commands) {
+    scan(c.name, flat(exec(c.name === "sudo" ? "sudo su" : c.name).lines))
+    for (const a of c.aliases || []) scan(a, flat(exec(a).lines))
+    scan(`help ${c.name}`, flat(exec(`help ${c.name}`).lines))
+  }
+  // every file anywhere in the tree (cat + open), every folder (ls -l)
+  const allDirs = term.treeRows([], []).length && (() => {
+    const keys = new Set([""])
+    let grew = true
+    while (grew) {
+      grew = false
+      for (const r of term.treeRows([], keys)) if (r.type === "dir" && !keys.has(r.key)) { keys.add(r.key); grew = true }
+    }
+    return keys
+  })()
+  const rows = term.treeRows([], allDirs)
+  scan("tree panel", rows.map((r) => `${r.name} ${r.label || ""} ${r.command}`).join("\n"))
+  for (const r of rows) {
+    const p = r.key.split("/").filter(Boolean)
+    if (r.type === "dir") scan(`ls -l ${r.key || "~"}`, flat(exec(`ls -l ${r.key ? "~/" + r.key : "~"}`).lines))
+    else { scan(`cat ${r.key}`, flat(exec(`cat ~/${r.key}`).lines)); scan(`open ${r.key}`, flat(exec(`open ~/${r.key}`).lines)) }
+  }
+  for (const c of index.certifications) scan(`cat ${c.slug}`, flat(exec(`cat ${c.slug}`).lines))
+  for (const w of ["bio", "experience", "education", "skills", "contact"]) scan(`cat ${w}`, flat(exec(`cat ${w}`, ["about"]).lines))
+  scan("tree", flat(exec("tree").lines))
+  scan("find soc", flat(exec("find soc").lines))
+  scan("welcome", flat(term.welcome()))
+  scan("prompt", term.prompt(["about"]))
+  scan("terminal-index.json", JSON.stringify(index))
+  const ui = fs.readFileSync(path.join(root, "components/terminal-interface.tsx"), "utf8")
+  scan("terminal-interface.tsx (welcome, help, tap row, tree)", ui)
+  const roles = [profile.headline, ...Object.values(profile.idCard || {}).filter((v) => !/117secops|^active$/i.test(v)), ...profile.experience.flatMap((j) => [j.title, j.company])]
+  const roleRe = new RegExp(roles.map(esc).join("|"), "i")
+  const roleLeaks = ["about", "bio", "whoami", "experience", "education", "skills", "contact", "sudo su", "help"].filter((c) => roleRe.test(flat(exec(c).lines)))
+  check("about/whoami/experience/education/skills/contact/sudo/help show no identity-tied role or employer", roleLeaks.length === 0 && !roleRe.test(flat(term.welcome())), roleLeaks.join(", "))
+  check("UI does not import the personal profile", !/@\/lib\/profile|profile\.json/.test(ui))
+  check("engine needs only the anonymous index", createTerminal.length === 1)
+  check(`redaction: ${rows.length} tree rows, ${term.commands.length} commands, every file, welcome, help, index and UI print no personal identity (${forbidden.length} strings)`, leaks.length === 0, leaks.slice(0, 5).join(" ; "))
 }
 
 // 11. folder tree panel (follows cwd, expandable, clickable through the engine)

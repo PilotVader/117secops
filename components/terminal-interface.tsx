@@ -2,16 +2,15 @@
 
 // Terminal Mode: a command-line version of the whole site.
 // Content comes from public/data/terminal-index.json (generated at build time by
-// scripts/generate-terminal-index.js) and content/site/profile.json. Nothing here is
-// hard-coded: new projects, posts and certifications show up automatically.
-// Commands live in lib/terminal/engine.ts. Terminal Mode is anonymous: the prompt is
-// user@117secops and no personal name or ID card is shown.
+// scripts/generate-terminal-index.js). Nothing here is hard-coded: new projects, posts
+// and certifications show up automatically. Commands live in lib/terminal/engine.ts.
+// Terminal Mode is anonymous: the prompt is user@117secops, and no personal name,
+// handle, employer, school or profile link is shown. The real site pages keep those.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react"
 import { useRouter } from "next/navigation"
 
 import { motion } from "framer-motion"
-import { profile } from "@/lib/profile"
 import { createTerminal, SITE_HOST, SITE_USER, type Action, type Line, type Segment, type Style, type Terminal, type TerminalIndex, type TreeRow } from "@/lib/terminal/engine"
 
 interface Entry {
@@ -136,9 +135,9 @@ function FolderTree({
               onClick={() => onRun(r.command)}
               title={r.command}
               data-command={r.command}
-              className={`min-w-0 truncate text-left py-0.5 hover:underline ${
+              className={`min-w-0 text-left py-0.5 hover:underline text-[0.8125rem] ${
                 r.type === "dir" ? (r.current ? "text-white font-bold" : "text-blue-400") : "text-gray-300"
-              } ${compact ? "text-[0.8125rem]" : "text-[0.8125rem]"}`}
+              } ${compact ? "whitespace-normal [overflow-wrap:anywhere] leading-snug" : "truncate"}`}
             >
               {r.type === "dir" ? (r.key === "" ? "~" : r.name + "/") : r.name}
             </button>
@@ -179,7 +178,7 @@ export function TerminalInterface({ onClose }: { onClose: () => void }) {
       })
       .then((index) => {
         if (cancelled) return
-        const t = createTerminal(index, profile)
+        const t = createTerminal(index)
         setTerminal(t)
         setEntries([{ id: nextId.current++, lines: t.welcome() }])
       })
@@ -453,14 +452,14 @@ export function TerminalInterface({ onClose }: { onClose: () => void }) {
             {inputLine}
           </div>
           <div className="shrink-0 border-t-2 border-red-500 px-2 py-2">
-            <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" data-terminal-keys>
+            <div className="flex flex-wrap gap-1.5" data-terminal-keys>
               {MOBILE_KEYS.map((k) => (
                 <button
                   key={k.label}
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => (k.tab ? complete() : runCommand(k.command!))}
-                  className="shrink-0 px-3 py-2 text-[0.875rem] border border-red-500 rounded text-red-400 active:bg-red-500 active:text-black"
+                  className="flex-auto whitespace-nowrap px-2 py-2 text-[0.8125rem] border border-red-500 rounded text-red-400 active:bg-red-500 active:text-black"
                   disabled={!terminal}
                 >
                   {k.label}
