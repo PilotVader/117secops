@@ -4,6 +4,13 @@ RewriteEngine On
 # Set the base directory for rewrites
 RewriteBase /
 
+# Retire the old sections with real server-side redirects. These must run
+# before the directory/file checks because the static export contains folders
+# for these legacy routes.
+RewriteRule ^portfolio/?$ /certifications/ [R=301,L]
+RewriteRule ^builds(?:/.*)?$ /projects/ [R=301,L]
+RewriteRule ^firewall/?$ / [R=301,L]
+
 # If the request is for an actual file or directory, serve it directly
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
