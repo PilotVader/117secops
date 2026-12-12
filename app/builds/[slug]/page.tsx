@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation"
+import { LegacyRedirect } from "@/components/legacy-redirect"
 import buildsProjects from "@/public/data/builds-projects.json"
 
 export function generateStaticParams() {
@@ -6,5 +6,5 @@ export function generateStaticParams() {
 }
 
 export default function BuildRedirect() {
-  redirect("/projects/?category=ai-builds")
+  return <LegacyRedirect destination="/projects/" label="Projects" />
 }

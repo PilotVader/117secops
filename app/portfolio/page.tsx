@@ -8,10 +8,9 @@ import { motion } from "framer-motion"
 import { fadeIn, staggerContainer } from "@/lib/animations"
 import Background3D from "@/components/3d-background"
 import { Card } from "@/components/ui/card"
-import { useMemo, useState } from "react"
+import { useMemo, useState, useEffect } from "react"
 import { X } from "lucide-react"
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { redirect } from "next/navigation"
 
 export function CertificationsPage() {
   const [selectedCertificate, setSelectedCertificate] = useState<null | { name: string; image: string }>(null)
@@ -326,5 +325,8 @@ const awards = [
 ]
 
 export default function PortfolioRedirect() {
-  redirect("/certifications/")
+  useEffect(() => {
+    window.location.replace("/certifications/")
+  }, [])
+  return <p className="p-8 text-center">This page has moved to <a className="underline" href="/certifications/">Certifications</a>.</p>
 }

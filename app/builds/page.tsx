@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation"
+import { LegacyRedirect } from "@/components/legacy-redirect"
 
 export default function BuildsRedirect() {
-  redirect("/projects/?category=ai-builds")
+  return <LegacyRedirect destination="/projects/" label="Projects" />
 }

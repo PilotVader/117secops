@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation"
+import { LegacyRedirect } from "@/components/legacy-redirect"
 
 export default function FirewallRedirect() {
-  redirect("/")
+  return <LegacyRedirect destination="/" label="117 SecOps" />
 }
