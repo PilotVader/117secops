@@ -8,6 +8,7 @@ import Link from "next/link"
 import { ModeToggle } from "@/components/mode-toggle"
 import Logo3D from "@/components/3d-logo"
 import { motion } from "framer-motion"
+import { navItems, contactUrl } from "@/lib/profile"
 
 export function CyberHeader() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -22,13 +23,7 @@ export function CyberHeader() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const navItems = [
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
-    { name: "Projects", href: "/projects" },
-    { name: "Certifications", href: "/certifications" },
-    { name: "About", href: "/about" }
-  ]
+  // Menu items live in content/site/navigation.json (shared with Terminal Mode)
 
   return (
     <motion.header
@@ -86,7 +81,7 @@ export function CyberHeader() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.6 }}
             >
-              <Link href="https://www.linkedin.com/in/otori-samson/" target="_blank" rel="noopener noreferrer">
+              <Link href={contactUrl("LinkedIn") ?? "#"} target="_blank" rel="noopener noreferrer">
                 <Button
                   size="sm"
                   className="cyber-border bg-transparent text-foreground hover:bg-purple-600 hover:text-white"
@@ -176,7 +171,7 @@ export function CyberHeader() {
                   transition={{ delay: 0.5 }}
                 >
                   <Link
-                    href="https://www.linkedin.com/in/otori-samson/"
+                    href={contactUrl("LinkedIn") ?? "#"}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setIsMobileMenuOpen(false)}

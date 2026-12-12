@@ -7,6 +7,11 @@ const blogDirectory = path.join(process.cwd(), "content/blog")
 const publicDirectory = path.join(process.cwd(), "public")
 const dataDirectory = path.join(publicDirectory, "data")
 
+// Drafts (front matter `draft: true`) are left out of the production data.
+// `npm run dev` runs the generators with --include-drafts so drafts can be previewed locally.
+const includeDrafts = process.argv.includes("--include-drafts") || process.env.INCLUDE_DRAFTS === "1"
+const isDraft = (data) => data.draft === true || data.draft === "true"
+
 // Ensure directories exist
 if (!fs.existsSync(blogDirectory)) {
     console.warn("Blog directory does not exist, creating it...")
@@ -64,12 +69,17 @@ const parseBlogData = async () => {
                 readTime: parseInt(data.readTime || data.read_time || "5", 10), // Default read time if missing
                 image: data.image || "/placeholder.svg?height=300&width=600",
                 tags: normalizeArray(data.tags),
+                ...(isDraft(data) ? { draft: true } : {}),
             }
         }),
     )
 
+    const visible = blogPosts.filter((p) => includeDrafts || !p.draft)
+    const skipped = blogPosts.length - visible.length
+    if (skipped > 0) console.log(`Skipped ${skipped} draft post(s).`)
+
     // Sort blog posts by date
-    return blogPosts.sort((a, b) => {
+    return visible.sort((a, b) => {
         const dateA = new Date(a.date).getTime()
         const dateB = new Date(b.date).getTime()
         return dateB - dateA
@@ -89,6 +99,13 @@ const generateBlogData = async () => {
 
     // Write blog posts data to JSON file
     fs.writeFileSync(path.join(dataDirectory, "blog-posts.json"), JSON.stringify(posts, null, 2))
+
+    // Category counts, generated from the same posts so it can never drift from the Blog page
+    const categories = {}
+    posts.forEach((post) => {
+        categories[post.category] = (categories[post.category] || 0) + 1
+    })
+    fs.writeFileSync(path.join(dataDirectory, "blog-categories.json"), JSON.stringify(categories, null, 2))
 
     console.log("Blog data generated successfully!")
 }

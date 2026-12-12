@@ -11,22 +11,12 @@ import { Card } from "@/components/ui/card"
 import { useMemo, useState, useEffect } from "react"
 import { X } from "lucide-react"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { profile, sortCertifications } from "@/lib/profile"
 
 export function CertificationsPage() {
   const [selectedCertificate, setSelectedCertificate] = useState<null | { name: string; image: string }>(null)
 
-  const sortedCertifications = useMemo(() => {
-    return [...certifications].sort((a, b) => {
-      const yearA = parseInt(a.year, 10)
-      const yearB = parseInt(b.year, 10)
-
-      if (isNaN(yearA) || isNaN(yearB)) {
-        return 0
-      }
-
-      return yearB - yearA
-    })
-  }, [])
+  const sortedCertifications = useMemo(() => sortCertifications(certifications), [])
 
   return (
     <PageTransition>
@@ -270,39 +260,8 @@ function AwardCard({ award, index }: { award: Award; index: number }) {
    )
  }
 
-const certifications = [
-  {
-    name: "IBM IT Support Professional Certificate",
-    organization: "IBM & Coursera",
-    image: "/images/ibm-it-support-cert.png",
-    year: "2022",
-    description:
-      "Completed 7 courses covering IT fundamentals, hardware, software, networking, cybersecurity, cloud computing, and database essentials.",
-  },
-  {
-    name: "Google IT Support Professional Certificate",
-    organization: "Google & Coursera",
-    image: "/images/google-it-support-cert.png",
-    year: "2022",
-    description:
-      "Completed 5 courses covering troubleshooting, customer service, networking, operating systems, system administration, and security.",
-  },
-  {
-    name: "Microsoft Security, Compliance, and Identity Fundamentals",
-    organization: "Microsoft",
-    image: "/images/microsoft-security-cert.png",
-    year: "2025",
-    description: "Mastered fundamentals of security, compliance, and identity across Microsoft services and platforms.",
-  },
-  {
-    name: "ISO/IEC 27001:2022 Lead Auditor Certification",
-    organization: "Mastermind Assurance & Certification Ltd",
-    image: "/images/ISO-IEC-27001-Cert.png",
-    year: "2025",
-    description: "Completed intensive training covering ISMS principles, audit planning, evidence gathering, reporting, risk assessment, Annex A controls, and ISO 19011 auditing guidelines.",
-    certificateUrl: "https://learn.mastermindassurance.com/certificates/ezndpc9m98",
-  },
-]
+// Data lives in content/site/profile.json (shared with Terminal Mode). Edit it there, not here.
+const certifications: Certification[] = profile.certifications
 
 const achievements = [
   {

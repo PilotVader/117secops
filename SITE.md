@@ -1,7 +1,7 @@
 # SITE.md — 117secops.com
 
 Handover file for the Website Agent. Read this before every job on this site.
-Last updated: 11 December 2026 (written by Claude during the hand-over from Samson's Claude chat).
+Last updated: 12 December 2026 (Stage 6a: Terminal Mode rebuild, shared profile data, draft handling).
 
 ## 1. What this site is
 
@@ -36,21 +36,25 @@ Next.js 15 (App Router), TypeScript, Tailwind, Framer Motion, Radix UI. `output:
 |---|---|
 | Pages | `app/` (`about`, `blog`, `blog/[slug]`, `projects`, `projects/[slug]`, `portfolio`, `builds`, `builds/[slug]`, `firewall`, home = `app/page.tsx` + `app/HomeClientPage.tsx`) |
 | Header / navigation (desktop + mobile menu) | `components/cyber-header.tsx` |
-| Terminal Mode | `components/terminal-interface.tsx` |
-| Project write-ups | `content/projects/*.md` (61 files) |
+| Terminal Mode | `components/terminal-interface.tsx` (screen) + `lib/terminal/engine.ts` (commands); reads `public/data/terminal-index.json` |
+| Project write-ups | `content/projects/*.md` (62 files) |
 | Blog posts | `content/blog/*.md` **and** `public/data/blog-posts.json` (see warning below) |
 | Builds | `content/builds/*.md` (only `rialwrites.md`) |
-| Certificates + Achievements | hard-coded arrays in `app/portfolio/page.tsx` |
-| About page text, jobs, education | hard-coded in `app/about/page.tsx` |
-| Generated data | `public/data/*.json`, made by `scripts/generate-project-data.js`, `generate-blog-data.js`, `generate-builds-data.js` |
+| Certificates | `content/site/profile.json` (`certifications`), shown by `app/portfolio/page.tsx` and the terminal |
+| About page text, jobs, education, skills, contact links | `content/site/profile.json` (shared by the About page, the header and the terminal; loaded through `lib/profile.ts`) |
+| Menu items | `content/site/navigation.json` (header and terminal folders) |
+| Generated data | `public/data/*.json`, made by `scripts/generate-project-data.js`, `generate-blog-data.js`, `generate-builds-data.js`, `generate-terminal-index.js` |
 | Images | `public/` (plus some on Vercel Blob) |
 
 ### Warnings the agent must know
 
 1. **Blog source is now canonical.** The OpenClaw post now has a source file at `content/blog/openclaw-explained-2026.md`; the generator produces 15 blog records and must be run on every build.
-2. **All data generators run automatically.** `package.json` `prebuild` runs the project, blog and builds generators before every build.
-3. **Terminal Mode is hard-coded.** `terminal-interface.tsx` has its own fixed lists of projects (about 9 of 61), certifications and two blog posts that don't exist. That's why `cd projects` doesn't show everything. Fix: make the terminal read the same `public/data/*.json` the pages use.
-4. **Build checks are switched off.** `next.config.mjs` ignores TypeScript and ESLint errors during build. A build passing does not prove the code is fine — open the built pages and check them.
+2. **All data generators run automatically.** `package.json` `prebuild` runs the project, blog and builds generators, then `generate-terminal-index.js`, before every build. `predev` runs the same generators with `--include-drafts` for local preview.
+3. **Nothing in Terminal Mode is hard-coded (keep it that way).** The terminal reads only `public/data/terminal-index.json` (a small index, about 70 KB; it never loads the full `projects.json`) and `content/site/profile.json`. Folders mirror the menu (`navigation.json`); project folders mirror the Projects page tabs and blog folders mirror the blog categories, with names taken from the data. A new post or project appears in `ls`, `find`, `open` and tab completion on the next build with no terminal code change. `npm run test:terminal` checks the terminal against the pages' data.
+   - **Adding a new section** (for example Videos): add its data to `scripts/generate-terminal-index.js` (the index already has an empty `videos` list that turns on a `videos/` folder when filled) and add the page to `navigation.json`. Don't add lists to the terminal component.
+   - **Profile facts** (jobs, education, certifications, contact links) are edited once in `content/site/profile.json`; the About page, the Certifications page, the header and the terminal all read it.
+4. **Drafts:** a project, build or post with `draft: true` in its front matter shows up locally (`npm run dev` / `predev`, marked `[draft]` in the terminal) but is left out of the production build: pages, JSON and terminal index. Note: `predev` writes drafts into the tracked `public/data/*.json`; `prebuild` rewrites them without drafts, so don't commit data files straight after a dev run with drafts present; run `npm run prebuild` first.
+5. **Build checks are switched off.** `next.config.mjs` ignores TypeScript and ESLint errors during build. A build passing does not prove the code is fine — open the built pages and check them.
 
 ## 4. How a change goes live (the only allowed way)
 
@@ -93,7 +97,7 @@ Coding items go to the **Dev agent** as clearly written tasks. The Website agent
 
 **New features**
 14. **Videos section:** show the latest 117 SecOps YouTube videos on the home page (and a Videos page), pulled automatically from the channel's RSS feed at build time. Show them as thumbnails that play on the site when clicked. Use the cartoon host there. [Dev]
-15. **Terminal Mode rebuild:** reads the generated JSON, so `ls`/`cd projects`, `blog`, `certs` always list everything. [Dev]
+15. **Terminal Mode rebuild:** reads the generated JSON, so `ls`/`cd projects`, `blog`, `certs` always list everything. **Built locally (Stage 6a, branch `stage-6a-terminal`), waiting for Samson's review.** [Dev]
 16. **Automatic deployment** to Hostinger (section 5). **DONE**: GitHub Actions builds and deploys `out/` over SSH on pushes to `main`. [Dev + Samson]
 17. **Redesign:** better colours and layout. Show Samson a mockup before building it. [Dev]
 

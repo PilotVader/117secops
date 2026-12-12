@@ -14,6 +14,8 @@
       "Node.js"
     ],
     "summary": "A role-based platform for managing structured content requests and secure digital asset delivery.",
+    "category": "Software Development",
+    "date": "2026-12-12",
     "content": "\n## The Mission\n\nA web-based platform designed to manage structured content requests and digital\nproduct distribution within a multi-user environment. The system provides\nauthenticated access, role-based interaction flows, and persistent data handling\nfor orders, revisions, and downloadable assets.\n\n## Technical Highlights\n\n- **Role-Based Access Control (RBAC)**: Implemented secure logic to separate\n  Client, Writer, and Admin interfaces, ensuring data isolation and workflow\n  integrity.\n- **Unified Data Model**: Designed a scalable schema in Supabase to handle\n  diverse transaction types—both service-based orders (dynamic status tracking)\n  and digital products (instant delivery).\n- **Secure Workflow Engine**: Built robust, authenticated pathways for order\n  submission, real-time tracking, and revision loops, minimizing friction while\n  maintaining audit trails.\n"
   }
 ]

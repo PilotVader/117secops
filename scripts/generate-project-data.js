@@ -8,6 +8,11 @@ const projectsDirectory = path.join(process.cwd(), "content/projects")
 const publicDirectory = path.join(process.cwd(), "public")
 const dataDirectory = path.join(publicDirectory, "data")
 
+// Drafts (front matter `draft: true`) are left out of the production data.
+// `npm run dev` runs the generators with --include-drafts so drafts can be previewed locally.
+const includeDrafts = process.argv.includes("--include-drafts") || process.env.INCLUDE_DRAFTS === "1"
+const isDraft = (data) => data.draft === true || data.draft === "true"
+
 // Ensure directories exist
 if (!fs.existsSync(projectsDirectory)) {
   console.warn("Projects directory does not exist, creating it...")
@@ -119,12 +124,17 @@ const parseProjectData = async () => {
         technologies,
         images,
         series: data.series,
+        ...(isDraft(data) ? { draft: true } : {}),
       }
     }),
   )
 
+  const visible = projectsData.filter((p) => includeDrafts || !p.draft)
+  const skipped = projectsData.length - visible.length
+  if (skipped > 0) console.log(`Skipped ${skipped} draft project(s).`)
+
   // Sort projects by date
-  return projectsData.sort((a, b) => {
+  return visible.sort((a, b) => {
     if (a.date < b.date) {
       return 1
     } else {
