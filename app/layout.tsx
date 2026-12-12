@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description: 'Cybersecurity portfolio showcasing hands-on SOC analyst, DFIR, and threat hunting projects. Documented homelab experiments with SIEM, XDR, malware analysis, and security infrastructure.',
     images: [
       {
-        url: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/117%20Corporation%20no%20bg-5VVBXF0igK8jcCo43su7cpA2isco7t.png',
+        url: '/images/117-corporation.png',
         width: 1200,
         height: 630,
         alt: '117 SecOps Logo',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Cybersecurity Projects & Portfolio | 117 SecOps',
     description: 'Cybersecurity portfolio showcasing hands-on SOC analyst, DFIR, and threat hunting projects.',
-    images: ['https://hebbkx1anhila5yf.public.blob.vercel-storage.com/117%20Corporation%20no%20bg-5VVBXF0igK8jcCo43su7cpA2isco7t.png'],
+        images: ['/images/117-corporation.png'],
   },
   robots: {
     index: true,
@@ -56,8 +56,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/117%20Corporation%20no%20bg-5VVBXF0igK8jcCo43su7cpA2isco7t.png",
-        href: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/117%20Corporation%20no%20bg-5VVBXF0igK8jcCo43su7cpA2isco7t.png",
+        url: "/images/117-corporation.png",
+        href: "/images/117-corporation.png",
       },
     ],
   },
@@ -82,7 +82,7 @@ export default function RootLayout({
               '@type': 'Organization',
               name: '117 SecOps',
               url: 'https://www.117secops.com',
-              logo: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/117%20Corporation%20no%20bg-5VVBXF0igK8jcCo43su7cpA2isco7t.png',
+              logo: '/images/117-corporation.png',
               sameAs: [
                 'https://github.com/PilotVader',
                 'https://www.linkedin.com/in/otori-samson/',

@@ -9,7 +9,7 @@ solution: ""
 results: []
 category: "blue"
 tags: ["Blue Team", "Cloud", "Threat Hunting", "Microsoft Defender for Endpoint", "Ransomware Analysis", "Incident Response", "EDR", "KQL", "PowerShell"]
-image: "/images/projects/Zero-day-red.jpg"
+image: "/images/projects/defender-ransomware-response.png"
 technologies: ["Microsoft Defender for Endpoint", "KQL", "PowerShell", "Windows"]
 series:
   name: "Project 5.4: LOG(N) Pacific Internship: Threat Hunting Scenario 4: PwnCrypt Ransomware Outbreak"

@@ -71,6 +71,7 @@ export function SiteHeader() {
                       ? "text-white bg-slate-800"
                       : "text-slate-300 hover:text-white hover:bg-slate-800/50"
                   )}
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
                 </Link>

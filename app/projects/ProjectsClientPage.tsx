@@ -205,7 +205,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
 
             return (
               <TabsContent key={category} value={category} className="space-y-8">
-                <div className="grid grid-cols-2 md:grid-cols-2 2xl:grid-cols-3 gap-4 md:gap-8 items-stretch">
+                <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 md:gap-8 items-stretch">
                   {categoryEntries.map((entry, index) => (
                     <SeriesCard
                       key={entry.name}
@@ -315,6 +315,10 @@ interface SeriesCardProps {
 function SeriesCard({ seriesName, projects, index, openLightbox, openSeriesModal }: SeriesCardProps) {
   const firstProject = projects[0]
   const totalParts = projects.length
+  const displaySeriesName = seriesName
+    .replace(/^((Project\s+\d+(?:\.\d+)?):?\s*)\1/i, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim()
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
@@ -418,16 +422,16 @@ function SeriesCard({ seriesName, projects, index, openLightbox, openSeriesModal
           {/* Title */}
           <h3 className="text-xs md:text-xl font-semibold mb-1 md:mb-3 font-mono text-foreground leading-tight">
             {(() => {
-              const projectBoxMatch = seriesName.match(/^(Project\s+\d+(\.\d+)?)/i);
+              const projectBoxMatch = displaySeriesName.match(/^(Project\s+\d+(\.\d+)?)/i);
               if (projectBoxMatch) {
                 return (
                   <>
                     <span className="block md:hidden">{projectBoxMatch[1]}</span>
-                    <span className="hidden md:block">{seriesName}</span>
+                    <span className="hidden md:block">{displaySeriesName}</span>
                   </>
                 )
               }
-              return <span className="line-clamp-2">{seriesName}</span>
+              return <span className="line-clamp-2">{displaySeriesName}</span>
             })()}
           </h3>
 

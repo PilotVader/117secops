@@ -19,7 +19,7 @@ export default function Logo() {
         className="relative w-[4.32rem] h-[4.32rem] md:w-[5.04rem] md:h-[5.04rem] overflow-visible"
       >
         <Image
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/117%20Corporation%20no%20bg-5VVBXF0igK8jcCo43su7cpA2isco7t.png"
+          src="/images/117-corporation.png"
           alt="117 SECOPS Logo"
           fill
           className="object-contain"

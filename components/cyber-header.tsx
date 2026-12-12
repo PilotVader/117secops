@@ -118,7 +118,7 @@ export function CyberHeader() {
           {/* Mobile menu button with arrow hint */}
           <div className="md:hidden flex items-center gap-2">
             <motion.div
-              className="flex flex-col items-end"
+              className="hidden"
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5, duration: 0.5 }}
@@ -155,7 +155,7 @@ export function CyberHeader() {
               height: "auto",
             }}
             transition={{ duration: 0.3 }}
-            className="md:hidden border-t border-border bg-background/95 backdrop-blur-lg"
+            className="relative z-50 md:hidden border-t border-border bg-background/95 backdrop-blur-lg"
           >
             <nav className="py-4 space-y-2">
               {navItems.map((item, index) => (

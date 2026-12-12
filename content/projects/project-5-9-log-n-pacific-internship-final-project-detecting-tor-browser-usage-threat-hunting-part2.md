@@ -9,7 +9,7 @@ solution: ""
 results: []
 category: "blue"
 tags: ["Blue Team", "Cloud", "Threat Hunting", "Microsoft Defender for Endpoint", "TOR Browser", "KQL", "SOC Operations", "Endpoint Security", "Advanced Hunting"]
-image: "/images/projects/MDE VS TOR.png"
+image: "/images/projects/mde-vs-tor.png"
 technologies: ["Microsoft Defender for Endpoint", "KQL", "Windows", "Endpoint Security", "Advanced Hunting"]
 series:
   name: "Project 5.9: LOG(N) Pacific Internship Final Project – Detecting Tor Browser Usage on Corporate Endpoint - Threat Hunting Scenario"

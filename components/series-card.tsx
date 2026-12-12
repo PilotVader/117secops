@@ -21,6 +21,10 @@ export function SeriesCard({ seriesName, projects, index, openLightbox, openSeri
   const isInfrastructure = firstProject.category === "Infrastructure"
   const accentColor = isRed ? "red" : isInfrastructure ? "green" : "blue"
   const totalParts = projects.length
+  const displaySeriesName = seriesName
+    .replace(/^((Project\s+\d+(?:\.\d+)?):?\s*)\1/i, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim()
 
   return (
     <motion.div
@@ -63,7 +67,7 @@ export function SeriesCard({ seriesName, projects, index, openLightbox, openSeri
                     ? "text-green-500"
                     : "text-blue-500"}`}
             >
-              {seriesName}
+              {displaySeriesName}
             </CardTitle>
             <CardDescription className="text-sm line-clamp-2">
               {firstProject.description}
@@ -144,4 +148,4 @@ export function SeriesCard({ seriesName, projects, index, openLightbox, openSeri
       </Card>
     </motion.div>
   )
-} 
+}

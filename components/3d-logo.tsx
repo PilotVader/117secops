@@ -50,7 +50,7 @@ export default function Logo3D() {
           }}
         >
           <Image
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/117%20Corporation%20no%20bg-5VVBXF0igK8jcCo43su7cpA2isco7t.png"
+            src="/images/117-corporation.png"
             alt="117 SECOPS Logo"
             fill
             className="object-contain"

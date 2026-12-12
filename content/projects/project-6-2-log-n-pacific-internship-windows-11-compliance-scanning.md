@@ -6,7 +6,7 @@ author: "Samson Otori"
 client: "Personal Project"
 category: "blue"
 tags: ["Vulnerability Management", "Tenable", "Windows 11", "Compliance Scanning", "DISA STIG", "Azure", "Configuration Auditing"]
-image: "/images/projects/project-6-2/hq720.jpg"
+image: "/images/projects/project-6-2/tenable-scan-summary.png"
 technologies: ["Tenable Vulnerability Management", "Azure", "Windows 11", "DISA STIG", "Networking"]
 ---
 
