@@ -27,6 +27,25 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
 
   const currentUrl = typeof window !== 'undefined' ? window.location.href : `https://117secops.com/blog/${postData.slug}/`
 
+  const getCategoryColor = (category: string) => {
+    switch (category.toLowerCase()) {
+      case "foundations":
+        return "bg-blue-600/20 text-blue-400 border-blue-600/30"
+      case "incidents":
+        return "bg-red-600/20 text-red-400 border-red-600/30"
+      case "trends":
+        return "bg-purple-600/20 text-purple-400 border-purple-600/30"
+      case "insights":
+        return "bg-green-600/20 text-green-400 border-green-600/30"
+      case "resources":
+        return "bg-orange-600/20 text-orange-400 border-orange-600/30"
+      case "ai & automation":
+        return "bg-amber-600/20 text-amber-400 border-amber-600/30"
+      default:
+        return "bg-muted/50 text-muted-foreground border-border"
+    }
+  }
+
   // Share functions
   const shareOnTwitter = () => {
     window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(postData.title)}`, '_blank')
@@ -62,7 +81,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
           <div className="container mx-auto w-full min-w-0 px-4 py-12 md:py-16 max-w-4xl">
             {/* Category Badge */}
             <div className="flex justify-center mb-6">
-              <Badge className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-1.5 text-sm font-semibold rounded-full">
+              <Badge variant="outline" className={`${getCategoryColor(postData.category)} px-4 py-1.5 text-sm font-semibold rounded-full`}>
                 {postData.category}
               </Badge>
             </div>

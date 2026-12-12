@@ -17,6 +17,25 @@ interface RelatedPostsProps {
   currentSlug: string
 }
 
+const getCategoryColor = (category: string) => {
+  switch (category.toLowerCase()) {
+    case "foundations":
+      return "bg-blue-600/20 text-blue-400 border-blue-600/30"
+    case "incidents":
+      return "bg-red-600/20 text-red-400 border-red-600/30"
+    case "trends":
+      return "bg-purple-600/20 text-purple-400 border-purple-600/30"
+    case "insights":
+      return "bg-green-600/20 text-green-400 border-green-600/30"
+    case "resources":
+      return "bg-orange-600/20 text-orange-400 border-orange-600/30"
+    case "ai & automation":
+      return "bg-amber-600/20 text-amber-400 border-amber-600/30"
+    default:
+      return "bg-muted/50 text-muted-foreground border-border"
+  }
+}
+
 export function RelatedPosts({ posts, currentSlug }: RelatedPostsProps) {
   // Filter out current post and limit to 3
   const relatedPosts = posts.filter(post => post.slug !== currentSlug).slice(0, 3)
@@ -45,7 +64,7 @@ export function RelatedPosts({ posts, currentSlug }: RelatedPostsProps) {
             </div>
             
             <div className="p-5">
-              <Badge variant="secondary" className="mb-3 text-xs">
+              <Badge variant="outline" className={`${getCategoryColor(post.category)} mb-3 text-xs`}>
                 {post.category}
               </Badge>
               

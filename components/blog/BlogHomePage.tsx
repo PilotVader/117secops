@@ -17,6 +17,25 @@ export function BlogHomePage() {
   const allPosts = getAllBlogPosts()
   const categoryCounts = getCategoryCounts()
 
+  const getCategoryColor = (category: string) => {
+    switch (category.toLowerCase()) {
+      case "foundations":
+        return "bg-blue-600/20 text-blue-400 border-blue-600/30"
+      case "incidents":
+        return "bg-red-600/20 text-red-400 border-red-600/30"
+      case "trends":
+        return "bg-purple-600/20 text-purple-400 border-purple-600/30"
+      case "insights":
+        return "bg-green-600/20 text-green-400 border-green-600/30"
+      case "resources":
+        return "bg-orange-600/20 text-orange-400 border-orange-600/30"
+      case "ai & automation":
+        return "bg-amber-600/20 text-amber-400 border-amber-600/30"
+      default:
+        return "bg-muted/50 text-muted-foreground border-border"
+    }
+  }
+
   // Get featured post (most recent)
   const featuredPost = allPosts[0]
   const otherPosts = allPosts.slice(1)
@@ -40,17 +59,17 @@ export function BlogHomePage() {
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <motion.section
-        className="relative py-12 px-4 md:px-6 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800"
+        className="relative px-4 pt-12 md:px-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="max-w-7xl mx-auto px-6 mb-8">
+        <div className="max-w-7xl mx-auto px-6 mb-6">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
         </div>
-        <div className="container mx-auto text-center">
+        <div className="container mx-auto py-8 text-center">
           <motion.h1
-            className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-purple-400 bg-clip-text text-transparent"
+            className="text-3xl md:text-5xl font-bold tracking-tighter text-gradient"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -58,7 +77,7 @@ export function BlogHomePage() {
             Cybersecurity Insights
           </motion.h1>
           <motion.p
-            className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto"
+            className="text-xl text-muted-foreground max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -76,13 +95,13 @@ export function BlogHomePage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <div className="container mx-auto max-w-6xl">
-            <h2 className="text-2xl font-bold mb-8 text-slate-900 dark:text-slate-100">Featured Article</h2>
+          <div className="container mx-auto max-w-7xl">
+            <h2 className="text-2xl font-bold mb-8 text-foreground">Featured Article</h2>
             <Link
               href={`/blog/${featuredPost.slug}/`}
-              className="group block relative overflow-hidden rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 p-1 hover:shadow-2xl transition-all duration-300"
+              className="group block relative overflow-hidden rounded-2xl border border-primary/20 bg-card p-1 hover:shadow-2xl transition-all duration-300"
             >
-              <div className="relative bg-white dark:bg-slate-900 rounded-xl overflow-hidden">
+              <div className="relative bg-card rounded-xl overflow-hidden">
                 <div className="grid md:grid-cols-2 gap-0">
                   {/* Image */}
                   <div className="relative aspect-video md:aspect-auto overflow-hidden">
@@ -96,19 +115,19 @@ export function BlogHomePage() {
 
                   {/* Content */}
                   <div className="p-8 md:p-12 flex flex-col justify-center">
-                    <Badge variant="secondary" className="w-fit mb-4 bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">
+                    <Badge variant="outline" className={`w-fit mb-4 ${getCategoryColor(featuredPost.category)}`}>
                       {featuredPost.category}
                     </Badge>
 
-                    <h3 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                    <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors">
                       {featuredPost.title}
                     </h3>
 
-                    <p className="text-lg text-slate-600 dark:text-slate-400 mb-6 line-clamp-3">
+                    <p className="text-lg text-muted-foreground mb-6 line-clamp-3">
                       {featuredPost.excerpt}
                     </p>
 
-                    <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-500 mb-6">
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
                       <span className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
                         {new Date(featuredPost.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
@@ -119,7 +138,7 @@ export function BlogHomePage() {
                       </span>
                     </div>
 
-                    <div className="flex items-center text-purple-600 dark:text-purple-400 font-semibold group-hover:gap-3 transition-all">
+                    <div className="flex items-center text-primary font-semibold group-hover:gap-3 transition-all">
                       Read Article
                       <ArrowRight className="ml-2 h-5 w-5 transform group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -138,7 +157,7 @@ export function BlogHomePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.4 }}
       >
-        <div className="container mx-auto max-w-6xl">
+        <div className="container mx-auto max-w-7xl">
           <CategoryFilter
             selectedCategory={selectedCategory}
             onCategoryChange={handleCategoryChange}
@@ -149,7 +168,7 @@ export function BlogHomePage() {
 
       {/* Blog Posts Grid */}
       <section className="px-4 md:px-6 pb-20">
-        <div className="container mx-auto max-w-6xl">
+        <div className="container mx-auto max-w-7xl">
           {filteredPosts.length === 0 ? (
             <motion.div
               className="text-center py-16"
@@ -174,15 +193,15 @@ export function BlogHomePage() {
           ) : (
             <>
               <div className="mb-8">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+                <h2 className="text-2xl font-bold text-foreground">
                   {selectedCategory === "All" ? "Latest Articles" : `${selectedCategory} Articles`}
                 </h2>
-                <p className="text-slate-600 dark:text-slate-400 mt-2">
+                <p className="text-muted-foreground mt-2">
                   {filteredPosts.length} {filteredPosts.length === 1 ? 'article' : 'articles'} found
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 md:gap-8 items-stretch">
                 {filteredPosts.map((post, index) => (
                   <motion.div
                     key={post.slug}
@@ -192,10 +211,10 @@ export function BlogHomePage() {
                   >
                     <Link
                       href={`/blog/${post.slug}/`}
-                      className="group block h-full bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:border-purple-500/50 dark:hover:border-purple-500/30 transition-all duration-300"
+                      className="group block h-full bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:border-primary/50 transition-all duration-300"
                     >
                       {/* Image */}
-                      <div className="aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        <div className="aspect-video w-full overflow-hidden bg-muted">
                         <img
                           src={post.image}
                           alt={post.title}
@@ -205,19 +224,19 @@ export function BlogHomePage() {
 
                       {/* Content */}
                       <div className="p-6 flex flex-col h-[calc(100%-200px)]">
-                        <Badge variant="secondary" className="w-fit mb-3 text-xs">
+                        <Badge variant="outline" className={`w-fit mb-3 text-xs ${getCategoryColor(post.category)}`}>
                           {post.category}
                         </Badge>
 
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3 line-clamp-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                        <h3 className="text-xl font-bold text-foreground mb-3 line-clamp-2 group-hover:text-primary transition-colors">
                           {post.title}
                         </h3>
 
-                        <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 line-clamp-3 flex-grow">
+                        <p className="text-sm text-muted-foreground mb-4 line-clamp-3 flex-grow">
                           {post.excerpt}
                         </p>
 
-                        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-500 pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <div className="flex items-center justify-between text-xs text-muted-foreground pt-4 border-t border-border">
                           <div className="flex items-center gap-3">
                             <span className="flex items-center gap-1">
                               <Calendar className="h-3 w-3" />

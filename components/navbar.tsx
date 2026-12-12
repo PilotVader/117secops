@@ -94,7 +94,7 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   className="hidden lg:flex"
                 >
-                  Contact Me
+                  Connect with me
                 </Link>
               </Button>
             </motion.div>
@@ -148,7 +148,7 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Contact Me
+                Connect with me
               </a>
             </Button>
           </motion.div>

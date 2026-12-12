@@ -195,7 +195,7 @@ export default function HomeClientPage({ initialProjects }: { initialProjects: P
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Contact Me
+                  Connect with me
                 </a>
               </Button>
             </motion.div>

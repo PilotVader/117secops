@@ -3,7 +3,6 @@
 import type React from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import Image from "next/image"
 import {
   Mail,
   Phone,
@@ -29,7 +28,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 export default function AboutPage() {
   return (
     <PageTransition>
-      <div className="flex flex-col min-h-screen pt-20">
+      <div className="flex flex-col min-h-screen pt-20 overflow-x-hidden">
         <div className="px-4 pt-4 mb-2">
           <div className="max-w-7xl mx-auto px-6">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
@@ -54,8 +53,8 @@ export default function AboutPage() {
                 About Me
               </motion.h1>
               <motion.p className="text-xl max-w-3xl mx-auto text-gray-100" variants={fadeIn}>
-                Security analyst in training - breaking, fixing and documenting systems. 117secops is my public lab
-                notebook for offensive/defensive experiments.
+                Junior SOC Engineer focused on detection, investigation and practical security engineering. 117secops
+                is my public lab notebook for defensive and offensive security work.
               </motion.p>
             </motion.div>
           </div>
@@ -79,15 +78,16 @@ export default function AboutPage() {
         {/* Company History */}
         <section className="py-16 bg-background">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="max-w-5xl mx-auto">
               <motion.div
+                className="min-w-0"
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.4 }}
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold tracking-tight mb-6 text-gradient">My Story</h2>
-                <div className="space-y-4 text-muted-foreground">
+                <div className="space-y-4 text-muted-foreground leading-7">
                   <p>
                     My journey into cybersecurity wasn't planned; it evolved from curiosity, determination, and a deep desire to solve real-world problems.
                   </p>
@@ -101,7 +101,8 @@ export default function AboutPage() {
                     From there, I stepped into more technical roles, diving into security-focused work at Softdroom HQ. I didn't have all the answers, but I was always willing to learn, ask questions, and take on what others didn't want to.
                   </p>
                   <p>
-                    That drive eventually led me to pursue a master's degree in cybersecurity, where I'm deepening my knowledge and building on everything I've learned so far.
+                    That drive led me to complete an MSc in Cybersecurity, building on the practical experience I had
+                    gained across software, infrastructure and security work.
                   </p>
                   <p>
                     Today, I'm still that same curious person, always learning, building, and looking for ways to make systems more secure. I believe in doing work that matters, staying grounded in values like integrity and excellence, so as to help people feel confident in the technology they use every day.
@@ -111,69 +112,8 @@ export default function AboutPage() {
                   </p>
                 </div>
               </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.2 }}
-                viewport={{ once: true }}
-                className="relative rounded-lg overflow-hidden"
-              >
-                <div className="w-full">
-                  <Image
-                    src="/samson.PNG"
-                    alt="117SECOPS founder"
-                    width={800}
-                    height={600}
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-primary/10 opacity-0 hover:opacity-100 transition-opacity duration-400" />
-              </motion.div>
             </div>
           </div>
-        </section>
-
-        {/* Mission and Values */}
-        <section className="bg-purple-600 text-white py-20 relative overflow-hidden">
-          <motion.div
-            className="absolute inset-0 bg-purple-500/10 z-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
-          />
-          <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <motion.div
-              className="flex flex-col items-center text-center space-y-6"
-              variants={staggerContainer}
-              initial="initial"
-              animate="animate"
-            >
-              <motion.h2 className="text-4xl md:text-6xl font-bold tracking-tighter" variants={fadeIn}>
-                MY MISSION
-              </motion.h2>
-              <motion.p className="text-xl max-w-3xl mx-auto text-gray-100" variants={fadeIn}>
-                To develop the hands-on security expertise that protects modern businesses, while documenting my
-                journey openly at 117secops. I believe effective cybersecurity isn't just about tools, but
-                practical risk management that enables growth. Every lab, tutorial, and project brings me closer
-                to becoming the defender organizations need.
-              </motion.p>
-            </motion.div>
-          </div>
-
-          {/* Animated background elements */}
-          <motion.div
-            className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-primary/20 blur-3xl"
-            animate={{
-              x: [0, 30, 0],
-              y: [0, -30, 0],
-              opacity: [0.4, 0.6, 0.4],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Number.POSITIVE_INFINITY,
-              repeatType: "reverse",
-            }}
-          />
         </section>
 
         {/* Educational Background */}
@@ -191,20 +131,21 @@ export default function AboutPage() {
                 My academic journey
               </p>
             </motion.div>
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-2 gap-8 min-w-0">
               <motion.div
+                className="min-w-0"
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.4 }}
                 viewport={{ once: true }}
               >
-                <Card className="card-transition border-primary/10 h-full">
+                <Card className="card-transition border-primary/10 h-full min-w-0">
                   <CardHeader>
                     <CardTitle className="text-2xl text-primary">MSc Cybersecurity</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div>
-                      <p className="text-primary font-medium">Edge Hill University, UK | 2024 - Present</p>
+                        <p className="text-primary font-medium">Edge Hill University, UK | MSc completed | 2024 - 2025</p>
                       <p className="text-muted-foreground mt-2">
                         Focus: Advanced Professional Practice, Biometric Security, Forensic Computing and Malware Analysis, Information Security and Management, Infrastructure Security, Penetration, Testing and Ethics, Research and Development Project, Research Methods, Systems and Platform Security.
                       </p>
@@ -213,12 +154,13 @@ export default function AboutPage() {
                 </Card>
               </motion.div>
               <motion.div
+                className="min-w-0"
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.4, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <Card className="card-transition border-primary/10 h-full">
+                <Card className="card-transition border-primary/10 h-full min-w-0">
                   <CardHeader>
                     <CardTitle className="text-2xl text-primary">BSc Computer Science</CardTitle>
                   </CardHeader>
@@ -247,7 +189,7 @@ export default function AboutPage() {
               viewport={{ once: true }}
             >
               <h2 className="text-3xl font-bold tracking-tight text-gradient">Professional Profile</h2>
-              <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
+                <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
                 My professional experience, skills, and expertise
               </p>
             </motion.div>
@@ -259,26 +201,28 @@ export default function AboutPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.2 }}
               >
-                <TabsList className="border border-primary/20">
+                <TabsList className="border border-primary/20 w-full justify-start overflow-x-auto">
                   <TabsTrigger value="experience">Experience</TabsTrigger>
-                  <TabsTrigger value="skills">Skills</TabsTrigger>
-                  <TabsTrigger value="expertise">Expertise</TabsTrigger>
+                  <TabsTrigger value="skills-expertise">Skills &amp; Expertise</TabsTrigger>
                 </TabsList>
               </motion.div>
 
-              <TabsContent value="skills" className="space-y-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {skills.map((skill, index) => (
-                    <SkillCard key={index} skill={skill} index={index} />
-                  ))}
+              <TabsContent value="skills-expertise" className="space-y-10">
+                <div>
+                  <h3 className="text-2xl font-bold text-gradient mb-6">Skills</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {skills.map((skill, index) => (
+                      <SkillCard key={index} skill={skill} index={index} />
+                    ))}
+                  </div>
                 </div>
-              </TabsContent>
-
-              <TabsContent value="expertise" className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {expertise.map((item, index) => (
-                    <ExpertiseCard key={index} expertise={item} index={index} />
-                  ))}
+                <div>
+                  <h3 className="text-2xl font-bold text-gradient mb-6">Expertise</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {expertise.map((item, index) => (
+                      <ExpertiseCard key={index} expertise={item} index={index} />
+                    ))}
+                  </div>
                 </div>
               </TabsContent>
 
@@ -303,19 +247,19 @@ export default function AboutPage() {
               transition={{ duration: 0.4 }}
               viewport={{ once: true }}
             >
-              <motion.h2 className="text-3xl font-bold tracking-tight text-gradient">Contact Me</motion.h2>
+              <motion.h2 className="text-3xl font-bold tracking-tight text-gradient">Connect with me</motion.h2>
               <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
                 Check me on Github or reach out to me on linkedin
               </p>
             </motion.div>
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-2 gap-8 min-w-0">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="card-transition border-primary/10">
+                <Card className="card-transition border-primary/10 min-w-0">
                   <CardContent className="flex flex-col items-center text-center p-6">
                     <div className="bg-primary/10 p-3 rounded-full mb-4 group-hover:bg-primary/20 transition-colors duration-400">
                       <Github className="h-6 w-6 text-primary" />
@@ -338,7 +282,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.4, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <Card className="card-transition border-primary/10">
+                <Card className="card-transition border-primary/10 min-w-0">
                   <CardContent className="flex flex-col items-center text-center p-6">
                     <div className="bg-primary/10 p-3 rounded-full mb-4 group-hover:bg-primary/20 transition-colors duration-400">
                       <svg className="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="currentColor">
@@ -494,7 +438,7 @@ function ExperienceCard({ job, index }: { job: Job; index: number }) {
     >
       <Card className="overflow-hidden transition-all duration-400 hover:shadow-lg hover:shadow-primary/10 group card-transition border-primary/10">
         <CardHeader>
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3">
             <div>
               <CardTitle className="text-xl group-hover:text-primary transition-colors duration-400">
                 {job.title}
@@ -509,7 +453,7 @@ function ExperienceCard({ job, index }: { job: Job; index: number }) {
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">{job.description}</p>
           <div>
-            <h4 className="font-medium text-primary mb-2">Key Achievements:</h4>
+            <h4 className="font-medium text-primary mb-2">What I do:</h4>
             <ul className="space-y-1 text-muted-foreground">
               {job.achievements.map((achievement, i) => (
                 <li key={i} className="flex items-start">
@@ -592,6 +536,39 @@ const expertise: Expertise[] = [
 ]
 
 const experience: Job[] = [
+  {
+    title: "Junior SOC Engineer",
+    company: "Tailor Made Technologies",
+    period: "Jul 2026 - Present",
+    description: "United Kingdom (Full-time)",
+    achievements: [
+      "Monitor and investigate SIEM, EDR and IDS alerts in support of client environments.",
+      "Prepare incident reports and provide practical security guidance.",
+      "Support Cyber Essentials and Cyber Essentials Plus assessments."
+    ],
+  },
+  {
+    title: "SOC Analyst",
+    company: "MYDFIR",
+    period: "Jan 2026 - Jun 2026",
+    description: "Remote internship",
+    achievements: [
+      "Worked with Defender XDR, Microsoft Sentinel, Splunk, Sysmon and Windows Event Logs.",
+      "Investigated security activity and documented incident findings.",
+      "Built practical experience in alert analysis and defensive investigation."
+    ],
+  },
+  {
+    title: "Cyber Security Analyst",
+    company: "LOG(N) Pacific",
+    period: "Aug 2025 - Dec 2025",
+    description: "Remote internship",
+    achievements: [
+      "Worked on vulnerability management and DISA STIG compliance with Tenable.",
+      "Supported PowerShell remediation, EDR threat hunting and custom Microsoft Defender rules.",
+      "Worked with Azure Workbooks and documented security findings."
+    ],
+  },
   {
     title: "Cybersecurity Engineer",
     company: "Softdroom HQ",

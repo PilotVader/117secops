@@ -34,6 +34,10 @@ export function ProjectSidebar({ relatedProjects, oldestProjects, newestProjects
         return "bg-blue-600/20 text-blue-400 border-blue-600/30"
       case "cloud":
         return "bg-purple-600/20 text-purple-400 border-purple-600/30"
+      case "software development":
+        return "bg-cyan-600/20 text-cyan-400 border-cyan-600/30"
+      case "ai & agent systems":
+        return "bg-amber-600/20 text-amber-400 border-amber-600/30"
       case "all":
         return "bg-gray-600/20 text-gray-400 border-gray-600/30"
       default:
@@ -42,6 +46,18 @@ export function ProjectSidebar({ relatedProjects, oldestProjects, newestProjects
   }
 
   // Helper function to render project cards
+  const getProjectCategoryLabel = (project: Project) => {
+    if (project.category === "red") return "Red Team"
+    if (project.category === "Infrastructure") return "Infrastructure"
+    if (project.category === "Software Development") return "Software Development"
+    if (project.category === "AI & Agent Systems") return "AI & Agent Systems"
+    const tags = (project.tags || []).map((tag) => tag.toLowerCase())
+    if (tags.includes("software development")) return "Software Development"
+    if (tags.includes("ai & agent systems")) return "AI & Agent Systems"
+    if (tags.includes("cloud") || tags.includes("aws") || tags.includes("azure") || tags.includes("gcp")) return "Cloud"
+    return "Blue Team"
+  }
+
   const renderProjectCard = (project: Project) => (
     <Link key={project.slug} href={`/projects/${project.slug}`}>
       <motion.div
@@ -61,9 +77,9 @@ export function ProjectSidebar({ relatedProjects, oldestProjects, newestProjects
           <div className="flex items-center gap-2 mb-1">
             <Badge 
               variant="outline" 
-              className={`text-xs ${getCategoryColor(project.category === "red" ? "Red Team" : project.category === "Infrastructure" ? "Infrastructure" : "Blue Team")}`}
+              className={`text-xs ${getCategoryColor(getProjectCategoryLabel(project))}`}
             >
-              {project.category === "red" ? "Red Team" : project.category === "Infrastructure" ? "Infrastructure" : "Blue Team"}
+              {getProjectCategoryLabel(project)}
             </Badge>
           </div>
           <h4 className="font-medium text-sm text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-1">

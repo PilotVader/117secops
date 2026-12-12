@@ -4,6 +4,7 @@ import matter from "gray-matter"
 import { remark } from "remark"
 import html from "remark-html"
 import { cache } from "react"
+import buildsProjects from "@/public/data/builds-projects.json"
 
 const projectsDirectory = path.join(process.cwd(), "content/projects")
 const dataDirectory = path.join(process.cwd(), "public/data")
@@ -481,6 +482,29 @@ export function getProjectCategoryCounts(): { [key: string]: number } {
     
     // Count projects by category
     const categoryCounts: { [key: string]: number } = {}
+
+    // Builds are part of the Projects journal too, so include them in the
+    // sidebar totals alongside markdown-backed projects. Avoid double-counting
+    // if a build is later promoted into content/projects.
+    const projectSlugs = new Set(projects.map((project) => project.slug))
+    const buildProjects: Project[] = buildsProjects
+      .filter((build) => !projectSlugs.has(build.slug))
+      .map((build) => ({
+        slug: build.slug,
+        title: build.title,
+        description: build.summary,
+        date: "2026-12-12",
+        author: "Samson Otori",
+        client: "117 SecOps",
+        category: build.slug === "rialwrites" ? "Software Development" : "AI & Agent Systems",
+        tags: [build.slug === "rialwrites" ? "Software Development" : "AI & Agent Systems", ...build.techStack],
+        content: build.content,
+        image: build.image,
+        technologies: build.techStack,
+        images: [],
+        source: "build",
+      }))
+    projects = [...projects, ...buildProjects]
     
     // Add "All" category with total count
     categoryCounts["All"] = projects.length
@@ -493,7 +517,11 @@ export function getProjectCategoryCounts(): { [key: string]: number } {
       // Determine the primary category based on category field and tags
       let primaryCategory = "Blue Team"
       
-      if (category === "red" || tags.includes("red team")) {
+      if (category === "Software Development" || tags.includes("software development")) {
+        primaryCategory = "Software Development"
+      } else if (category === "AI & Agent Systems" || tags.includes("ai & agent systems")) {
+        primaryCategory = "AI & Agent Systems"
+      } else if (category === "red" || tags.includes("red team")) {
         primaryCategory = "Red Team"
       } else if (category === "Infrastructure" || tags.includes("infrastructure")) {
         primaryCategory = "Infrastructure"

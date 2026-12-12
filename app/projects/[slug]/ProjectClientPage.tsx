@@ -165,6 +165,9 @@ export default function ProjectClientPage({
                 if (normalizedTags.includes("blue team")) teamBadges.push("Blue Team")
                 if (normalizedTags.includes("red team")) teamBadges.push("Red Team")
                 if (normalizedTags.includes("cloud")) teamBadges.push("Cloud")
+                if (normalizedTags.includes("aws") || normalizedTags.includes("azure") || normalizedTags.includes("gcp")) {
+                  if (!teamBadges.includes("Cloud")) teamBadges.push("Cloud")
+                }
                 if (normalizedTags.includes("software development")) teamBadges.push("Software Development")
                 if (normalizedTags.includes("ai & agent systems")) teamBadges.push("AI & Agent Systems")
 
@@ -175,7 +178,9 @@ export default function ProjectClientPage({
                         ? "Red Team"
                         : project.category === "Infrastructure"
                           ? "Infrastructure"
-                          : project.category || "Software Development",
+                          : project.category === "blue"
+                            ? "Blue Team"
+                            : project.category || "Software Development",
                     ]
 
                 const labelToCategory = (label: string) =>

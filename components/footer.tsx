@@ -1,37 +1,32 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
+import { Github, Linkedin } from "lucide-react"
 
 export default function Footer() {
   return (
-    <footer className="bg-background py-5 border-t border-border">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="space-y-2">
-            <div className="flex items-center">
-              <div className="relative w-[3.6rem] h-[3.6rem]">
-                <Image
-                  src="/images/117-corporation.png"
-                  alt="117 SECOPS Logo"
-                  fill
-                  className="object-contain"
-                />
+    <footer className="bg-background px-4 py-8 md:px-6">
+      <div className="container mx-auto">
+        <div className="rounded-xl border border-border bg-card px-6 py-8 shadow-sm md:px-8">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0">
+              <div className="flex items-center gap-3">
+                <div className="relative h-10 w-10 shrink-0">
+                  <Image
+                    src="/images/117-corporation.png"
+                    alt="117 SecOps logo"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <p className="text-lg font-semibold text-foreground">Samson&apos;s Portfolio</p>
               </div>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Cybersecurity professional building, breaking, and securing digital systems.
+              </p>
             </div>
-            <p className="text-sm text-muted-foreground max-w-xs">
-              Cybersecurity professional specializing in protecting digital assets from evolving threats.
-            </p>
-                         <div className="pt-0">
-              <Button size="sm" className="cyber-border bg-transparent text-foreground hover:bg-purple-600 hover:text-white" asChild>
-                <a href="https://www.linkedin.com/in/otori-samson/" target="_blank" rel="noopener noreferrer">
-                  Contact Me
-                </a>
-              </Button>
-            </div>
-          </div>
-          <div>
-            <h3 className="font-medium text-sm mb-2 text-foreground">Quick Links</h3>
-            <ul className="space-y-0.5">
+
+            <nav aria-label="Footer navigation" className="lg:pt-2">
+              <ul className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:justify-center">
               <li>
                 <Link href="/" className="text-sm text-muted-foreground hover:text-primary">
                   Home
@@ -57,26 +52,36 @@ export default function Footer() {
                   About
                 </Link>
               </li>
-            </ul>
+              </ul>
+            </nav>
+
+            <div className="flex items-center gap-4 lg:pt-1">
+              <a
+                href="https://www.linkedin.com/in/otori-samson/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Linkedin className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/PilotVader"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Github className="h-5 w-5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
-          <div>
-            <h3 className="font-medium text-sm mb-2 text-foreground">117 SecOps Focus</h3>
-            <ul className="space-y-0.5">
-              <li className="text-sm text-muted-foreground">SOC operations</li>
-              <li className="text-sm text-muted-foreground">Detection engineering</li>
-              <li className="text-sm text-muted-foreground">Incident response</li>
-              <li className="text-sm text-muted-foreground">Threat hunting</li>
-              <li className="text-sm text-muted-foreground">Vulnerability management</li>
-              <li className="text-sm text-muted-foreground">Cyber Essentials</li>
-              <li className="text-sm text-muted-foreground">Offensive security</li>
-              <li className="text-sm text-muted-foreground">AI and agent security</li>
-            </ul>
+
+          <div className="mt-8 border-t border-border pt-4">
+            <p className="text-sm text-muted-foreground">
+              &copy; {new Date().getFullYear()} 117 SecOps
+            </p>
           </div>
-        </div>
-        <div className="border-t border-border mt-5 pt-3 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} 117 SecOps. Security work, documented clearly.
-          </p>
         </div>
       </div>
     </footer>

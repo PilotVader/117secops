@@ -34,6 +34,8 @@ export function BlogSidebar({ popularPosts, categoryCounts, className = "" }: Bl
         return "bg-green-600/20 text-green-400 border-green-600/30"
       case "resources":
         return "bg-orange-600/20 text-orange-400 border-orange-600/30"
+      case "ai & automation":
+        return "bg-amber-600/20 text-amber-400 border-amber-600/30"
       default:
         return "bg-muted/50 text-muted-foreground border-border"
     }

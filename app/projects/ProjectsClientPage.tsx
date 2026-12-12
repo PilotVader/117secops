@@ -116,7 +116,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
       }
       if (category === "Cloud") {
         const tags = (project.tags || []).map((t) => t.toLowerCase())
-        return tags.includes("cloud")
+        return tags.includes("cloud") || tags.includes("aws") || tags.includes("azure") || tags.includes("gcp")
       }
       if (category === "AI & Builds") {
         return project.category === "AI & Builds" || project.category === "AI & Agent Systems" || project.category === "Software Development"
@@ -194,7 +194,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.2 }}
           >
-            <TabsList className="border border-primary/20">
+            <TabsList className="border border-primary/20 w-full justify-start overflow-x-auto">
               <TabsTrigger value="all">All</TabsTrigger>
               <TabsTrigger value="blue">Blue Team</TabsTrigger>
               <TabsTrigger value="red">Red Team</TabsTrigger>
@@ -364,10 +364,23 @@ function SeriesCard({ seriesName, projects, index, openLightbox, openSeriesModal
     if (normalizedTags.includes("blue team")) teamBadges.push("Blue")
     if (normalizedTags.includes("red team")) teamBadges.push("Red")
     if (normalizedTags.includes("cloud")) teamBadges.push("Cloud")
+    if (normalizedTags.includes("aws") || normalizedTags.includes("azure") || normalizedTags.includes("gcp")) {
+      if (!teamBadges.includes("Cloud")) teamBadges.push("Cloud")
+    }
     if (normalizedTags.includes("software development")) teamBadges.push("Software Development")
     if (normalizedTags.includes("ai & agent systems")) teamBadges.push("AI & Agent Systems")
 
-    return teamBadges.length > 0 ? teamBadges : [project.category === "red" ? "Red" : project.category === "Infrastructure" ? "Infra" : project.category]
+    return teamBadges.length > 0
+      ? teamBadges
+      : [
+          project.category === "red"
+            ? "Red"
+            : project.category === "Infrastructure"
+              ? "Infra"
+              : project.category === "blue"
+                ? "Blue"
+                : project.category,
+        ]
   }
 
   const labelToCategory = (label: string) =>

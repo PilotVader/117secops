@@ -48,8 +48,7 @@ export function CyberHeader() {
               <Logo3D />
             </div>
             <div className="font-mono">
-              <div className="text-sm md:text-lg font-bold leading-tight">Samson's</div>
-              <div className="text-[10px] md:text-xs text-muted-foreground leading-tight">117 SecOps</div>
+              <div className="text-sm md:text-lg font-bold leading-tight">Samson's Portfolio</div>
             </div>
           </div>
 
@@ -92,7 +91,7 @@ export function CyberHeader() {
                   size="sm"
                   className="cyber-border bg-transparent text-foreground hover:bg-purple-600 hover:text-white"
                 >
-                  Contact Me
+                  Connect with me
                 </Button>
               </Link>
             </motion.div>
@@ -119,6 +118,9 @@ export function CyberHeader() {
               variant="ghost"
               size="sm"
               className="relative"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? (
@@ -133,6 +135,7 @@ export function CyberHeader() {
         {/* Mobile menu */}
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{
               opacity: 1,
@@ -182,7 +185,7 @@ export function CyberHeader() {
                       size="sm"
                       className="w-full cyber-border bg-transparent text-foreground hover:bg-purple-600 hover:text-white"
                     >
-                      Contact Me
+                      Connect with me
                     </Button>
                   </Link>
                 </motion.div>
