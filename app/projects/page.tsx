@@ -1,6 +1,7 @@
 import { getSortedProjectsData } from "@/lib/project"
 import ProjectsClientPage from "./ProjectsClientPage"
 import type { Metadata } from "next"
+import buildsProjects from "@/public/data/builds-projects.json"
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -17,6 +18,20 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const projects = await getSortedProjectsData()
+  const builds = buildsProjects.map((build) => ({
+    slug: build.slug,
+    title: build.title,
+    description: build.summary,
+    date: "2026-12-12",
+    author: "Samson Otori",
+    client: "117 SecOps",
+    category: build.slug === "rialwrites" ? "Software Development" as const : "Agentic Workflows" as const,
+    tags: [build.slug === "rialwrites" ? "Software Development" : "Agentic Workflows", ...build.techStack],
+    content: build.content,
+    image: build.image,
+    technologies: build.techStack,
+    source: "build" as const,
+  }))
 
-  return <ProjectsClientPage initialProjects={projects} />
+  return <ProjectsClientPage initialProjects={[...projects, ...builds]} />
 }

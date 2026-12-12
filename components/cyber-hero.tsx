@@ -171,9 +171,6 @@ export function CyberHero() {
                 <div className={`relative flex items-center ${
                   glitchActive ? 'text-red-300' : 'text-white'
                 }`}>
-                  <span className={`mr-2 font-bold ${
-                    glitchActive ? 'text-red-300' : 'text-white'
-                  }`}>NEW</span>
                   <span className={glitchActive ? 'text-red-300' : 'text-white'}>
                     {glitchText}
                   </span>
@@ -195,4 +192,4 @@ export function CyberHero() {
       )}
     </>
   )
-} 
+}

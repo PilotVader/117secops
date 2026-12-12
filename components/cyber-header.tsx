@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Menu, X, Terminal, Shield } from "lucide-react"
+import { Menu, X, Terminal } from "lucide-react"
 import Link from "next/link"
 import { ModeToggle } from "@/components/mode-toggle"
 import Logo3D from "@/components/3d-logo"
@@ -26,8 +26,7 @@ export function CyberHeader() {
     { name: "Home", href: "/" },
     { name: "Blog", href: "/blog" },
     { name: "Projects", href: "/projects" },
-    { name: "Portfolio", href: "/portfolio" },
-    { name: "Builds", href: "/builds" },
+    { name: "Certifications", href: "/certifications" },
     { name: "About", href: "/about" }
   ]
 
@@ -50,7 +49,7 @@ export function CyberHeader() {
             </div>
             <div className="font-mono">
               <div className="text-sm md:text-lg font-bold leading-tight">Samson's</div>
-              <div className="text-[10px] md:text-xs text-muted-foreground leading-tight">Cybersecurity Portfolio</div>
+              <div className="text-[10px] md:text-xs text-muted-foreground leading-tight">117 SecOps</div>
             </div>
           </div>
 
@@ -98,21 +97,6 @@ export function CyberHeader() {
               </Link>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.7 }}
-            >
-              <Link href="/firewall">
-                <Button
-                  size="sm"
-                  className="cyber-border bg-transparent text-foreground hover:bg-red-600 hover:text-white"
-                >
-                  <Shield className="w-4 h-4 mr-2" />
-                  ReadMe
-                </Button>
-              </Link>
-            </motion.div>
           </div>
 
           {/* Mobile menu button with arrow hint */}
@@ -199,22 +183,6 @@ export function CyberHeader() {
                       className="w-full cyber-border bg-transparent text-foreground hover:bg-purple-600 hover:text-white"
                     >
                       Contact Me
-                    </Button>
-                  </Link>
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6 }}
-                >
-                  <Link href="/firewall">
-                    <Button
-                      size="sm"
-                      className="w-full cyber-border bg-transparent text-foreground hover:bg-red-600 hover:text-white"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      <Shield className="w-4 h-4 mr-2" />
-                      ReadMe
                     </Button>
                   </Link>
                 </motion.div>

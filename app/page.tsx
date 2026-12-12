@@ -7,10 +7,10 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: 'Home',
-  description: 'Security analyst portfolio showcasing hands-on cybersecurity projects, threat hunting, DFIR, and homelab security infrastructure experiments. SOC analyst work, malware analysis, and documented security research.',
+  description: '117 SecOps documents hands-on security operations, threat hunting, incident response, and practical cybersecurity projects.',
   openGraph: {
-    title: 'Home | 117 SecOps - Cybersecurity Portfolio',
-    description: 'Security analyst portfolio showcasing hands-on cybersecurity projects, threat hunting, DFIR, and homelab security infrastructure experiments.',
+    title: 'Home | 117 SecOps',
+    description: '117 SecOps documents hands-on security operations, threat hunting, incident response, and practical cybersecurity projects.',
     url: 'https://www.117secops.com',
   },
   alternates: {

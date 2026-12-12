@@ -29,7 +29,7 @@ export function SiteHeader() {
     { name: "Home", href: "/" },
     { name: "Projects", href: "/projects" },
     { name: "Blog", href: "/blog" },
-    { name: "Builds", href: "/builds" },
+    { name: "Certifications", href: "/certifications" },
   ]
 
   const isActive = (href: string) => {

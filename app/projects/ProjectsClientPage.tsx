@@ -118,6 +118,12 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
         const tags = (project.tags || []).map((t) => t.toLowerCase())
         return tags.includes("cloud")
       }
+      if (category === "AI & Builds") {
+        return project.category === "AI & Builds" || project.category === "Agentic Workflows" || project.category === "Software Development"
+      }
+      if (category === "Software Development" || category === "Agentic Workflows") {
+        return project.category === category
+      }
       return project.category === category
     }
 
@@ -197,7 +203,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
             </TabsList>
           </motion.div>
 
-          {["all", "blue", "red", "Cloud", "Infrastructure"].map((category) => {
+          {["all", "blue", "red", "Cloud", "Infrastructure", "Software Development", "Agentic Workflows"].map((category) => {
             const isActive = category === activeCategory
             const allCategoryEntries = isActive ? filteredEntries : filterProjects(category)
             const categoryEntries = isActive ? paginatedEntries : allCategoryEntries.slice(0, ITEMS_PER_PAGE)
@@ -402,7 +408,7 @@ function SeriesCard({ seriesName, projects, index, openLightbox, openSeriesModal
             {renderBadges(true)}
           </div>
 
-          <Link href={`/projects/${firstProject.slug}/`}>
+          <Link href={firstProject.source === "build" ? `/builds/${firstProject.slug}/` : `/projects/${firstProject.slug}/`}>
             <Image
               src={firstProject.image || "/images/project-placeholder.svg"}
               alt={firstProject.title}

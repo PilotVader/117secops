@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.117secops.com'),
   title: {
     template: '%s | 117 SecOps',
-    default: 'Cybersecurity Projects & Portfolio | 117 SecOps'
+    default: '117 SecOps | Security Operations, Projects and Research'
   },
-  description: "Cybersecurity portfolio showcasing hands-on SOC analyst, DFIR, and threat hunting projects. Documented homelab experiments with SIEM, XDR, malware analysis, and security infrastructure.",
+  description: "117 SecOps documents hands-on security operations, detection engineering, threat hunting, incident response, vulnerability management, and practical lab work.",
   keywords: ['cybersecurity', 'SOC analyst', 'DFIR', 'threat hunting', 'SIEM', 'Wazuh', 'Elastic', 'homelab', 'malware analysis', 'security infrastructure', 'EDR', 'incident response'],
   authors: [{ name: 'Samson Otori' }],
   creator: 'Samson Otori',
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     locale: 'en_GB',
     url: 'https://www.117secops.com',
     siteName: '117 SecOps',
-    title: 'Cybersecurity Projects & Portfolio | 117 SecOps',
-    description: 'Cybersecurity portfolio showcasing hands-on SOC analyst, DFIR, and threat hunting projects. Documented homelab experiments with SIEM, XDR, malware analysis, and security infrastructure.',
+    title: '117 SecOps | Security Operations, Projects and Research',
+    description: '117 SecOps documents hands-on security operations, detection engineering, threat hunting, incident response, vulnerability management, and practical lab work.',
     images: [
       {
         url: '/images/117-corporation.png',
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cybersecurity Projects & Portfolio | 117 SecOps',
-    description: 'Cybersecurity portfolio showcasing hands-on SOC analyst, DFIR, and threat hunting projects.',
+    title: '117 SecOps | Security Operations, Projects and Research',
+    description: '117 SecOps security operations, projects and research.',
         images: ['/images/117-corporation.png'],
   },
   robots: {

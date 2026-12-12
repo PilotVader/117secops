@@ -48,8 +48,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/portfolio" className="text-sm text-muted-foreground hover:text-primary">
-                  Portfolio
+                <Link href="/certifications" className="text-sm text-muted-foreground hover:text-primary">
+                  Certifications
                 </Link>
               </li>
               <li>
@@ -60,19 +60,22 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="font-medium text-sm mb-2 text-foreground">Areas of Expertise</h3>
+            <h3 className="font-medium text-sm mb-2 text-foreground">117 SecOps Focus</h3>
             <ul className="space-y-0.5">
-              <li className="text-sm text-muted-foreground">Security Assessment</li>
-              <li className="text-sm text-muted-foreground">Penetration Testing</li>
-              <li className="text-sm text-muted-foreground">Secure Development</li>
-              <li className="text-sm text-muted-foreground">Incident Response</li>
-              <li className="text-sm text-muted-foreground">Compliance</li>
+              <li className="text-sm text-muted-foreground">SOC operations</li>
+              <li className="text-sm text-muted-foreground">Detection engineering</li>
+              <li className="text-sm text-muted-foreground">Incident response</li>
+              <li className="text-sm text-muted-foreground">Threat hunting</li>
+              <li className="text-sm text-muted-foreground">Vulnerability management</li>
+              <li className="text-sm text-muted-foreground">Cyber Essentials</li>
+              <li className="text-sm text-muted-foreground">Offensive security</li>
+              <li className="text-sm text-muted-foreground">AI and agent security</li>
             </ul>
           </div>
         </div>
         <div className="border-t border-border mt-5 pt-3 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} 117 SecOps. Samson Otori's cybersecurity portfolio.
+            &copy; {new Date().getFullYear()} 117 SecOps. Security work, documented clearly.
           </p>
         </div>
       </div>

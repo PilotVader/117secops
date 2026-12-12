@@ -11,8 +11,9 @@ import { Card } from "@/components/ui/card"
 import { useMemo, useState } from "react"
 import { X } from "lucide-react"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { redirect } from "next/navigation"
 
-export default function PortfolioPage() {
+export function CertificationsPage() {
   const [selectedCertificate, setSelectedCertificate] = useState<null | { name: string; image: string }>(null)
 
   const sortedCertifications = useMemo(() => {
@@ -33,7 +34,7 @@ export default function PortfolioPage() {
       <Background3D />
       <div className="px-4 pt-8">
         <div className="max-w-7xl mx-auto px-6">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Portfolio" }]} />
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Certifications" }]} />
         </div>
       </div>
       <div className="container mx-auto px-4 md:px-6 py-8">
@@ -44,10 +45,10 @@ export default function PortfolioPage() {
           animate="animate"
         >
           <motion.h1 className="text-3xl md:text-5xl font-bold tracking-tighter text-gradient" variants={fadeIn}>
-            My Portfolio
+            Certifications
           </motion.h1>
           <motion.p className="text-xl text-muted-foreground max-w-3xl" variants={fadeIn}>
-            Showcasing my expertise, certifications, and achievements in cybersecurity
+            Professional certifications and training across security, IT, and governance.
           </motion.p>
         </motion.div>
 
@@ -60,7 +61,6 @@ export default function PortfolioPage() {
           >
             <TabsList className="border border-primary/20">
               <TabsTrigger value="certifications">Certifications</TabsTrigger>
-              <TabsTrigger value="achievements">Achievements</TabsTrigger>
             </TabsList>
           </motion.div>
 
@@ -86,27 +86,6 @@ export default function PortfolioPage() {
           </TabsContent>
         </Tabs>
 
-        {/* Industry Recognition Section */}
-        <section className="mt-16">
-          <motion.div
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl font-bold tracking-tight text-gradient">Industry Recognition</h2>
-            <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-              Awards and recognition from leading cybersecurity organizations
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-            {awards.map((award, index) => (
-              <AwardCard key={index} award={award} index={index} />
-            ))}
-          </div>
-        </section>
       </div>
 
       {/* Certificate Lightbox */}
@@ -345,3 +324,7 @@ const awards = [
   },
  
 ]
+
+export default function PortfolioRedirect() {
+  redirect("/certifications/")
+}
