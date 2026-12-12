@@ -104,7 +104,7 @@ export function BlogContentRenderer({
       .replace(/^# (.*$)/gim, '\n<h1 class="text-4xl font-extrabold mt-16 mb-8 text-slate-900 dark:text-slate-100 tracking-tight">$1</h1>\n')
 
       // Images - Standard Markdown syntax ![alt](url) - handle before paragraph wrapping to avoid nesting div in p
-      .replace(/!\[([^\]]+)\]\(([^)]+)\)/g, '<div class="my-12 flex flex-col items-center"><img src="$2" alt="$1" class="rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 max-w-full h-auto" /></div>')
+      .replace(/!\[([^\]]+)\]\(([^)]+)\)/g, '<div class="my-6 flex justify-center"><img src="$2" alt="$1" class="w-full max-w-4xl rounded-xl shadow-lg border border-slate-200 dark:border-slate-700" /></div>')
 
 
       // Ensure all text lines are wrapped in paragraphs, but avoid double-wrapping

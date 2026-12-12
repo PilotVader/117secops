@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 117 SecOps diagram: How one email turns into mailbox access.
+     Editable: all labels are plain SVG text. Palette: 117 SecOps v4 only.
+     Conceptual only: no product logos, UI, payloads or exploit steps. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+     role="img" aria-labelledby="title desc" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="title">How one email turns into mailbox access</title>
+  <desc id="desc">Four steps from left to right: 1. A normal-looking email arrives. 2. The user opens it in Outlook on the web. 3. Hidden code runs inside their signed-in session. 4. The attacker can act as the user: read or send mail. Note: No password was stolen. The browser session was.</desc>
+
+  <!-- Background -->
+  <rect width="1600" height="900" fill="#0A0B10"/>
+
+  <!-- Heading -->
+  <text x="800" y="110" text-anchor="middle" font-size="52" font-weight="700" fill="#EDEFF7">How one email turns into mailbox access</text>
+  <text x="800" y="165" text-anchor="middle" font-size="26" font-weight="600" fill="#FFC23D">Exchange Server OWA zero-day (CVE-2026-145693)</text>
+
+  <!-- Step boxes -->
+  <g stroke-width="3">
+    <rect x="40"   y="250" width="320" height="360" rx="20" fill="#151826" stroke="#EDEFF7"/>
+    <rect x="440"  y="250" width="320" height="360" rx="20" fill="#151826" stroke="#EDEFF7"/>
+    <rect x="840"  y="250" width="320" height="360" rx="20" fill="#151826" stroke="#FFC23D"/>
+    <rect x="1240" y="250" width="320" height="360" rx="20" fill="#151826" stroke="#FF3355"/>
+  </g>
+
+  <!-- Step numbers -->
+  <g font-size="28" font-weight="700" text-anchor="middle" fill="#0A0B10">
+    <circle cx="200"  cy="250" r="28" fill="#EDEFF7"/><text x="200"  y="260">1</text>
+    <circle cx="600"  cy="250" r="28" fill="#EDEFF7"/><text x="600"  y="260">2</text>
+    <circle cx="1000" cy="250" r="28" fill="#FFC23D"/><text x="1000" y="260">3</text>
+    <circle cx="1400" cy="250" r="28" fill="#FF3355"/><text x="1400" y="260">4</text>
+  </g>
+
+  <!-- Generic icons -->
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1: envelope -->
+    <g stroke="#EDEFF7">
+      <rect x="160" y="318" width="80" height="56" rx="6"/>
+      <polyline points="160,322 200,352 240,322"/>
+    </g>
+    <!-- 2: generic browser window -->
+    <g stroke="#EDEFF7">
+      <rect x="560" y="314" width="80" height="62" rx="6"/>
+      <line x1="560" y1="330" x2="640" y2="330"/>
+    </g>
+    <!-- 3: code chevrons -->
+    <g stroke="#FFC23D">
+      <polyline points="978,322 956,345 978,368"/>
+      <polyline points="1022,322 1044,345 1022,368"/>
+      <line x1="1008" y1="318" x2="992" y2="372"/>
+    </g>
+    <!-- 4: person -->
+    <g stroke="#FF3355">
+      <circle cx="1400" cy="330" r="16"/>
+      <path d="M1370,376 C1370,354 1430,354 1430,376"/>
+    </g>
+  </g>
+
+  <!-- Step labels -->
+  <g font-size="28" font-weight="600" text-anchor="middle" fill="#EDEFF7">
+    <text x="200" y="450"><tspan x="200">A normal-looking</tspan><tspan x="200" dy="38">email arrives</tspan></text>
+    <text x="600" y="450"><tspan x="600">The user opens it</tspan><tspan x="600" dy="38">in Outlook on</tspan><tspan x="600" dy="38">the web</tspan></text>
+    <text x="1000" y="450"><tspan x="1000">Hidden code runs</tspan><tspan x="1000" dy="38">inside their</tspan><tspan x="1000" dy="38">signed-in session</tspan></text>
+    <text x="1400" y="450" fill="#FF3355"><tspan x="1400">The attacker can</tspan><tspan x="1400" dy="38">act as the user:</tspan><tspan x="1400" dy="38">read or send mail</tspan></text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#EDEFF7" stroke-width="4" fill="#EDEFF7">
+    <line x1="370" y1="430" x2="414" y2="430"/><polygon points="430,430 412,420 412,440" stroke="none"/>
+    <line x1="770" y1="430" x2="814" y2="430"/><polygon points="830,430 812,420 812,440" stroke="none"/>
+    <line x1="1170" y1="430" x2="1214" y2="430"/><polygon points="1230,430 1212,420 1212,440" stroke="none"/>
+  </g>
+
+  <!-- Key note -->
+  <rect x="260" y="680" width="1080" height="110" rx="16" fill="#151826" stroke="#FF3355" stroke-width="3"/>
+  <text x="800" y="748" text-anchor="middle" font-size="36" font-weight="700" fill="#EDEFF7">No password was stolen. <tspan fill="#FF3355">The browser session was.</tspan></text>
+
+  <!-- Brand -->
+  <text x="1560" y="860" text-anchor="end" font-size="24" font-weight="600" fill="#EDEFF7">117 SecOps</text>
+</svg>
