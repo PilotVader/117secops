@@ -137,7 +137,32 @@ export interface Terminal {
   execute: (input: string, state: State) => Result
   complete: (input: string, state: State) => { value: string; options: string[] }
   welcome: () => Line[]
+  /** Visible rows of the folder-tree panel for the given cwd and manually expanded folders. */
+  treeRows: (cwd: string[], expanded?: Iterable<string>) => TreeRow[]
 }
+
+/** One row of the folder-tree panel. key is the folder path joined with "/" ("" = root). */
+export interface TreeRow {
+  key: string
+  name: string
+  label?: string
+  depth: number
+  type: "dir" | "file"
+  expanded: boolean
+  /** this folder is the current directory */
+  current: boolean
+  /** this folder contains the current directory */
+  onPath: boolean
+  /** number of entries inside a folder */
+  count?: number
+  draft?: boolean
+  /** terminal command a click runs (always through the engine) */
+  command: string
+}
+
+/** Anonymous visitor identity used by the prompt. Terminal Mode never shows a personal name. */
+export const SITE_USER = "user"
+export const SITE_HOST = "117secops"
 
 export interface CommandDef {
   name: string
@@ -149,9 +174,7 @@ export interface CommandDef {
 }
 
 export function createTerminal(index: TerminalIndex, profile: TerminalProfile): Terminal {
-  const userName = (profile.name || index.user.name || "user").split(/\s+/)[0].toLowerCase()
-  const host = "117secops"
-  const prompt = (cwd: string[]) => `${userName}@${host}:${wrapPath(cwd)}$`
+  const prompt = (cwd: string[]) => `${SITE_USER}@${SITE_HOST}:${wrapPath(cwd)}$`
 
   // Root folders follow the site menu (Home is the root itself). A menu page with
   // no matching content type is shown as a page file that opens that page.
@@ -667,7 +690,13 @@ export function createTerminal(index: TerminalIndex, profile: TerminalProfile): 
           ? ok(state, lsLines(nodeAt(["videos"])!, true))
           : ok(state, [line(seg("No videos published yet.", "dim"))]),
     },
-    { name: "about", usage: "about", aliases: ["whoami", "bio"], description: "who I am", run: (_a, state) => ok(state, bioLines()) },
+    { name: "about", usage: "about", aliases: ["bio"], description: "about the site owner (same as the About page)", run: (_a, state) => ok(state, bioLines()) },
+    {
+      name: "whoami",
+      usage: "whoami",
+      description: "your session",
+      run: (_a, state) => ok(state, [line(seg(SITE_USER, "accent")), line(seg("anonymous visitor on ", "dim"), seg(`${SITE_HOST}.com`, "dim"), seg(" · for the site owner's profile type ", "dim"), run("about"))]),
+    },
     { name: "experience", usage: "experience", description: "work experience (same as the About page)", run: (_a, state) => ok(state, experienceLines()) },
     { name: "education", usage: "education", description: "education (same as the About page)", run: (_a, state) => ok(state, educationLines()) },
     { name: "skills", usage: "skills", description: "skills and expertise", run: (_a, state) => ok(state, skillsLines()) },
@@ -796,12 +825,40 @@ export function createTerminal(index: TerminalIndex, profile: TerminalProfile): 
 
   function welcome(): Line[] {
     return [
-      line(seg(`${profile.name} — ${profile.headline}`, "head")),
+      line(seg(`${SITE_HOST}.com terminal`, "head"), seg(`  · signed in as ${SITE_USER} (visitor)`, "dim")),
       line(seg(`${index.counts.projects} project write-ups · ${index.counts.blog} blog posts · ${index.certifications.length} certifications`, "dim")),
       line(seg("Try ", "dim"), run("help"), seg(", ", "dim"), run("ls"), seg(", ", "dim"), run("latest"), seg(", ", "dim"), run("find wazuh"), seg(" or ", "dim"), run("open 6.4")),
       ...(index.drafts ? [line(seg("Local preview: drafts are included.", "warn"))] : []),
     ]
   }
 
-  return { index, profile, commands, prompt, execute, complete, welcome }
+  // ---------- folder tree panel ----------
+
+  function treeRows(cwd: string[], expanded: Iterable<string> = []): TreeRow[] {
+    const open = new Set(expanded)
+    const cwdKey = cwd.join("/")
+    const rows: TreeRow[] = []
+    const isDraft = (n: Node) => n.type === "file" && (n.ref.kind === "project" || n.ref.kind === "post" || n.ref.kind === "video") && !!n.ref.item.draft
+    const walk = (path: string[], depth: number) => {
+      for (const n of children(path)) {
+        const key = n.path.join("/")
+        if (n.type === "dir") {
+          const onPath = cwdKey === key || cwdKey.startsWith(key + "/")
+          const isOpen = onPath || open.has(key)
+          rows.push({
+            key, name: nodeName(n), label: n.label, depth, type: "dir", expanded: isOpen,
+            current: cwdKey === key, onPath, count: children(n.path).length, command: `cd ${wrapPath(n.path)} && ls`,
+          })
+          if (isOpen) walk(n.path, depth + 1)
+        } else {
+          rows.push({ key, name: nodeName(n), depth, type: "file", expanded: false, current: false, onPath: false, draft: isDraft(n) || undefined, command: `cat ${wrapPath(n.path)}` })
+        }
+      }
+    }
+    rows.push({ key: "", name: "~", depth: 0, type: "dir", expanded: true, current: cwd.length === 0, onPath: true, count: children([]).length, command: "cd ~ && ls" })
+    walk([], 1)
+    return rows
+  }
+
+  return { index, profile, commands, prompt, execute, complete, welcome, treeRows }
 }

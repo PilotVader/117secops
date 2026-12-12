@@ -206,7 +206,8 @@ const pages = (navigation.items || []).map((item) => {
 const index = {
   version: 1,
   drafts: includeDrafts,
-  user: { name: profile.name, handle: profile.handle, headline: profile.headline },
+  // Terminal Mode is anonymous: the prompt user is a generic visitor, never a personal name.
+  user: { name: "user" },
   pages,
   folders: { projects: projectFolderList(), blog: blogFolderList() },
   counts: {

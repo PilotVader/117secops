@@ -88,7 +88,7 @@ const pageAllCards = cards(pageProjects)
   check("cd / goes home", exec("cd /", ["blog", "incidents"]).cwd.length === 0)
   check("cd with no argument goes home", exec("cd", ["blog"]).cwd.length === 0)
   check("cd blog/incidents then pwd", text(exec("pwd", exec("cd blog/incidents").cwd).lines) === "~/blog/incidents")
-  check("prompt shape", term.prompt(["blog", "incidents"]) === "samson@117secops:~/blog/incidents$", term.prompt(["blog", "incidents"]))
+  check("prompt shape", term.prompt(["blog", "incidents"]) === "user@117secops:~/blog/incidents$", term.prompt(["blog", "incidents"]))
   check("cd projects works from another folder", exec("cd projects", ["blog", "incidents"]).cwd.join("/") === "projects")
   check("cd into a file is refused", text(exec("cd about/bio").lines).includes("not a folder"))
 }
@@ -182,7 +182,7 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   const want = ["ls", "cd", "pwd", "tree", "open", "cat", "find", "latest", "projects", "blog", "certs", ...(index.videos.length ? ["videos"] : []), "about", "whoami", "experience", "education", "skills", "contact", "help", "clear", "history", "exit"]
   const missing = want.filter((w) => !new RegExp(`(^|\\s|\\()${w}\\b`, "m").test(help))
   check("help lists every command (generated from the registry)", missing.length === 0, missing.join(", "))
-  check("whoami works", text(exec("whoami").lines).includes(profile.name))
+  check("whoami is the anonymous visitor", text(exec("whoami").lines).startsWith("user\n") && !text(exec("whoami").lines).includes(profile.name))
   check("latest shows 5 posts + 5 projects", (text(exec("latest").lines).match(/^\d{4}-\d{2}-\d{2}/gm) || []).length === 10)
   check("history lists commands", text(term.execute("history", { cwd: [], history: ["ls", "help"] }).lines).includes("help"))
   check("clear effect", exec("clear").effect?.type === "clear")
@@ -204,6 +204,61 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   const drafts = [...index.projects, ...index.blog].filter((x) => x.draft)
   if (index.drafts) results.push(`INFO  index built with drafts (local preview): ${drafts.map((d) => d.slug).join(", ") || "none"}`)
   else check("production index has no drafts", drafts.length === 0, drafts.map((d) => d.slug).join(", "))
+}
+
+// 10. anonymous identity (no personal name in the terminal's own chrome)
+{
+  const first = profile.name.split(/\s+/)[0]
+  const last = profile.name.split(/\s+/).slice(-1)[0]
+  const personal = new RegExp(`${first}|${last}|${profile.handle}`, "i")
+  check("prompt is user@117secops:~/projects$", term.prompt(["projects"]) === "user@117secops:~/projects$", term.prompt(["projects"]))
+  check("prompt at root is user@117secops:~$", term.prompt([]) === "user@117secops:~$")
+  const r = exec("cd blog/incidents")
+  check("prompt follows cwd after cd", term.prompt(r.cwd) === "user@117secops:~/blog/incidents$", term.prompt(r.cwd))
+  check("welcome text has no personal name", !personal.test(text(term.welcome())), text(term.welcome()).split("\n")[0])
+  check("index user is anonymous", index.user.name === "user" && !personal.test(JSON.stringify(index.user)), JSON.stringify(index.user))
+  const ui = fs.readFileSync(path.join(root, "components/terminal-interface.tsx"), "utf8")
+  check("terminal UI shows no profile name, handle, initials or ID card", !/profile\.(name|handle|idCard|headline)|rotateY|initials/.test(ui))
+  const tree = term.treeRows([], [])
+  check("tree has no personal name", !personal.test(tree.map((x) => x.name + (x.label || "")).join(" ")))
+  check("help has no personal name", !personal.test(text(exec("help").lines)))
+}
+
+// 11. folder tree panel (follows cwd, expandable, clickable through the engine)
+{
+  const rows0 = term.treeRows([])
+  const top = rows0.filter((r) => r.depth === 1).map((r) => r.name)
+  const rootDirs = text(exec("ls").lines).match(/^[a-z0-9-]+(?=\/)/gm) || []
+  check("tree root = ls root folders", rootDirs.every((d) => top.includes(d)) && top.filter((n) => rows0.find((r) => r.name === n && r.depth === 1).type === "dir").length === rootDirs.length, top.join(", "))
+  check("tree root row is current at ~", rows0[0].key === "" && rows0[0].current && rows0.filter((r) => r.current).length === 1)
+  check("tree folders start closed", rows0.filter((r) => r.depth === 1 && r.type === "dir").every((r) => !r.expanded) && rows0.every((r) => r.depth <= 1))
+  const cwd = ["projects", "blue-team"]
+  const rows = term.treeRows(cwd)
+  const cur = rows.filter((r) => r.current)
+  check("cd projects/blue-team highlights that folder only", cur.length === 1 && cur[0].key === "projects/blue-team")
+  check("parents of cwd are open and marked onPath", ["projects"].every((k) => rows.find((r) => r.key === k)?.expanded && rows.find((r) => r.key === k)?.onPath))
+  const projFolders = rows.filter((r) => r.depth === 2 && r.key.startsWith("projects/")).map((r) => r.name)
+  check("projects branch shows the data-derived folders", JSON.stringify(projFolders) === JSON.stringify(index.folders.projects.map((f) => f.name)), projFolders.join(", "))
+  const items = rows.filter((r) => r.key.startsWith("projects/blue-team/"))
+  check("current folder lists its items (same count as ls)", items.length === index.folders.projects.find((f) => f.name === "blue-team").count, String(items.length))
+  check("blog stays closed when not expanded", rows.find((r) => r.key === "blog")?.expanded === false && !rows.some((r) => r.key.startsWith("blog/")))
+  const rows2 = term.treeRows(cwd, ["blog"])
+  const blogFolders = rows2.filter((r) => r.depth === 2 && r.key.startsWith("blog/")).map((r) => r.name)
+  check("manually expanding blog shows its categories", JSON.stringify(blogFolders) === JSON.stringify(index.folders.blog.map((f) => f.name)), blogFolders.join(", "))
+  const certRows = term.treeRows(["certifications"]).filter((r) => r.key.startsWith("certifications/"))
+  check("certifications branch lists every certificate", certRows.length === index.certifications.length)
+  const aboutRows = term.treeRows(["about"]).filter((r) => r.key.startsWith("about/")).map((r) => r.name)
+  check("about branch lists bio/experience/education/skills/contact", aboutRows.join(",") === "bio,experience,education,skills,contact", aboutRows.join(","))
+  check("videos folder only when videos exist", rows0.some((r) => r.key === "videos") === index.videos.length > 0)
+  const folderRow = rows.find((r) => r.key === "blog")
+  const res = term.execute(folderRow.command, { cwd, history: [] })
+  check("clicking a tree folder runs cd + ls through the engine", folderRow.command === "cd ~/blog && ls" && res.cwd.join("/") === "blog" && text(res.lines).includes("total: "))
+  const item = items[0]
+  const res2 = term.execute(item.command, { cwd: [], history: [] })
+  check("clicking a tree item runs cat through the engine", item.command.startsWith("cat ~/projects/blue-team/") && text(res2.lines).includes("link: /projects/"), item.command)
+  const deep = term.treeRows(["blog", "incidents"])
+  check("tree follows a deeper cd (blog/incidents current, blog open)", deep.find((r) => r.current)?.key === "blog/incidents" && deep.find((r) => r.key === "blog").expanded && !deep.find((r) => r.key === "projects").expanded)
+  check("tree keys are unique", new Set(rows2.map((r) => r.key)).size === rows2.length)
 }
 
 console.log(results.join("\n"))

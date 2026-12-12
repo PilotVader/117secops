@@ -4,14 +4,15 @@
 // Content comes from public/data/terminal-index.json (generated at build time by
 // scripts/generate-terminal-index.js) and content/site/profile.json. Nothing here is
 // hard-coded: new projects, posts and certifications show up automatically.
-// Commands live in lib/terminal/engine.ts.
+// Commands live in lib/terminal/engine.ts. Terminal Mode is anonymous: the prompt is
+// user@117secops and no personal name or ID card is shown.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react"
 import { useRouter } from "next/navigation"
 
 import { motion } from "framer-motion"
 import { profile } from "@/lib/profile"
-import { createTerminal, type Action, type Line, type Segment, type Style, type Terminal, type TerminalIndex } from "@/lib/terminal/engine"
+import { createTerminal, SITE_HOST, SITE_USER, type Action, type Line, type Segment, type Style, type Terminal, type TerminalIndex, type TreeRow } from "@/lib/terminal/engine"
 
 interface Entry {
   id: number
@@ -72,6 +73,84 @@ function useVisualViewport() {
   return box
 }
 
+/**
+ * Folder tree of the whole site, built from the same generated index as the commands.
+ * It follows cwd (current folder highlighted, its parents opened). Clicking a folder runs
+ * `cd … && ls`, clicking an item runs `cat …`, both through the terminal engine.
+ * The arrow only opens or closes a folder in the panel.
+ */
+function FolderTree({
+  rows,
+  onRun,
+  onToggle,
+  compact,
+}: {
+  rows: TreeRow[]
+  onRun: (command: string) => void
+  onToggle: (key: string) => void
+  compact?: boolean
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const currentKey = rows.find((r) => r.current)?.key
+  useEffect(() => {
+    const el = ref.current?.querySelector<HTMLElement>("[data-current='true']")
+    el?.scrollIntoView({ block: "nearest" })
+  }, [currentKey])
+  return (
+    <div ref={ref} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden" data-terminal-tree role="tree" aria-label="Site folders">
+      {rows.map((r) => {
+        const indent = { paddingLeft: `${r.depth * (compact ? 0.75 : 1)}rem` }
+        const rowCls = `flex items-center gap-1 min-w-0 rounded ${r.current ? "bg-red-500/20 ring-1 ring-red-500" : r.onPath ? "bg-red-500/5" : ""}`
+        return (
+          <div
+            key={r.key || "~"}
+            className={rowCls}
+            style={indent}
+            role="treeitem"
+            aria-expanded={r.type === "dir" ? r.expanded : undefined}
+            aria-current={r.current ? "location" : undefined}
+            data-tree-row
+            data-key={r.key}
+            data-type={r.type}
+            data-current={r.current ? "true" : "false"}
+            data-expanded={r.type === "dir" ? String(r.expanded) : undefined}
+          >
+            {r.type === "dir" && r.key !== "" ? (
+              <button
+                type="button"
+                onClick={() => onToggle(r.key)}
+                className="w-5 shrink-0 text-red-400 hover:text-red-300 disabled:opacity-40"
+                aria-label={`${r.expanded ? "Close" : "Open"} ${r.name}`}
+                disabled={r.onPath}
+                data-tree-toggle
+              >
+                {r.expanded ? "▾" : "▸"}
+              </button>
+            ) : (
+              <span className="w-5 shrink-0 text-gray-600" aria-hidden="true">
+                {r.type === "dir" ? "▾" : "·"}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => onRun(r.command)}
+              title={r.command}
+              data-command={r.command}
+              className={`min-w-0 truncate text-left py-0.5 hover:underline ${
+                r.type === "dir" ? (r.current ? "text-white font-bold" : "text-blue-400") : "text-gray-300"
+              } ${compact ? "text-[0.8125rem]" : "text-[0.8125rem]"}`}
+            >
+              {r.type === "dir" ? (r.key === "" ? "~" : r.name + "/") : r.name}
+            </button>
+            {r.type === "dir" && r.count !== undefined && <span className="shrink-0 text-[0.75rem] text-gray-500">({r.count})</span>}
+            {r.draft && <span className="shrink-0 text-[0.75rem] text-yellow-400">draft</span>}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function TerminalInterface({ onClose }: { onClose: () => void }) {
   const router = useRouter()
   const isMobile = useIsMobile()
@@ -84,6 +163,8 @@ export function TerminalInterface({ onClose }: { onClose: () => void }) {
   const [history, setHistory] = useState<string[]>([])
   const [historyPos, setHistoryPos] = useState<number | null>(null)
   const [currentTime, setCurrentTime] = useState<Date | null>(null)
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
+  const [treeOpen, setTreeOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const nextId = useRef(1)
@@ -247,7 +328,24 @@ export function TerminalInterface({ onClose }: { onClose: () => void }) {
     )
   }
 
-  const prompt = terminal ? terminal.prompt(cwd) : `${profile.name.split(" ")[0].toLowerCase()}@117secops:~$`
+  const prompt = terminal ? terminal.prompt(cwd) : `${SITE_USER}@${SITE_HOST}:~$`
+
+  const treeRows = useMemo(() => (terminal ? terminal.treeRows(cwd, expanded) : []), [terminal, cwd, expanded])
+  const toggleFolder = useCallback((key: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }, [])
+  const runFromTree = useCallback(
+    (command: string) => {
+      runCommand(command)
+      if (!isMobile) inputRef.current?.focus()
+    },
+    [runCommand, isMobile],
+  )
 
   const output = (
     <div className="min-w-0 text-[0.875rem] leading-6">
@@ -316,8 +414,6 @@ export function TerminalInterface({ onClose }: { onClose: () => void }) {
     </div>
   )
 
-  const card = profile.idCard
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -332,11 +428,26 @@ export function TerminalInterface({ onClose }: { onClose: () => void }) {
       {isMobile ? (
         <div className="flex flex-col h-full min-w-0">
           <div className="flex justify-between items-center px-4 py-3 border-b-2 border-red-500 shrink-0">
-            <div role="heading" aria-level={1} className="text-lg font-bold text-red-500 truncate">{profile.name}</div>
+            <div role="heading" aria-level={1} className="text-lg font-bold text-red-500 truncate">{SITE_HOST} terminal</div>
+            <button
+              type="button"
+              onClick={() => setTreeOpen((v) => !v)}
+              className="ml-auto mr-2 text-red-400 font-bold text-[0.875rem] px-3 py-1 border border-red-500 rounded"
+              aria-expanded={treeOpen}
+              data-tree-button
+              disabled={!terminal}
+            >
+              tree {treeOpen ? "▴" : "▾"}
+            </button>
             <button onClick={onClose} className="text-red-500 hover:text-red-400 font-bold text-[0.875rem] px-3 py-1 border border-red-500 rounded">
               EXIT
             </button>
           </div>
+          {treeOpen && (
+            <div className="shrink-0 max-h-[38%] flex flex-col min-h-0 min-w-0 border-b-2 border-red-500 px-3 py-2" data-terminal-tree-panel>
+              <FolderTree rows={treeRows} onRun={runFromTree} onToggle={toggleFolder} compact />
+            </div>
+          )}
           <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-3 min-w-0" onClick={(e) => e.target === e.currentTarget && inputRef.current?.focus()}>
             {output}
             {inputLine}
@@ -379,36 +490,15 @@ export function TerminalInterface({ onClose }: { onClose: () => void }) {
           </div>
 
           <div className="flex flex-1 overflow-hidden border-2 border-red-500 min-h-0">
-            <div className="w-1/3 hidden lg:flex items-center justify-center p-8 border-r-2 border-red-500">
-              <motion.div
-                initial={{ rotateY: 0 }}
-                animate={{ rotateY: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="relative w-80 h-48 bg-gradient-to-br from-red-500/10 to-red-600/10 border-2 border-red-500 rounded-lg p-6 backdrop-blur-sm"
-                style={{ transformStyle: "preserve-3d", perspective: "1000px" }}
-              >
-                <div className="flex flex-col h-full">
-                  <div className="flex items-start space-x-4">
-                    {/* initials badge: public/placeholder-user.jpg is a corrupted file, so no photo is shown */}
-                    <div aria-hidden="true" className="w-16 h-16 shrink-0 rounded-full border-2 border-red-500 flex items-center justify-center text-red-400 text-xl font-bold">
-                      {profile.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div role="heading" aria-level={2} className="text-xl font-bold text-red-300 mb-1">{profile.name}</div>
-                      <div className="text-red-400 text-[0.875rem] mb-2">@{profile.handle}</div>
-                      <div className="text-red-500 text-[0.75rem]">{card.role}</div>
-                      <div className="text-red-500 text-[0.75rem]">{card.specialty}</div>
-                    </div>
-                  </div>
-                  <div className="mt-auto text-[0.75rem] text-red-400/70">
-                    <div>Portfolio: {card.portfolio}</div>
-                    <div>Status: {card.status}</div>
-                  </div>
-                </div>
-              </motion.div>
+            <div className="w-2/5 lg:w-1/3 max-w-md flex flex-col min-h-0 min-w-0 p-4 border-r-2 border-red-500" data-terminal-tree-panel>
+              <div className="flex items-center justify-between gap-2 mb-2 shrink-0">
+                <span className="text-red-400 font-bold text-[0.875rem]">site tree</span>
+                <span className="text-[0.75rem] text-gray-500 truncate">{terminal ? terminal.prompt(cwd).replace(/\$$/, "") : ""}</span>
+              </div>
+              {terminal ? <FolderTree rows={treeRows} onRun={runFromTree} onToggle={toggleFolder} /> : <div className="text-gray-500 text-[0.875rem]">loading…</div>}
             </div>
 
-            <div className="w-full lg:w-2/3 flex flex-col p-6 min-w-0 min-h-0">
+            <div className="flex-1 flex flex-col p-6 min-w-0 min-h-0">
               <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden mb-4 min-w-0" onClick={(e) => e.target === e.currentTarget && inputRef.current?.focus()}>
                 {output}
                 {inputLine}
