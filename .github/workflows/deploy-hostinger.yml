@@ -1,8 +1,10 @@
 # Build the static export and optionally upload it to Hostinger over SSH.
-# Deployment is manual and starts in dry-run mode until the production setup is approved.
+# Pushes to main deploy automatically. Manual runs start in dry-run mode for review.
 name: Build and deploy to Hostinger
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       dry_run:
