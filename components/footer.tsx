@@ -58,9 +58,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Desktop footer (unchanged) */}
+      {/* Desktop footer: same soft grey as the mobile panel in light mode; dark mode keeps the card colour. */}
       <div className="container mx-auto hidden md:block">
-        <div className="rounded-xl border border-border bg-card px-6 py-8 shadow-sm md:px-8">
+        <div className="rounded-xl border border-zinc-200 bg-zinc-100 px-6 py-8 shadow-sm dark:border-border dark:bg-card md:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <div className="flex items-center gap-3">

@@ -83,7 +83,7 @@
       {
         "name": "ai-automation",
         "label": "AI & Automation",
-        "count": 1
+        "count": 2
       },
       {
         "name": "resources",
@@ -100,7 +100,7 @@
   "counts": {
     "projects": 62,
     "projectCards": 28,
-    "blog": 16,
+    "blog": 17,
     "certifications": 4,
     "videos": 0
   },
@@ -1619,6 +1619,31 @@
     }
   ],
   "blog": [
+    {
+      "slug": "agentic-hacking-speed-problem-not-magic-problem",
+      "title": "Agentic Hacking Is a Speed Problem, Not a Magic Problem",
+      "category": "AI & Automation",
+      "folder": "ai-automation",
+      "date": "2026-12-13",
+      "year": "2026",
+      "readTime": 9,
+      "excerpt": "Agentic offensive frameworks can plan a sequence, use ordinary security tools, read the results, retry after failure, and continue toward an operator-set goal. The defensive lesson is practical: reduce exposed attack paths, limit secrets and privileges, and detect behaviour at machine speed.",
+      "tags": [
+        "agentic AI",
+        "ARTEX",
+        "PentAGI",
+        "CAIRN",
+        "CyberStrikeAI",
+        "AI security",
+        "threat detection",
+        "blue team",
+        "SOC",
+        "secrets management",
+        "cloud security",
+        "incident response"
+      ],
+      "route": "/blog/agentic-hacking-speed-problem-not-magic-problem/"
+    },
     {
       "slug": "nemesiis-asp-net-iis-patch-restart-investigate",
       "title": "NemesIIS: Patch, Restart, Then Investigate Your ASP.NET Servers",
