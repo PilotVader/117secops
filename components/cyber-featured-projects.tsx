@@ -7,6 +7,14 @@ import Link from "next/link"
 import Image from "next/image"
 import { Project } from "@/lib/project"
 import { Shield, Terminal, Zap, ArrowRight, Cloud } from "lucide-react"
+import {
+  MobileCompactCard,
+  estimateReadMinutes,
+  formatCardDate,
+  fullProjectLabel,
+  projectBadgeClass,
+  splitProjectTitle,
+} from "@/components/mobile-compact-card"
 
 interface CyberFeaturedProjectsProps {
   projects: Project[]
@@ -119,7 +127,28 @@ export function CyberFeaturedProjects({ projects }: CyberFeaturedProjectsProps) 
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-12">
+        {/* Mobile: compact single-column cards (desktop grid below is unchanged) */}
+        <div className="md:hidden space-y-3 mb-10">
+          {projects.map((project) => {
+            const { label, title } = splitProjectTitle(project.title)
+            const badge = fullProjectLabel(getProjectBadges(project)[0])
+            const minutes = estimateReadMinutes(project.content)
+            return (
+              <MobileCompactCard
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                label={label}
+                title={title}
+                meta={[formatCardDate(project.date), minutes ? `${minutes} min read` : ""].filter(Boolean)}
+                badge={{ label: badge, className: projectBadgeClass(badge) }}
+                excerpt={project.description}
+                cta="View project"
+              />
+            )
+          })}
+        </div>
+
+        <div className="hidden md:grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-12">
           {projects.map((project, index) => (
             <motion.div
               key={project.slug}

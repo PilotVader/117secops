@@ -79,7 +79,11 @@ export function CategoryFilter({ selectedCategory, onCategoryChange, categoryCou
 
   return (
     <motion.div
-      className="flex flex-wrap justify-center gap-3 mb-8"
+      // Mobile: tidy 2-column grid of full-width, 44px-tall buttons ("All" spans both columns).
+      // md+: the original centred, wrapping row.
+      className="grid grid-cols-2 gap-2 mb-6 md:flex md:flex-wrap md:justify-center md:gap-3 md:mb-8"
+      role="group"
+      aria-label="Filter articles by category"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.2 }}
@@ -95,14 +99,18 @@ export function CategoryFilter({ selectedCategory, onCategoryChange, categoryCou
               cyber-border bg-card/30 text-foreground transition-all duration-300
               ${selectedCategory === category.id ? getActiveCategoryColor(category.id) : ''}
               ${getCategoryColor(category.id)}
-              hover:scale-105
+              md:hover:scale-105
+              h-11 w-full min-w-0 justify-start px-2 md:px-3 md:h-9 md:w-auto md:justify-center
+              ${category.id === "All" ? "col-span-2" : ""}
             `}
+            aria-pressed={selectedCategory === category.id}
             onClick={() => onCategoryChange(category.id)}
           >
-            {getCategoryIcon(category.id)}
-            <span className="ml-2">{category.label}</span>
-            <span className="ml-2 px-2 py-1 bg-muted/50 rounded-full text-xs">
-              {postCount}
+            {/* Icons hidden on phones so full category names fit without "…". */}
+            <span className="hidden md:inline-flex" aria-hidden="true">{getCategoryIcon(category.id)}</span>
+            <span className="min-w-0 text-left text-[13px] whitespace-normal leading-tight md:ml-2 md:text-sm md:whitespace-nowrap">{category.label}</span>
+            <span className="ml-auto pl-1.5 md:ml-2 md:pl-0">
+              <span className="block px-1.5 md:px-2 py-1 bg-muted/50 rounded-full text-xs">{postCount}</span>
             </span>
           </Button>
         )

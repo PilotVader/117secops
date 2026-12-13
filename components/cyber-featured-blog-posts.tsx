@@ -7,6 +7,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { BlogPost } from "@/components/blog/BlogCard"
 import { BookOpen, ArrowRight } from "lucide-react"
+import { MobileCompactCard, blogBadgeClass, formatCardDate } from "@/components/mobile-compact-card"
 
 interface CyberFeaturedBlogPostsProps {
   blogPosts: BlogPost[]
@@ -72,7 +73,23 @@ export function CyberFeaturedBlogPosts({ blogPosts }: CyberFeaturedBlogPostsProp
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-12">
+        {/* Mobile: compact single-column cards (desktop grid below is unchanged) */}
+        <div className="md:hidden space-y-3 mb-10">
+          {blogPosts.map((post) => (
+            <MobileCompactCard
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              label="Write-up"
+              title={post.title}
+              meta={[formatCardDate(post.date), `${post.readTime} min read`]}
+              badge={{ label: post.category, className: blogBadgeClass(post.category) }}
+              excerpt={post.excerpt}
+              cta="Read article"
+            />
+          ))}
+        </div>
+
+        <div className="hidden md:grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 mb-12">
           {blogPosts.map((post, index) => (
             <motion.div
               key={post.slug}
