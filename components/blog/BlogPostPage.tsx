@@ -132,7 +132,7 @@ export default function BlogPostPage({ slug }: BlogPostPageProps) {
           <div className="relative aspect-video rounded-lg overflow-hidden mb-8">
             <Image
               src={post.image}
-              alt={post.title}
+              alt={post.imageAlt || post.title}
               fill
               className="object-cover"
             />

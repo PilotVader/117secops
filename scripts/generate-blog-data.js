@@ -68,6 +68,8 @@ const parseBlogData = async () => {
                 category: data.category || "General",
                 readTime: parseInt(data.readTime || data.read_time || "5", 10), // Default read time if missing
                 image: data.image || "/placeholder.svg?height=300&width=600",
+                // Optional hero image description from front matter (used as the img alt text).
+                ...(data.imageAlt ? { imageAlt: String(data.imageAlt) } : {}),
                 tags: normalizeArray(data.tags),
                 ...(isDraft(data) ? { draft: true } : {}),
             }

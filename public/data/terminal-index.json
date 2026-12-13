@@ -66,14 +66,14 @@
     ],
     "blog": [
       {
-        "name": "insights",
-        "label": "Insights",
+        "name": "incidents",
+        "label": "Incidents",
         "count": 5
       },
       {
-        "name": "incidents",
-        "label": "Incidents",
-        "count": 4
+        "name": "insights",
+        "label": "Insights",
+        "count": 5
       },
       {
         "name": "foundations",
@@ -100,7 +100,7 @@
   "counts": {
     "projects": 62,
     "projectCards": 28,
-    "blog": 15,
+    "blog": 16,
     "certifications": 4,
     "videos": 0
   },
@@ -1619,6 +1619,30 @@
     }
   ],
   "blog": [
+    {
+      "slug": "nemesiis-asp-net-iis-patch-restart-investigate",
+      "title": "NemesIIS: Patch, Restart, Then Investigate Your ASP.NET Servers",
+      "category": "Incidents",
+      "folder": "incidents",
+      "date": "2026-12-13",
+      "year": "2026",
+      "readTime": 8,
+      "excerpt": "CVE-2026-142748 is a critical, actively exploited flaw in the runtime-compilation pipeline used by classic ASP.NET on .NET Framework. Learn who is exposed, why a reboot matters, and what to investigate after patching.",
+      "tags": [
+        "NemesIIS",
+        "CVE-2026-142748",
+        "Microsoft IIS",
+        "ASP.NET",
+        ".NET Framework",
+        "remote code execution",
+        "patch management",
+        "incident response",
+        "blue team",
+        "SOC",
+        "homelab"
+      ],
+      "route": "/blog/nemesiis-asp-net-iis-patch-restart-investigate/"
+    },
     {
       "slug": "one-email-mailbox-access-exchange-xss",
       "title": "How One Email Can Become Mailbox Access Without Stealing a Password",
