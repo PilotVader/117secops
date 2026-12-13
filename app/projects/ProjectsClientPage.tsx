@@ -14,8 +14,19 @@ import { ProjectSeriesModal } from "@/components/project-series-modal"
 import type { Project } from "@/lib/project"
 import { Shield, Terminal, Zap, ArrowRight, Cloud } from "lucide-react"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import {
+  MobileCompactCard,
+  estimateReadMinutes,
+  formatCardDate,
+  fullProjectLabel,
+  projectBadgeClass,
+  splitProjectTitle,
+} from "@/components/mobile-compact-card"
 
 const ITEMS_PER_PAGE = 12
+
+// Phone-only sizing for the project filter tabs: 44px tall, wrapping labels. md+ keeps the default trigger.
+const mobileTab = "min-h-[44px] whitespace-normal text-center leading-tight md:min-h-0 md:whitespace-nowrap md:leading-5"
 
 interface SeriesEntry {
   name: string
@@ -194,14 +205,16 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.2 }}
           >
-            <TabsList className="border border-primary/20 w-full justify-start overflow-x-auto">
-              <TabsTrigger value="all">All</TabsTrigger>
-              <TabsTrigger value="blue">Blue Team</TabsTrigger>
-              <TabsTrigger value="red">Red Team</TabsTrigger>
-              <TabsTrigger value="Cloud">Cloud</TabsTrigger>
-              <TabsTrigger value="Infrastructure">Infrastructure</TabsTrigger>
-              <TabsTrigger value="Software Development">Software Development</TabsTrigger>
-              <TabsTrigger value="AI & Agent Systems">AI &amp; Agent Systems</TabsTrigger>
+            {/* Mobile: every filter visible in a 2-column grid (no hidden, sideways-scrolling tabs).
+                md+: the original single scrolling row. */}
+            <TabsList className="border border-primary/20 w-full grid grid-cols-2 gap-1 h-auto md:inline-flex md:h-10 md:gap-0 md:justify-start md:overflow-x-auto">
+              <TabsTrigger value="all" className={mobileTab + " col-span-2"}>All</TabsTrigger>
+              <TabsTrigger value="blue" className={mobileTab}>Blue Team</TabsTrigger>
+              <TabsTrigger value="red" className={mobileTab}>Red Team</TabsTrigger>
+              <TabsTrigger value="Cloud" className={mobileTab}>Cloud</TabsTrigger>
+              <TabsTrigger value="Infrastructure" className={mobileTab}>Infrastructure</TabsTrigger>
+              <TabsTrigger value="Software Development" className={mobileTab}>Software Development</TabsTrigger>
+              <TabsTrigger value="AI & Agent Systems" className={mobileTab}>AI &amp; Agent Systems</TabsTrigger>
             </TabsList>
           </motion.div>
 
@@ -421,7 +434,30 @@ function SeriesCard({ seriesName, projects, index, openLightbox, openSeriesModal
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="relative h-full"
     >
-      <div className="cyber-border bg-card/50 backdrop-blur-sm rounded-lg overflow-hidden h-full flex flex-col md:min-h-[500px] cursor-pointer" onClick={() => openSeriesModal(seriesName, projects)}>
+      {/* Mobile: compact editorial card, no image. Single projects open directly; series open the parts list. */}
+      {(() => {
+        const { label, title } = splitProjectTitle(displaySeriesName, firstProject.source === "build" ? "Build log" : "Project log")
+        const badge = fullProjectLabel(getTeamBadges(firstProject)[0] || "Blue")
+        const latest = projects.reduce<string | undefined>((d, p) => (p.date && (!d || p.date > d) ? p.date : d), undefined)
+        const minutes = estimateReadMinutes(firstProject.content)
+        const isSeries = totalParts > 1
+        return (
+          <MobileCompactCard
+            className="md:hidden"
+            label={label}
+            title={title}
+            meta={[formatCardDate(latest), isSeries ? `${totalParts} parts` : minutes ? `${minutes} min read` : ""].filter(Boolean)}
+            badge={{ label: badge, className: projectBadgeClass(badge) }}
+            excerpt={firstProject.description}
+            cta={isSeries ? `View ${totalParts} parts` : "View project"}
+            {...(isSeries
+              ? { onClick: () => openSeriesModal(seriesName, projects) }
+              : { href: `/projects/${firstProject.slug}/` })}
+          />
+        )
+      })()}
+
+      <div className="cyber-border bg-card/50 backdrop-blur-sm rounded-lg overflow-hidden h-full hidden md:flex flex-col md:min-h-[500px] cursor-pointer" onClick={() => openSeriesModal(seriesName, projects)}>
         {/* Project Image */}
         <div className="aspect-video relative overflow-hidden">
           {/* Mobile Badge Overlay */}

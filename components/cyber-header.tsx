@@ -43,7 +43,11 @@ export function CyberHeader() {
               <Logo3D />
             </div>
             <div className="font-mono">
-              <div className="text-sm md:text-lg font-bold leading-tight">Samson's Portfolio</div>
+              {/* Phones show the site name; md+ keeps the existing desktop title. */}
+              <div className="text-base md:text-lg font-bold leading-tight">
+                <span className="md:hidden">117Secops</span>
+                <span className="hidden md:inline">Samson's Portfolio</span>
+              </div>
             </div>
           </div>
 
@@ -112,7 +116,7 @@ export function CyberHeader() {
             <Button
               variant="ghost"
               size="sm"
-              className="relative"
+              className="relative h-11 w-11 p-0"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"

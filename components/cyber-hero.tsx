@@ -139,11 +139,12 @@ export function CyberHero() {
           </p>
 
           {/* Action buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <Link href="/projects">
+          {/* All three buttons share Explore My Work's natural width (13rem = 208px). */}
+          <div className="flex flex-col sm:flex-row items-center gap-4 justify-center mb-16">
+            <Link href="/projects" className="block w-52">
               <Button 
                 size="lg" 
-                className="cyber-border bg-transparent text-foreground hover:bg-purple-600 hover:text-white"
+                className="w-full cyber-border bg-transparent text-foreground hover:bg-purple-600 hover:text-white"
               >
                 <Terminal className="w-5 h-5 mr-2" />
                 Explore My Work
@@ -152,15 +153,15 @@ export function CyberHero() {
                          <Button 
                size="lg"
                onClick={() => setShowTerminal(true)}
-               className="cyber-border bg-transparent text-foreground hover:bg-red-600 hover:text-white"
+               className="w-52 cyber-border bg-transparent text-foreground hover:bg-red-600 hover:text-white"
              >
                <Shield className="w-5 h-5 mr-2" />
                Terminal Mode
              </Button>
-            <Link href="/blog">
+            <Link href="/blog" className="block w-52">
               <Button 
                 size="lg"
-                className={`cyber-border bg-gradient-to-r from-purple-600 to-purple-800 text-white hover:from-purple-700 hover:to-purple-900 relative overflow-hidden group animate-pulse ${
+                className={`w-full cyber-border bg-gradient-to-r from-purple-600 to-purple-800 text-white hover:from-purple-700 hover:to-purple-900 relative overflow-hidden group animate-pulse ${
                   glitchActive ? 'shadow-lg shadow-red-500/50' : ''
                 }`}
               >

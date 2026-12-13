@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useRef } from "react"
 import { motion } from "framer-motion"
 import { BlogCard } from "./BlogCard"
 import { CategoryFilter } from "./CategoryFilter"
@@ -10,9 +10,16 @@ import Link from "next/link"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { MobileCompactCard, blogBadgeClass, formatCardDate } from "@/components/mobile-compact-card"
+import { BlogPagination } from "./BlogPagination"
+
+// Articles per page in the "Latest Articles" list (8 = 4 tidy rows in the 2-column desktop grid).
+const POSTS_PER_PAGE = 8
 
 export function BlogHomePage() {
   const [selectedCategory, setSelectedCategory] = useState("All")
+  const [currentPage, setCurrentPage] = useState(1)
+  const listTopRef = useRef<HTMLDivElement>(null)
 
   const allPosts = getAllBlogPosts()
   const categoryCounts = getCategoryCounts()
@@ -51,8 +58,19 @@ export function BlogHomePage() {
     return filtered
   }, [allPosts, otherPosts, selectedCategory])
 
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE))
+  const safePage = Math.min(currentPage, totalPages)
+  const paginatedPosts = filteredPosts.slice((safePage - 1) * POSTS_PER_PAGE, safePage * POSTS_PER_PAGE)
+
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category)
+    setCurrentPage(1)
+  }
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page)
+    // Bring the reader back to the top of the article list, not the top of the page.
+    listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
   return (
@@ -90,13 +108,13 @@ export function BlogHomePage() {
       {/* Featured Post Section */}
       {selectedCategory === "All" && featuredPost && (
         <motion.section
-          className="px-4 md:px-6 py-16"
+          className="px-4 md:px-6 py-8 md:py-16"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <div className="container mx-auto max-w-7xl">
-            <h2 className="text-2xl font-bold mb-8 text-foreground">Featured Article</h2>
+            <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-8 text-foreground">Featured Article</h2>
             <Link
               href={`/blog/${featuredPost.slug}/`}
               className="group block relative overflow-hidden rounded-2xl border border-primary/20 bg-card p-1 hover:shadow-2xl transition-all duration-300"
@@ -110,24 +128,23 @@ export function BlogHomePage() {
                       alt={featuredPost.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:hidden" />
                   </div>
 
-                  {/* Content */}
-                  <div className="p-8 md:p-12 flex flex-col justify-center">
-                    <Badge variant="outline" className={`w-fit mb-4 ${getCategoryColor(featuredPost.category)}`}>
+                  {/* Content (mobile: tighter padding/type so the card is not stretched; md+ unchanged) */}
+                  <div className="p-5 md:p-12 flex flex-col justify-center">
+                    <Badge variant="outline" className={`w-fit mb-3 md:mb-4 ${getCategoryColor(featuredPost.category)}`}>
                       {featuredPost.category}
                     </Badge>
 
-                    <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors">
+                    <h3 className="text-xl leading-snug md:leading-[2.5rem] md:text-4xl font-bold text-foreground mb-2 md:mb-4 group-hover:text-primary transition-colors break-words">
                       {featuredPost.title}
                     </h3>
 
-                    <p className="text-lg text-muted-foreground mb-6 line-clamp-3">
+                    <p className="text-sm leading-relaxed md:leading-7 md:text-lg text-muted-foreground mb-3 md:mb-6 line-clamp-2 md:line-clamp-3">
                       {featuredPost.excerpt}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 md:gap-4 text-[13px] md:text-sm text-muted-foreground mb-3 md:mb-6">
                       <span className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
                         {new Date(featuredPost.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
@@ -152,7 +169,7 @@ export function BlogHomePage() {
 
       {/* Category Filter Section */}
       <motion.section
-        className="px-4 md:px-6 mb-12"
+        className="px-4 md:px-6 mb-8 md:mb-12"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.4 }}
@@ -184,7 +201,7 @@ export function BlogHomePage() {
                 Try selecting a different category or browse all posts.
               </p>
               <button
-                onClick={() => setSelectedCategory("All")}
+                onClick={() => handleCategoryChange("All")}
                 className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
               >
                 View All Posts
@@ -192,17 +209,34 @@ export function BlogHomePage() {
             </motion.div>
           ) : (
             <>
-              <div className="mb-8">
+              <div ref={listTopRef} className="mb-8 scroll-mt-28">
                 <h2 className="text-2xl font-bold text-foreground">
                   {selectedCategory === "All" ? "Latest Articles" : `${selectedCategory} Articles`}
                 </h2>
                 <p className="text-muted-foreground mt-2">
                   {filteredPosts.length} {filteredPosts.length === 1 ? 'article' : 'articles'} found
+                  {totalPages > 1 && ` · page ${safePage} of ${totalPages}`}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 md:gap-8 items-stretch">
-                {filteredPosts.map((post, index) => (
+              {/* Mobile: compact single-column cards (desktop grid below is unchanged) */}
+              <div className="md:hidden space-y-3">
+                {paginatedPosts.map((post) => (
+                  <MobileCompactCard
+                    key={post.slug}
+                    href={`/blog/${post.slug}/`}
+                    label="Write-up"
+                    title={post.title}
+                    meta={[formatCardDate(post.date), `${post.readTime} min read`]}
+                    badge={{ label: post.category, className: blogBadgeClass(post.category) }}
+                    excerpt={post.excerpt}
+                    cta="Read article"
+                  />
+                ))}
+              </div>
+
+              <div className="hidden md:grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 md:gap-8 items-stretch">
+                {paginatedPosts.map((post, index) => (
                   <motion.div
                     key={post.slug}
                     initial={{ opacity: 0, y: 20 }}
@@ -255,6 +289,8 @@ export function BlogHomePage() {
                   </motion.div>
                 ))}
               </div>
+
+              <BlogPagination currentPage={safePage} totalPages={totalPages} onPageChange={handlePageChange} />
             </>
           )}
         </div>

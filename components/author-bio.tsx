@@ -3,7 +3,28 @@ import { User, Briefcase, MapPin } from "lucide-react"
 
 export function AuthorBio() {
   return (
-    <div className="mt-16 p-8 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+    <>
+    {/* Mobile: compact, footer-style author block with one general identity. */}
+    <section
+      aria-label="About the author"
+      className="md:hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-5 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+    >
+      <div className="flex items-center gap-3">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-purple-600 text-base font-bold text-white">
+          SO
+        </div>
+        <div className="min-w-0">
+          <div role="heading" aria-level={3} className="font-mono text-lg font-bold leading-tight text-zinc-900 dark:text-white">Samson Otori</div>
+          <div className="mt-0.5 text-[14px] leading-5 text-purple-700 dark:text-purple-300">Cybersecurity Professional</div>
+        </div>
+      </div>
+      <div className="mt-3 text-[14px] leading-6 text-zinc-600 dark:text-zinc-400">
+        Shares practical defensive security and real-world incident analysis through 117SecOps.
+      </div>
+    </section>
+
+    {/* Desktop (unchanged) */}
+    <div className="hidden md:block mt-16 p-8 bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
       <div className="flex items-start gap-6">
         <div className="flex-shrink-0">
           <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white text-2xl font-bold">
@@ -45,5 +66,6 @@ export function AuthorBio() {
         </div>
       </div>
     </div>
+    </>
   )
 }

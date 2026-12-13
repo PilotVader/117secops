@@ -15,6 +15,17 @@ export function TableOfContents({ content }: { content: string }) {
   const [activeId, setActiveId] = useState<string>("")
   const [isOpen, setIsOpen] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [footerVisible, setFooterVisible] = useState(false)
+
+  // Mobile: slide the fixed TOC panel away while the site footer is on screen,
+  // so footer links and the back-to-top button are not covered.
+  useEffect(() => {
+    const footer = document.querySelector("footer")
+    if (!footer) return
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting))
+    observer.observe(footer)
+    return () => observer.disconnect()
+  }, [])
 
   // Progress tracking
   useEffect(() => {
@@ -126,7 +137,12 @@ export function TableOfContents({ content }: { content: string }) {
       </nav>
 
       {/* Mobile TOC - Fixed at Bottom with Preview */}
-      <div className="xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div
+        className={cn(
+          "xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-2xl transition-[transform,visibility] duration-300",
+          footerVisible && "translate-y-full invisible"
+        )}
+      >
         {/* Header with Progress - Always Visible */}
         <button
           onClick={() => setIsOpen(!isOpen)}
