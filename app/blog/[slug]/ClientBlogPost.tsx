@@ -142,7 +142,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
             <div className="max-w-7xl mx-auto">
               <img
                 src={postData.image}
-                alt={postData.title}
+                alt={postData.imageAlt || postData.title}
                 className="w-full h-auto max-h-[500px] object-cover rounded-2xl shadow-xl"
               />
             </div>

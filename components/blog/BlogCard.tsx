@@ -17,6 +17,7 @@ export interface BlogPost {
   category: string
   readTime: number
   image: string
+  imageAlt?: string
   tags?: string[]
   series?: {
     name: string
