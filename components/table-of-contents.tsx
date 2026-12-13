@@ -231,9 +231,10 @@ export function TableOfContents({ content }: { content: string }) {
           </div>
         )}
       </div>
-
-      {/* Spacer for mobile to prevent content from being hidden behind fixed TOC */}
-      <div className="xl:hidden h-32" />
+      {/* No in-flow spacer here: this component renders above the article, so a
+          spacer pushed the post body down below the hero image. The fixed
+          mobile panel slides away when the footer is visible, so the end of
+          the page is never covered. */}
     </>
   )
 }

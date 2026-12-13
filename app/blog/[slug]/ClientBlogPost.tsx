@@ -150,7 +150,8 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
         )}
 
         {/* Main Content Area */}
-        <div className="container mx-auto px-4 py-12 md:py-16">
+        {/* Mobile: small top gap after the hero image; desktop spacing unchanged. */}
+        <div className="container mx-auto px-4 pt-4 pb-12 md:py-16">
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 max-w-7xl mx-auto">
             {/* Sidebar TOC (Desktop Only) */}
             <aside className="hidden xl:block xl:col-span-3">
@@ -162,8 +163,8 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
             {/* Article Content */}
             <div className="xl:col-span-9">
               <div className="max-w-3xl mx-auto">
-                {/* Mobile TOC */}
-                <div className="xl:hidden mb-8">
+                {/* Mobile TOC: the panel is fixed to the bottom of the screen, so this wrapper takes no space. */}
+                <div className="xl:hidden">
                   <TableOfContents content={postData.content} />
                 </div>
 
