@@ -9,7 +9,7 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
-**Phase 5A: SOC Console across every page** (built 2026-12-14, preview only; matches plan Phase 4, first mode). **Waiting for Samson's review** of the SOC Console pages on the preview before Studio starts. Phase 4 is closed (tag `modes-phase-4`).
+**Phase 5B: Studio across every page** (started 2026-12-14, preview only; plan Phase 4, second mode). Phase 5A (SOC Console) is closed and approved (tag `modes-phase-5a`).
 
 ## Done
 
@@ -40,6 +40,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 4 checks passed. Local preview build: 95 pages, noindex 93/93. Local at 390 px and 1440 px: all five modes, project page, 404, `/seven/` with the same Seven poses and sizes as Phase 3 and no sideways scroll. Switcher updates `?mode=` and storage and keeps the choice after a reload; eyes follow the pointer. Preview run 49388368035 (build and upload succeeded). Live with a cache-busting query: all five modes, Terminal header `○ ○ ○`, poses unchanged, Seven images load, eyes track, choice kept, project page; `X-Robots-Tag`, noindex meta and `robots.txt` still block indexing | Dev |
 | 2026-12-14 | Phase 5A (SOC Console across pages): new shared `components/modes/soc-console-strip.tsx`, a slim console status strip (queue, page label, live status pip) shown only in SOC Console mode, styled by new scoped `soc-*` rules at the end of `app/globals.css` (dark and light theme variants, reduced-motion aware, plus a CSS guard so other modes never flash it). Added above the existing content of: blog list (intel feed), blog article (intel report + article title), projects list (casebook), certifications (credentials), about (analyst profile), archived get-in-touch (contact desk), legacy redirects `/builds`, `/firewall` (redirect), and 404 (triage, with Seven pointing). Home (console hero, Seven presenting) and project case file (Seven thinking) already had their SOC Console treatment and are unchanged. No content, routes, pose placements or other modes changed; no new art | Dev |
 | 2026-12-14 | Phase 5A checks passed. Preview build OK, noindex 93/93; production build OK (no noindex). Local at 1440 px and 390 px, light and dark: home, blog list, article, projects list, project case, certifications, about, get-in-touch, 404, `/seven/`, all with no sideways scroll; strip present on every page that should have it and readable (light title `#1e293b`, dark title `#f8fafc`). Studio, Terminal, Reader and Classic show no strip. Switcher writes `?mode=` and storage, the choice persists to the next page, and switching back brings the strip back. Seven images load (none broken), eyes follow the pointer on the 404. Legacy redirect HTML carries the strip | Dev |
+| 2026-12-14 | Phase 5A closed: Samson reviewed the SOC Console pages and approved them (relayed by Hermes). Annotated checkpoint tag `modes-phase-5a` created on `1d6add4`'s follow-up log commit and pushed; branch clean, `main` still `9b20322` | Dev |
 | 2026-12-14 | Phase 4 closed: Samson reviewed the Phase 4 result and approved it (relayed by Hermes). Annotated checkpoint tag `modes-phase-4` created and pushed. Cache recheck at close: `/` and `/?mode=studio` still return the old CDN copies (`x-hcdn-cache-status: HIT`, Last-Modified 18:36 and 19:04 GMT); the cache-busted `/?mode=studio&v=p4close` returns the current build (`DYNAMIC`, 20:52 GMT) | Dev |
 
 ## Preview deployment (Phase 0D)
@@ -84,7 +85,8 @@ Every agent reads this file before starting any task on this project, and update
 14. Done 2026-12-14: Samson reviewed and approved Phase 4; tag `modes-phase-4` pushed.
 15. Still open: clear the stale preview CDN cache (see Open problems). Until then, add a query such as `&v=2` to preview links to see the current build.
 16. Done 2026-12-14: Samson chose the next phase; Phase 5A (SOC Console across every page) built on the preview.
-17. Samson reviews the SOC Console pages at `https://preview.117secops.com/` (add a query such as `&v=p5a` to skip the stale CDN copy) and approves or asks for changes. After approval: tag `modes-phase-5a`, then Studio across every page.
+17. Done 2026-12-14: Samson approved the SOC Console pages; tag `modes-phase-5a` pushed.
+18. Phase 5B: Studio across every page (in progress).
 
 ## Proposed next phase (Samson approved; Phase 5A started 2026-12-14)
 
@@ -115,6 +117,7 @@ After that come the rest of the plan's Phase 5 polish (Lighthouse, accessibility
 | 2026-12-14 | Keep the current eight-pose Seven set and its pose assignments; start Phase 4 polish, preview only, with no new art, fal.ai or spend (relayed by Hermes). |
 | 2026-12-14 | Phase 4 result reviewed and approved; close the checkpoint with tag `modes-phase-4`. Any next phase is documented only until Samson gives direction (relayed by Hermes). |
 | 2026-12-14 | Continue from Phase 5A: SOC Console across all applicable pages, preview only, using the approved mode foundation and Seven pose set; no new art, spend, merge or production deploy (relayed by Hermes). |
+| 2026-12-14 | SOC Console pages (Phase 5A) approved; close with tag `modes-phase-5a` and start Phase 5B Studio across pages, preview only; keep the SOC strip unchanged and mode-isolated; existing art and poses only, no fal.ai, spend, merge or production deploy (relayed by Hermes). |
 | 2026-12-14 | Dev decision under that remit (Samson may overrule): the Phase 1 draft `styles/globals.css` stays unimported. Importing it would set Arial over Inter, replace the site's theme colour tokens with grey defaults, repeat the Tailwind base layer, and turn the approved home and case file dark. New mode styling goes into `app/globals.css` as scoped classes with new names (`soc-*`), so the existing `console-*` markup keeps its approved look. |
 
 ## Open problems
