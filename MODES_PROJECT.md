@@ -20,17 +20,36 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Created `redesign/modes` from `v1-before-modes` and pushed it | Dev |
 | 2026-12-14 | Created this log (`MODES_PROJECT.md`) | Dev |
 | 2026-12-14 | Saved the approved plan, with section 9 (Saving and continuity) added, to the reference path | Dev |
+| 2026-12-14 | Phase 0D: preview deploy prepared (not deployed). See "Preview deployment" below | Dev |
+
+## Preview deployment (Phase 0D)
+
+- **Workflow:** `.github/workflows/deploy-preview.yml`. Runs only on pushes to `redesign/modes` and uses the GitHub environment `preview`, which only `redesign/modes` may use. It cannot run for `main`.
+- **Build:** `NEXT_PUBLIC_SITE_ENV=preview npm run build`, then `node scripts/preview-noindex.mjs out`.
+  - Every page gets `<meta name="robots" content="noindex, nofollow, nocache">`.
+  - `out/robots.txt` is `User-agent: *` / `Disallow: /`.
+  - `out/.htaccess` is the repo `.htaccess` unchanged (all rewrites kept), plus `X-Robots-Tag "noindex, nofollow, noarchive"`.
+  - The script fails the build if any page is still indexable.
+- **Production unaffected:** a normal build still outputs `index, follow`, and `deploy-hostinger.yml` is untouched.
+- **Upload safety:**
+  - It reads only the `preview` environment's six `HOSTINGER_*` secrets.
+  - It refuses a target path without "preview" in it, or containing "..".
+  - It never deletes files on the server (no `--delete`).
+  - It uploads the preview `.htaccess`.
+- **Off switch:** the upload job is skipped until the repository variable `PREVIEW_DEPLOY_ENABLED` = `true`. Until then each push only builds and checks.
 
 ## In progress
 
-- Nothing at the moment. Waiting for the next Phase 0 assignment.
+- Nothing at the moment.
 
 ## Next (Phase 0, still to do)
 
 1. "Before" screenshots of every live page at desktop and phone width (Site Manager).
-2. Set up the preview site `preview.117secops.com` served from `redesign/modes`, with noindex (`X-Robots-Tag` header and `robots.txt` disallow). Samson adds any Hostinger or GitHub settings himself; Dev gives him the exact steps.
-3. Show Samson the preview working (it should look identical to the live site).
-4. After Samson approves: tag `modes-phase-0` and push the tag.
+2. Samson, in Hostinger: create the subdomain `preview.117secops.com` and note its folder path (it must contain "preview").
+3. Samson, in GitHub (Settings > Environments > preview): add the six secrets `HOSTINGER_SSH_HOST`, `HOSTINGER_SSH_PORT`, `HOSTINGER_SSH_USER`, `HOSTINGER_SSH_PRIVATE_KEY`, `HOSTINGER_SSH_KNOWN_HOSTS` and `HOSTINGER_REMOTE_PATH` (= the preview folder). Then add the repository variable `PREVIEW_DEPLOY_ENABLED` = `true` when he approves the first preview deploy.
+4. First preview deploy, then check `preview.117secops.com`: it should look identical to the live site, and the headers, meta tags and robots.txt should block search engines.
+5. Show Samson the preview working.
+6. After Samson approves: tag `modes-phase-0` and push the tag.
 
 ## Decisions approved by Samson
 

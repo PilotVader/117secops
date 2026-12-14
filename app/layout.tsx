@@ -9,6 +9,31 @@ import { ThemeProvider } from "@/components/theme-provider"
 
 const inter = Inter({ subsets: ["latin"] })
 
+// Preview builds (preview.117secops.com, built from redesign/modes by
+// .github/workflows/deploy-preview.yml) set NEXT_PUBLIC_SITE_ENV=preview so
+// every page tells search engines not to index or follow it. Production builds
+// leave the variable unset and keep the normal indexable robots settings.
+const isPreview = process.env.NEXT_PUBLIC_SITE_ENV === 'preview'
+
+const robots: Metadata['robots'] = isPreview
+  ? {
+      index: false,
+      follow: false,
+      nocache: true,
+      googleBot: { index: false, follow: false, noimageindex: true },
+    }
+  : {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    }
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.117secops.com'),
   title: {
@@ -42,17 +67,7 @@ export const metadata: Metadata = {
     description: '117 SecOps security operations, projects and research.',
         images: ['/images/117-corporation.png'],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots,
   icons: {
     icon: [
       {

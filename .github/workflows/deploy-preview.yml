@@ -1,0 +1,159 @@
+# Build the Modes redesign and upload it to the no-index preview site
+# (preview.117secops.com). Runs only for pushes to redesign/modes.
+#
+# Safety:
+# - Trigger, job condition and the GitHub "preview" environment (whose branch
+#   policy allows only redesign/modes) all limit this to redesign/modes. It can
+#   never run for main.
+# - It reads only the "preview" environment's HOSTINGER_* secrets. Production
+#   secrets live in the "production" environment and are not visible here.
+# - The upload refuses any target path that does not contain "preview", so a
+#   wrong secret cannot point it at the live site's public_html.
+# - No --delete: it never removes files on the server.
+# - The upload job is off until the repository variable
+#   PREVIEW_DEPLOY_ENABLED is set to "true" (after Samson adds the secrets).
+#   Until then each push only builds and checks the preview output.
+name: Build and deploy preview (no-index)
+
+on:
+  push:
+    branches: [redesign/modes]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build no-index preview
+    if: github.ref == 'refs/heads/redesign/modes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SITE_ENV: preview
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Add preview no-index output
+        run: node scripts/preview-noindex.mjs out
+
+      - name: Check export
+        run: |
+          set -euo pipefail
+          test -f out/index.html
+          test -f out/.htaccess
+          grep -qx 'Disallow: /' out/robots.txt
+          grep -q 'X-Robots-Tag "noindex, nofollow, noarchive"' out/.htaccess
+          grep -q 'RewriteRule \^ index.html \[QSA,L\]' out/.htaccess
+          grep -qi '<meta name="robots" content="noindex, nofollow' out/index.html
+          if grep -rIlE 'github_pat_|ghp_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY' out; then
+            echo 'Credential-like string found in build output'
+            exit 1
+          fi
+          echo "Files: $(find out -type f | wc -l)"
+
+      - name: Store build
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-out
+          path: out/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Upload to Hostinger preview
+    needs: build
+    if: github.ref == 'refs/heads/redesign/modes' && vars.PREVIEW_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: preview
+    steps:
+      - name: Get build
+        uses: actions/download-artifact@v4
+        with:
+          name: preview-out
+          path: out
+
+      - name: Check deployment settings
+        env:
+          HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          USER_NAME: ${{ secrets.HOSTINGER_SSH_USER }}
+          KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          KNOWN: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+          REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+        run: |
+          missing=0
+          for v in HOST PORT USER_NAME KEY KNOWN REMOTE_PATH; do
+            [ -n "${!v}" ] || { echo "Missing preview deployment setting: $v"; missing=1; }
+          done
+          exit $missing
+
+      - name: Check target is the preview folder
+        env:
+          REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+        run: |
+          set -euo pipefail
+          p="${REMOTE_PATH%/}"
+          case "$p" in
+            /*) ;;
+            *) echo 'Refusing: target must be an absolute path'; exit 1 ;;
+          esac
+          case "$p" in
+            *preview*) ;;
+            *) echo 'Refusing: target path must contain "preview" (never the live site)'; exit 1 ;;
+          esac
+          case "$p" in
+            *..*) echo 'Refusing: target path must not contain ".."'; exit 1 ;;
+          esac
+          test -f out/.htaccess && grep -q 'X-Robots-Tag' out/.htaccess
+          grep -qx 'Disallow: /' out/robots.txt
+
+      - name: Configure pinned SSH access
+        env:
+          KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          KNOWN: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+      - name: Upload with rsync
+        env:
+          HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          USER_NAME: ${{ secrets.HOSTINGER_SSH_USER }}
+          REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+        run: |
+          set -euo pipefail
+          # The preview's own .htaccess (with X-Robots-Tag) IS uploaded here.
+          rsync -rltz --itemize-changes --human-readable --stats \
+            --chmod=D755,F644 --exclude=.well-known/ \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o BatchMode=yes" \
+            out/ "$USER_NAME@$HOST:${REMOTE_PATH%/}/"
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$HOME/.ssh/deploy_key"
