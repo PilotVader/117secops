@@ -44,17 +44,13 @@ Every agent reads this file before starting any task on this project, and update
 
 ## In progress
 
-- Nothing at the moment.
+- First preview deployment is being triggered after the preview-only credentials and enable variable were configured on 2026-12-14.
 
 ## Next (Phase 0, still to do)
 
 1. "Before" screenshots of every live page at desktop and phone width (Site Manager).
 2. Done 2026-12-14 (Samson): Hostinger subdomain `preview.117secops.com`, Cloudflare DNS, and the dedicated SSH key `modes-preview-2026-12-14`.
-3. Samson, in GitHub (Settings > Environments > preview):
-   - secret `HOSTINGER_SSH_PRIVATE_KEY`;
-   - `HOSTINGER_SSH_HOST`, `HOSTINGER_SSH_PORT`, `HOSTINGER_SSH_USER` and `HOSTINGER_REMOTE_PATH` (the preview folder; it must contain "preview"), each as a secret or a variable;
-   - variable `HOSTINGER_SSH_FINGERPRINT`.
-   Then set the repository variable `PREVIEW_DEPLOY_ENABLED` = `true` when he approves the first preview deploy.
+3. Done 2026-12-14: preview-only SSH secret, Hostinger connection variables, pinned fingerprint variable, and repository variable `PREVIEW_DEPLOY_ENABLED=true` configured.
 4. First preview deploy, then check `preview.117secops.com`: it should look identical to the live site, and the headers, meta tags and robots.txt should block search engines.
 5. Show Samson the preview working.
 6. After Samson approves: tag `modes-phase-0` and push the tag.
