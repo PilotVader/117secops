@@ -9,7 +9,7 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
-**Phase 2: Seven pilot** (in progress; started 2026-12-14)
+**Phase 3: Seven pose and motion set** (in progress; started 2026-12-14; Samson approved going beyond the pilot, relayed by Hermes)
 
 ## Done
 
@@ -29,6 +29,13 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 1 approved by Samson after preview review; began the Seven pilot with the existing A01 pose | Hermes |
 | 2026-12-14 | Seven pilot rig: copied the approved A01 body asset into the repo, added separate pupil overlays, cursor-follow behaviour, and a data-driven rig manifest | Hermes |
 | 2026-12-14 | Seven pilot build and preview validation passed: page and body asset return HTTP 200, the pilot asset is referenced by the SOC Console home, and noindex remains active | Hermes |
+| 2026-12-14 | Phase 3 (commit `3868930`): eight Seven poses built from approved identity-v4 art (no new generation): waving (A01, hand layer with wrist pivot), idle (A03-redo), presenting (A02-redo), pointing (A15), thinking (T01), alert (A13), on-guard (A14), phone (A16). Each pose has a WebP body with the irises painted out, a WebP still for reduced motion, and eye data in `components/modes/seven-rig.json` (schema v2) | Dev |
+| 2026-12-14 | New `components/modes/seven-rig.tsx` (`<Seven pose=…>`): iris, pupil, highlight, lid line and blink drawn as separate layers clipped to each eye; eyes follow the pointer (mouse and touch) and settle after 4 s; random blink; wave and breathe loops; reduced motion shows the still image. `seven-pilot.tsx` now wraps it. Removed the 4.4 MB pilot PNG and old rig JSON | Dev |
+| 2026-12-14 | Fixed the pilot bug: pilot pupils sat about 320 px (source scale) below the real eyes, on the hoodie | Dev |
+| 2026-12-14 | Placement: Console analyst panel = presenting; Studio hero = waving; Terminal side panel = on-guard (desktop only); project case notes = thinking; 404 = pointing (hidden in Reader and Classic). Reader and Classic unchanged | Dev |
+| 2026-12-14 | `/seven/` review gallery with all eight poses: preview builds only, noindex/nofollow; production builds emit only the noindex 404 fallback | Dev |
+| 2026-12-14 | Phase 3 checks passed: preview build (95 pages), noindex on 93/93 HTML pages, all Seven assets load, pointer tracking direction verified, desktop and 390 px phone width for all five modes, project page, 404, mode switcher and persistence, production build | Dev |
+| 2026-12-14 | Phase 3 preview deployed (run 49385661278, build and upload succeeded). Live checks: `/`, `/seven/`, all tested Seven WebP files HTTP 200; `X-Robots-Tag` noindex, noindex meta, `robots.txt` Disallow `/`; live gallery renders 8 poses and the eyes follow the pointer. Note: the upload does not delete old files, so the retired pilot PNG still exists on the preview server (noindex, unreferenced) | Dev |
 
 ## Preview deployment (Phase 0D)
 
@@ -66,7 +73,9 @@ Every agent reads this file before starting any task on this project, and update
 8. Done 2026-12-14: preview build, deployment, noindex, root routes, project route, and mobile switcher markup checks passed. Full visual review by Samson is the remaining Phase 1 gate.
 9. Done 2026-12-14: Samson approved the Phase 1 preview and requested the next stage.
 10. Done 2026-12-14: A01 layered-eye pilot build and preview checks passed on the SOC Console home.
-11. Show Samson the pilot and await approval before creating the remaining poses.
+11. Done 2026-12-14: Samson approved going beyond the pilot; Phase 3 pose set built (see Done).
+12. Samson reviews `https://preview.117secops.com/seven/` and the mode homes, then approves or asks for changes to the pose set.
+13. Samson decides on the missing poses (see Open problems). Any new art needs a separate approved fal.ai plan.
 
 ## Decisions approved by Samson
 
@@ -78,7 +87,11 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Live noindex preview reviewed and Phase 0 checkpoint approved; keep `lab.117secops.com` unchanged. |
 | 2026-12-14 | Phase 1 implementation started: first-time default is SOC Console; `?mode=` and local choice select among SOC Console, Studio, Terminal, Reader, and Classic. |
 | 2026-12-14 | Phase 1 preview approved; Phase 2 starts with one Seven pose pilot before any full pose set. |
+| 2026-12-14 | Proceed beyond the Seven pilot to Phase 3 on `redesign/modes`, preview only; reuse approved art, no generation or spend without a separate approved fal.ai plan (relayed by Hermes). |
 
 ## Open problems
 
-- None.
+- **Missing poses (needs Samson):** no approved art exists for "typing at a laptop" or "hooded at a terminal". Stand-ins in use: phone (A16) for typing, on-guard (A14) for the Terminal. The hooded pose also conflicts with the identity doc v4 ("Seven never wears his hood up"). New art needs Samson's decision and a separate approved fal.ai plan.
+- **Mode styles not loaded (Phase 1, needs a decision):** the mode rules in `styles/globals.css` (`console-hero`, `studio-hero`, `terminal-desktop`, …) are never imported; the layout imports `app/globals.css`. The approved preview look is the current, unstyled-by-those-rules version, so this was left unchanged.
+- **Garbled text (Phase 1):** the Terminal window header in `mode-home.tsx` shows `â—‹ â—‹ â—‹` (broken encoding of three circles). Left unchanged, outside this task.
+- **Type errors (existing):** `next build` skips type checks; `tsc` reports existing errors (for example `mode-project.tsx` `project.tags` possibly undefined, plus blog/project files). The new Seven files add none.
