@@ -9,7 +9,7 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
-**Phase 1: Creative direction** (in progress; started 2026-12-14)
+**Phase 2: Seven pilot** (in progress; started 2026-12-14)
 
 ## Done
 
@@ -26,6 +26,8 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 1 foundation: added shared mode state, no-flash mode selection, header switcher, and static home concepts for SOC Console, Studio, Terminal, Reader, and Classic | Hermes |
 | 2026-12-14 | Phase 1 mockup extension: added the SOC Console case-file shell to project pages and documented the five creative directions | Hermes |
 | 2026-12-14 | Fixed mobile mode switching: the selector is now visible in the always-visible mobile header instead of only inside the opened menu | Hermes |
+| 2026-12-14 | Phase 1 approved by Samson after preview review; began the Seven pilot with the existing A01 pose | Hermes |
+| 2026-12-14 | Seven pilot rig: copied the approved A01 body asset into the repo, added separate pupil overlays, cursor-follow behaviour, and a data-driven rig manifest | Hermes |
 
 ## Preview deployment (Phase 0D)
 
@@ -51,7 +53,7 @@ Every agent reads this file before starting any task on this project, and update
 
 - First preview deployment completed 2026-12-14 after correcting the Hostinger SSH absolute path to `/home/u918921040/domains/117secops.com/public_html/preview`. The initial upload reached Hostinger but `/public_html/preview` did not exist from the SSH home.
 
-## Next (Phase 1, still to do)
+## Next (Phase 2, still to do)
 
 1. "Before" screenshots of every live page at desktop and phone width (Site Manager).
 2. Done 2026-12-14 (Samson): Hostinger subdomain `preview.117secops.com`, Cloudflare DNS, and the dedicated SSH key `modes-preview-2026-12-14`.
@@ -61,7 +63,9 @@ Every agent reads this file before starting any task on this project, and update
 6. Done 2026-12-14: annotated tag `modes-phase-0` created on the approved `redesign/modes` commit and pushed.
 7. Done 2026-12-14: Phase 1A/1B foundation, five home concepts, one SOC Console project case shell, and creative direction notes are on `redesign/modes`.
 8. Done 2026-12-14: preview build, deployment, noindex, root routes, project route, and mobile switcher markup checks passed. Full visual review by Samson is the remaining Phase 1 gate.
-9. Show Samson the Phase 1 preview and await approval or requested changes before adding Seven art or building full mode pages.
+9. Done 2026-12-14: Samson approved the Phase 1 preview and requested the next stage.
+10. Validate the A01 layered-eye pilot on desktop and phone in the preview.
+11. Show Samson the pilot and await approval before creating the remaining poses.
 
 ## Decisions approved by Samson
 
@@ -72,6 +76,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Saving and continuity rules (plan section 9) adopted. |
 | 2026-12-14 | Live noindex preview reviewed and Phase 0 checkpoint approved; keep `lab.117secops.com` unchanged. |
 | 2026-12-14 | Phase 1 implementation started: first-time default is SOC Console; `?mode=` and local choice select among SOC Console, Studio, Terminal, Reader, and Classic. |
+| 2026-12-14 | Phase 1 preview approved; Phase 2 starts with one Seven pose pilot before any full pose set. |
 
 ## Open problems
 
