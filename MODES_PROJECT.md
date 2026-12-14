@@ -25,6 +25,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Created and pushed the annotated `modes-phase-0` checkpoint tag on `redesign/modes` | Hermes |
 | 2026-12-14 | Phase 1 foundation: added shared mode state, no-flash mode selection, header switcher, and static home concepts for SOC Console, Studio, Terminal, Reader, and Classic | Hermes |
 | 2026-12-14 | Phase 1 mockup extension: added the SOC Console case-file shell to project pages and documented the five creative directions | Hermes |
+| 2026-12-14 | Fixed mobile mode switching: the selector is now visible in the always-visible mobile header instead of only inside the opened menu | Hermes |
 
 ## Preview deployment (Phase 0D)
 
@@ -59,7 +60,7 @@ Every agent reads this file before starting any task on this project, and update
 5. Done 2026-12-14: Samson reviewed `https://preview.117secops.com/` and approved the Phase 0 checkpoint.
 6. Done 2026-12-14: annotated tag `modes-phase-0` created on the approved `redesign/modes` commit and pushed.
 7. Done 2026-12-14: Phase 1A/1B foundation, five home concepts, one SOC Console project case shell, and creative direction notes are on `redesign/modes`.
-8. Done 2026-12-14: preview build, deployment, noindex, root routes, and project route checks passed. Full visual review by Samson is the remaining Phase 1 gate.
+8. Done 2026-12-14: preview build, deployment, noindex, root routes, project route, and mobile switcher markup checks passed. Full visual review by Samson is the remaining Phase 1 gate.
 9. Show Samson the Phase 1 preview and await approval or requested changes before adding Seven art or building full mode pages.
 
 ## Decisions approved by Samson
