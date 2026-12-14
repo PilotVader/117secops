@@ -78,7 +78,7 @@
       {
         "name": "foundations",
         "label": "Foundations",
-        "count": 3
+        "count": 4
       },
       {
         "name": "ai-automation",
@@ -100,7 +100,7 @@
   "counts": {
     "projects": 62,
     "projectCards": 28,
-    "blog": 17,
+    "blog": 18,
     "certifications": 4,
     "videos": 0
   },
@@ -1619,6 +1619,28 @@
     }
   ],
   "blog": [
+    {
+      "slug": "cve-2026-105519-iis-configuration-risk",
+      "title": "The Same CVE Can Be Urgent on One IIS Server and Less Relevant on Another: What Configuration Changes",
+      "category": "Foundations",
+      "folder": "foundations",
+      "date": "2026-12-14",
+      "year": "2026",
+      "readTime": 8,
+      "excerpt": "CVE-2026-105519 is a serious IIS security issue, but its real-world impact depends on how an application uses authentication, authorization, protected endpoints, network exposure, and patch state.",
+      "tags": [
+        "CVE-2026-105519",
+        "Microsoft IIS",
+        "Windows Server",
+        "ASP.NET Forms Authentication",
+        "URL authorization",
+        "vulnerability management",
+        "patching",
+        "blue team",
+        "web security"
+      ],
+      "route": "/blog/cve-2026-105519-iis-configuration-risk/"
+    },
     {
       "slug": "agentic-hacking-speed-problem-not-magic-problem",
       "title": "Agentic Hacking Is a Speed Problem, Not a Magic Problem",
