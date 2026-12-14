@@ -87,7 +87,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
             </div>
 
             {/* Title */}
-            <h1 className="w-full min-w-0 text-3xl md:text-5xl lg:text-6xl font-bold text-center text-slate-900 dark:text-white mb-6 leading-tight whitespace-normal break-all max-w-full">
+            <h1 className="w-full min-w-0 text-3xl md:text-5xl lg:text-6xl font-bold text-center text-slate-900 dark:text-white mb-6 leading-tight whitespace-normal break-words max-w-full">
               {postData.title}
             </h1>
 
