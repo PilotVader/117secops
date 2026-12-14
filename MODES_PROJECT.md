@@ -9,7 +9,7 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
-**Phase 4: polish** (in progress; started 2026-12-14; preview only. Samson kept the eight-pose set as is, relayed by Hermes)
+**Phase 4: polish** (complete and approved by Samson 2026-12-14; checkpoint tag `modes-phase-4`). **Waiting for Samson's direction** before any next phase. See "Proposed next phase" below.
 
 ## Done
 
@@ -38,6 +38,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 3 preview deployed (run 49385661278, build and upload succeeded). Live checks: `/`, `/seven/`, all tested Seven WebP files HTTP 200; `X-Robots-Tag` noindex, noindex meta, `robots.txt` Disallow `/`; live gallery renders 8 poses and the eyes follow the pointer. Note: the upload does not delete old files, so the retired pilot PNG still exists on the preview server (noindex, unreferenced) | Dev |
 | 2026-12-14 | Phase 4 (commit `748eaf1`): fixed the garbled Terminal window header (`â—‹ â—‹ â—‹` → `○ ○ ○`, UTF-8 read as Windows-1252) and marked the decorative dots `aria-hidden`. No other visual, style or pose changes; no other garbled text found in `app/` or `components/` | Dev |
 | 2026-12-14 | Phase 4 checks passed. Local preview build: 95 pages, noindex 93/93. Local at 390 px and 1440 px: all five modes, project page, 404, `/seven/` with the same Seven poses and sizes as Phase 3 and no sideways scroll. Switcher updates `?mode=` and storage and keeps the choice after a reload; eyes follow the pointer. Preview run 49388368035 (build and upload succeeded). Live with a cache-busting query: all five modes, Terminal header `○ ○ ○`, poses unchanged, Seven images load, eyes track, choice kept, project page; `X-Robots-Tag`, noindex meta and `robots.txt` still block indexing | Dev |
+| 2026-12-14 | Phase 4 closed: Samson reviewed the Phase 4 result and approved it (relayed by Hermes). Annotated checkpoint tag `modes-phase-4` created and pushed. Cache recheck at close: `/` and `/?mode=studio` still return the old CDN copies (`x-hcdn-cache-status: HIT`, Last-Modified 18:36 and 19:04 GMT); the cache-busted `/?mode=studio&v=p4close` returns the current build (`DYNAMIC`, 20:52 GMT) | Dev |
 
 ## Preview deployment (Phase 0D)
 
@@ -63,7 +64,7 @@ Every agent reads this file before starting any task on this project, and update
 
 - First preview deployment completed 2026-12-14 after correcting the Hostinger SSH absolute path to `/home/u918921040/domains/117secops.com/public_html/preview`. The initial upload reached Hostinger but `/public_html/preview` did not exist from the SSH home.
 
-## Next (Phase 2, still to do)
+## Next
 
 1. "Before" screenshots of every live page at desktop and phone width (Site Manager).
 2. Done 2026-12-14 (Samson): Hostinger subdomain `preview.117secops.com`, Cloudflare DNS, and the dedicated SSH key `modes-preview-2026-12-14`.
@@ -78,7 +79,24 @@ Every agent reads this file before starting any task on this project, and update
 11. Done 2026-12-14: Samson approved going beyond the pilot; Phase 3 pose set built (see Done).
 12. Samson reviews `https://preview.117secops.com/seven/` and the mode homes, then approves or asks for changes to the pose set.
 13. Done 2026-12-14: Samson kept the current eight-pose set (no new art) and started Phase 4 polish.
-14. Clear the stale preview CDN cache (see Open problems) so `https://preview.117secops.com/` shows the current build, then Samson reviews Phase 4.
+14. Done 2026-12-14: Samson reviewed and approved Phase 4; tag `modes-phase-4` pushed.
+15. Still open: clear the stale preview CDN cache (see Open problems). Until then, add a query such as `&v=2` to preview links to see the current build.
+16. Samson chooses the next phase from "Proposed next phase" below. No work starts until then.
+
+## Proposed next phase (documented only; waiting for Samson)
+
+The project's phase numbers have drifted from the plan (section 7). Project Phases 2–3 covered the plan's Seven pilot and full pose set. The Phase 4 polish did a small part of the plan's Phase 5. The mode engine (plan Phase 3) was mostly built in Phase 1. **The plan's Phase 4 has not started:** building each mode across every page, one at a time, with its own approval.
+
+Proposed scope ("Phase 5: build the modes", matching plan Phase 4), preview only, with no new art and no spend:
+1. **Decide first:** whether to load the Phase 1 mode styles in `styles/globals.css`, which would change the approved look, or restyle from `app/globals.css`.
+2. **SOC Console across every page** (home, blog list and article, projects list and case, certifications, about, 404). Desktop and phone screenshots of each page, then Samson's approval.
+3. **Then Studio, then Terminal (desktop), then Reader,** each with the same per-page screenshots and its own approval. Classic stays as the live site.
+4. **Housekeeping alongside:**
+   - the preview 404 rewrite decision;
+   - optional no-cache rule for preview HTML (needs approval);
+   - the existing TypeScript errors.
+
+After that come the rest of the plan's Phase 5 polish (Lighthouse, accessibility, security headers, custom cursors, textures) and Phase 6 launch. Both need separate approval.
 
 ## Decisions approved by Samson
 
@@ -92,6 +110,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 1 preview approved; Phase 2 starts with one Seven pose pilot before any full pose set. |
 | 2026-12-14 | Proceed beyond the Seven pilot to Phase 3 on `redesign/modes`, preview only; reuse approved art, no generation or spend without a separate approved fal.ai plan (relayed by Hermes). |
 | 2026-12-14 | Keep the current eight-pose Seven set and its pose assignments; start Phase 4 polish, preview only, with no new art, fal.ai or spend (relayed by Hermes). |
+| 2026-12-14 | Phase 4 result reviewed and approved; close the checkpoint with tag `modes-phase-4`. Any next phase is documented only until Samson gives direction (relayed by Hermes). |
 
 ## Open problems
 
