@@ -4,6 +4,7 @@ import { CyberFeaturedBlogPosts } from "@/components/cyber-featured-blog-posts"
 import { getSortedProjectsData } from "@/lib/project"
 import { getAllBlogPosts } from "@/lib/blog"
 import type { Metadata } from "next"
+import { ModeHomeMockup } from "@/components/modes/mode-home"
 
 export const metadata: Metadata = {
   title: 'Home',
@@ -30,6 +31,7 @@ export default async function Home() {
   return (
     <div className="min-h-screen bg-background">
       <main>
+        <ModeHomeMockup />
         <CyberHero />
         <CyberFeaturedProjects projects={featuredProjects} />
         <CyberFeaturedBlogPosts blogPosts={featuredBlogPosts} />

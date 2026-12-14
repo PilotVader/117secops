@@ -6,6 +6,7 @@ import "../styles/prism-tailwind.css"
 import { CyberHeader } from "@/components/cyber-header"
 import Footer from "@/components/footer"
 import { ThemeProvider } from "@/components/theme-provider"
+import { ModeProvider } from "@/components/modes/mode-context"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -86,6 +87,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => { try { const q = new URLSearchParams(location.search).get('mode'); const saved = localStorage.getItem('117secops-mode'); const allowed = ['soc-console','studio','terminal','reader','classic']; const mode = allowed.includes(q) ? q : (allowed.includes(saved) ? saved : 'soc-console'); document.documentElement.dataset.mode = mode; } catch (_) {} })()`,
+          }}
+        />
         {/* Umami Analytics Script */}
         <script defer src="https://cloud.umami.is/script.js" data-website-id="1c0f224c-1fe0-4093-a4e2-c43cb8c84bfa"></script>
         {/* Structured Data - Organization */}
@@ -110,11 +116,13 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
-          <div className="flex min-h-screen flex-col">
-            <CyberHeader />
-            <main className="flex-1 pt-28">{children}</main>
-            <Footer />
-          </div>
+          <ModeProvider>
+            <div className="flex min-h-screen flex-col">
+              <CyberHeader />
+              <main className="flex-1 pt-28">{children}</main>
+              <Footer />
+            </div>
+          </ModeProvider>
         </ThemeProvider>
       </body>
     </html>

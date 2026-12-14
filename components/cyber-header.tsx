@@ -9,6 +9,7 @@ import { ModeToggle } from "@/components/mode-toggle"
 import Logo3D from "@/components/3d-logo"
 import { motion } from "framer-motion"
 import { navItems, contactUrl } from "@/lib/profile"
+import { ModeSwitcher } from "@/components/modes/mode-switcher"
 
 export function CyberHeader() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -72,6 +73,7 @@ export function CyberHeader() {
 
           {/* Action Buttons */}
           <div className="hidden md:flex items-center gap-4">
+            <ModeSwitcher />
             <motion.div
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -161,6 +163,7 @@ export function CyberHeader() {
                 </motion.div>
               ))}
               <div className="px-4 py-2 space-y-3">
+                <div className="flex justify-center"><ModeSwitcher /></div>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}

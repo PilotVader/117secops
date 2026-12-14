@@ -9,7 +9,7 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
-**Phase 0: Safety setup** (complete; approved 2026-12-14)
+**Phase 1: Creative direction** (in progress; started 2026-12-14)
 
 ## Done
 
@@ -23,6 +23,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 0D: preview deploy prepared (not deployed). See "Preview deployment" below | Dev |
 | 2026-12-14 | Phase 0E: Samson reviewed the live preview and approved the Phase 0 checkpoint | Hermes |
 | 2026-12-14 | Created and pushed the annotated `modes-phase-0` checkpoint tag on `redesign/modes` | Hermes |
+| 2026-12-14 | Phase 1 foundation: added shared mode state, no-flash mode selection, header switcher, and static home concepts for SOC Console, Studio, Terminal, Reader, and Classic | Hermes |
 
 ## Preview deployment (Phase 0D)
 
@@ -48,7 +49,7 @@ Every agent reads this file before starting any task on this project, and update
 
 - First preview deployment completed 2026-12-14 after correcting the Hostinger SSH absolute path to `/home/u918921040/domains/117secops.com/public_html/preview`. The initial upload reached Hostinger but `/public_html/preview` did not exist from the SSH home.
 
-## Next (Phase 0, still to do)
+## Next (Phase 1, still to do)
 
 1. "Before" screenshots of every live page at desktop and phone width (Site Manager).
 2. Done 2026-12-14 (Samson): Hostinger subdomain `preview.117secops.com`, Cloudflare DNS, and the dedicated SSH key `modes-preview-2026-12-14`.
@@ -56,7 +57,8 @@ Every agent reads this file before starting any task on this project, and update
 4. Done 2026-12-14: preview deployed and checked at `https://preview.117secops.com/`; HTTP 200, article route HTTP 200, `X-Robots-Tag` noindex header, noindex meta tag, and `robots.txt` Disallow `/` verified.
 5. Done 2026-12-14: Samson reviewed `https://preview.117secops.com/` and approved the Phase 0 checkpoint.
 6. Done 2026-12-14: annotated tag `modes-phase-0` created on the approved `redesign/modes` commit and pushed.
-7. Phase 1 remains paused until Samson explicitly starts implementation.
+7. Phase 1A/1B foundation is implemented on `redesign/modes`; preview validation and the one-project SOC Console mockup remain.
+8. Add one-page creative direction notes for each mode, validate all five home concepts on desktop and phone, then show Samson the preview for Phase 1 approval.
 
 ## Decisions approved by Samson
 
@@ -66,6 +68,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 0 execution authorised. No deploy or publishing yet. |
 | 2026-12-14 | Saving and continuity rules (plan section 9) adopted. |
 | 2026-12-14 | Live noindex preview reviewed and Phase 0 checkpoint approved; keep `lab.117secops.com` unchanged. |
+| 2026-12-14 | Phase 1 implementation started: first-time default is SOC Console; `?mode=` and local choice select among SOC Console, Studio, Terminal, Reader, and Classic. |
 
 ## Open problems
 
