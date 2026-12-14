@@ -1,5 +1,7 @@
 "use client"
 
+import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+
 import { useMemo, useState, useEffect, useRef } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -174,6 +176,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
 
   return (
     <PageTransition>
+      <SocConsoleStrip queue="casebook" title="Projects" status="documented" className="pt-8" />
       <div ref={topRef} className="px-4 pt-12">
         <div className="max-w-7xl mx-auto px-6">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Projects" }]} />

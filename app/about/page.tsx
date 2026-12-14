@@ -1,5 +1,7 @@
 "use client"
 
+import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+
 import type React from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -31,6 +33,7 @@ export default function AboutPage() {
   return (
     <PageTransition>
       <div className="flex flex-col min-h-screen pt-20 overflow-x-hidden">
+        <SocConsoleStrip queue="analyst profile" title="About" status="active" />
         <div className="px-4 pt-4 mb-2">
           <div className="max-w-7xl mx-auto px-6">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />

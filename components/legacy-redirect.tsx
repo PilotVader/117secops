@@ -1,5 +1,7 @@
 "use client"
 
+import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+
 import { useEffect } from "react"
 
 export function LegacyRedirect({ destination, label }: { destination: string; label: string }) {
@@ -7,5 +9,10 @@ export function LegacyRedirect({ destination, label }: { destination: string; la
     window.location.replace(destination)
   }, [destination])
 
-  return <p className="p-8 text-center">This page has moved to <a className="underline" href={destination}>{label}</a>.</p>
+  return (
+    <>
+      <SocConsoleStrip queue="redirect" title={`Moved to ${label}`} status="forwarding" className="pt-8" />
+      <p className="p-8 text-center">This page has moved to <a className="underline" href={destination}>{label}</a>.</p>
+    </>
+  )
 }

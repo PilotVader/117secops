@@ -9,7 +9,7 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
-**Phase 4: polish** (complete and approved by Samson 2026-12-14; checkpoint tag `modes-phase-4`). **Waiting for Samson's direction** before any next phase. See "Proposed next phase" below.
+**Phase 5A: SOC Console across every page** (built 2026-12-14, preview only; matches plan Phase 4, first mode). **Waiting for Samson's review** of the SOC Console pages on the preview before Studio starts. Phase 4 is closed (tag `modes-phase-4`).
 
 ## Done
 
@@ -38,6 +38,8 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 3 preview deployed (run 49385661278, build and upload succeeded). Live checks: `/`, `/seven/`, all tested Seven WebP files HTTP 200; `X-Robots-Tag` noindex, noindex meta, `robots.txt` Disallow `/`; live gallery renders 8 poses and the eyes follow the pointer. Note: the upload does not delete old files, so the retired pilot PNG still exists on the preview server (noindex, unreferenced) | Dev |
 | 2026-12-14 | Phase 4 (commit `748eaf1`): fixed the garbled Terminal window header (`â—‹ â—‹ â—‹` → `○ ○ ○`, UTF-8 read as Windows-1252) and marked the decorative dots `aria-hidden`. No other visual, style or pose changes; no other garbled text found in `app/` or `components/` | Dev |
 | 2026-12-14 | Phase 4 checks passed. Local preview build: 95 pages, noindex 93/93. Local at 390 px and 1440 px: all five modes, project page, 404, `/seven/` with the same Seven poses and sizes as Phase 3 and no sideways scroll. Switcher updates `?mode=` and storage and keeps the choice after a reload; eyes follow the pointer. Preview run 49388368035 (build and upload succeeded). Live with a cache-busting query: all five modes, Terminal header `○ ○ ○`, poses unchanged, Seven images load, eyes track, choice kept, project page; `X-Robots-Tag`, noindex meta and `robots.txt` still block indexing | Dev |
+| 2026-12-14 | Phase 5A (SOC Console across pages): new shared `components/modes/soc-console-strip.tsx`, a slim console status strip (queue, page label, live status pip) shown only in SOC Console mode, styled by new scoped `soc-*` rules at the end of `app/globals.css` (dark and light theme variants, reduced-motion aware, plus a CSS guard so other modes never flash it). Added above the existing content of: blog list (intel feed), blog article (intel report + article title), projects list (casebook), certifications (credentials), about (analyst profile), archived get-in-touch (contact desk), legacy redirects `/builds`, `/firewall` (redirect), and 404 (triage, with Seven pointing). Home (console hero, Seven presenting) and project case file (Seven thinking) already had their SOC Console treatment and are unchanged. No content, routes, pose placements or other modes changed; no new art | Dev |
+| 2026-12-14 | Phase 5A checks passed. Preview build OK, noindex 93/93; production build OK (no noindex). Local at 1440 px and 390 px, light and dark: home, blog list, article, projects list, project case, certifications, about, get-in-touch, 404, `/seven/`, all with no sideways scroll; strip present on every page that should have it and readable (light title `#1e293b`, dark title `#f8fafc`). Studio, Terminal, Reader and Classic show no strip. Switcher writes `?mode=` and storage, the choice persists to the next page, and switching back brings the strip back. Seven images load (none broken), eyes follow the pointer on the 404. Legacy redirect HTML carries the strip | Dev |
 | 2026-12-14 | Phase 4 closed: Samson reviewed the Phase 4 result and approved it (relayed by Hermes). Annotated checkpoint tag `modes-phase-4` created and pushed. Cache recheck at close: `/` and `/?mode=studio` still return the old CDN copies (`x-hcdn-cache-status: HIT`, Last-Modified 18:36 and 19:04 GMT); the cache-busted `/?mode=studio&v=p4close` returns the current build (`DYNAMIC`, 20:52 GMT) | Dev |
 
 ## Preview deployment (Phase 0D)
@@ -81,14 +83,15 @@ Every agent reads this file before starting any task on this project, and update
 13. Done 2026-12-14: Samson kept the current eight-pose set (no new art) and started Phase 4 polish.
 14. Done 2026-12-14: Samson reviewed and approved Phase 4; tag `modes-phase-4` pushed.
 15. Still open: clear the stale preview CDN cache (see Open problems). Until then, add a query such as `&v=2` to preview links to see the current build.
-16. Samson chooses the next phase from "Proposed next phase" below. No work starts until then.
+16. Done 2026-12-14: Samson chose the next phase; Phase 5A (SOC Console across every page) built on the preview.
+17. Samson reviews the SOC Console pages at `https://preview.117secops.com/` (add a query such as `&v=p5a` to skip the stale CDN copy) and approves or asks for changes. After approval: tag `modes-phase-5a`, then Studio across every page.
 
-## Proposed next phase (documented only; waiting for Samson)
+## Proposed next phase (Samson approved; Phase 5A started 2026-12-14)
 
 The project's phase numbers have drifted from the plan (section 7). Project Phases 2–3 covered the plan's Seven pilot and full pose set. The Phase 4 polish did a small part of the plan's Phase 5. The mode engine (plan Phase 3) was mostly built in Phase 1. **The plan's Phase 4 has not started:** building each mode across every page, one at a time, with its own approval.
 
 Proposed scope ("Phase 5: build the modes", matching plan Phase 4), preview only, with no new art and no spend:
-1. **Decide first:** whether to load the Phase 1 mode styles in `styles/globals.css`, which would change the approved look, or restyle from `app/globals.css`.
+1. **Decided in Phase 5A:** keep `styles/globals.css` unloaded and restyle from `app/globals.css` with new scoped rules (see Decisions).
 2. **SOC Console across every page** (home, blog list and article, projects list and case, certifications, about, 404). Desktop and phone screenshots of each page, then Samson's approval.
 3. **Then Studio, then Terminal (desktop), then Reader,** each with the same per-page screenshots and its own approval. Classic stays as the live site.
 4. **Housekeeping alongside:**
@@ -111,12 +114,14 @@ After that come the rest of the plan's Phase 5 polish (Lighthouse, accessibility
 | 2026-12-14 | Proceed beyond the Seven pilot to Phase 3 on `redesign/modes`, preview only; reuse approved art, no generation or spend without a separate approved fal.ai plan (relayed by Hermes). |
 | 2026-12-14 | Keep the current eight-pose Seven set and its pose assignments; start Phase 4 polish, preview only, with no new art, fal.ai or spend (relayed by Hermes). |
 | 2026-12-14 | Phase 4 result reviewed and approved; close the checkpoint with tag `modes-phase-4`. Any next phase is documented only until Samson gives direction (relayed by Hermes). |
+| 2026-12-14 | Continue from Phase 5A: SOC Console across all applicable pages, preview only, using the approved mode foundation and Seven pose set; no new art, spend, merge or production deploy (relayed by Hermes). |
+| 2026-12-14 | Dev decision under that remit (Samson may overrule): the Phase 1 draft `styles/globals.css` stays unimported. Importing it would set Arial over Inter, replace the site's theme colour tokens with grey defaults, repeat the Tailwind base layer, and turn the approved home and case file dark. New mode styling goes into `app/globals.css` as scoped classes with new names (`soc-*`), so the existing `console-*` markup keeps its approved look. |
 
 ## Open problems
 
 - **Stale preview CDN cache (needs Samson, found in Phase 4):** Hostinger's CDN (`x-hcdn-cache-status: HIT`, `Cache-Control: max-age=172800`) still serves old copies of `/` (built 18:36 GMT, before Phase 3), `/?mode=soc-console`, `/?mode=studio`, `/?mode=terminal` and `/?mode=reader`. For example, `/?mode=studio` shows no Seven. The server files are current: any extra query, such as `/?mode=studio&v=2`, shows the new build. Fix: Samson purges the CDN cache for `preview.117secops.com` in hPanel (no agent holds the Hostinger login), or the old copies expire within 48 hours. Optional follow-up, needs approval: a `Cache-Control: no-cache` rule for HTML in the preview `.htaccess` so later deploys show at once.
 - **Unknown addresses show the home page (existing, preview):** the repo `.htaccess` rewrites every unknown path to `index.html` (HTTP 200), so the Seven 404 page is reached only at `/404.html`. Production returns a real 404, so its server setup differs. Not changed; needs a decision before launch.
 - **Missing poses (closed 2026-12-14):** Samson kept the eight-pose set; stand-ins phone (A16) and on-guard (A14) stay. No new art.
-- **Mode styles not loaded (Phase 1, needs a decision):** the mode rules in `styles/globals.css` (`console-hero`, `studio-hero`, `terminal-desktop`, …) are never imported; the layout imports `app/globals.css`. The approved preview look is the current, unstyled-by-those-rules version, so this was left unchanged.
+- **Mode styles not loaded (closed in Phase 5A):** `styles/globals.css` stays unimported by decision (see Decisions); it is a reference draft only. Later modes reuse ideas from it as scoped rules in `app/globals.css`.
 - **Garbled text (Phase 1):** fixed in Phase 4 (`748eaf1`).
 - **Type errors (existing):** `next build` skips type checks; `tsc` reports existing errors (for example `mode-project.tsx` `project.tags` possibly undefined, plus blog/project files). The new Seven files add none.

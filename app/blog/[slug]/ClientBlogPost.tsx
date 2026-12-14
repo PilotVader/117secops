@@ -1,5 +1,7 @@
 "use client"
 
+import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+
 import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
@@ -63,6 +65,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
     <>
       
       <article className="min-h-screen bg-white dark:bg-slate-950">
+        <SocConsoleStrip queue="intel report" title={postData.title} status="published" className="pt-4" />
         {/* Breadcrumbs Section */}
         <div className="px-4 py-4">
           <div className="max-w-7xl mx-auto px-6">

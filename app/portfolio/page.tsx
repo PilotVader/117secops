@@ -1,5 +1,7 @@
 "use client"
 
+import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Image from "next/image"
@@ -21,6 +23,7 @@ export function CertificationsPage() {
   return (
     <PageTransition>
       <Background3D />
+      <SocConsoleStrip queue="credentials" title="Certifications" status="verified" className="relative pt-8" />
       <div className="px-4 pt-8">
         <div className="max-w-7xl mx-auto px-6">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Certifications" }]} />
