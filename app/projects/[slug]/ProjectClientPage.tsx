@@ -12,6 +12,7 @@ import { ImageGallery } from "@/components/ui/image-gallery"
 import { ProjectSidebar } from "@/components/projects/ProjectSidebar"
 import { PostNavigator, type NavigatorItem } from "@/components/navigation/PostNavigator"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { ModeProjectMockup } from "@/components/modes/mode-project"
 
 import type { Project, ProjectNavigationItem } from "@/lib/project"
 
@@ -112,6 +113,7 @@ export default function ProjectClientPage({
 
   return (
     <PageTransition>
+      <ModeProjectMockup project={project} />
       <div className="px-4 pt-8">
         <div className="max-w-7xl mx-auto px-6">
         <Breadcrumbs
