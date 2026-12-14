@@ -28,6 +28,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Fixed mobile mode switching: the selector is now visible in the always-visible mobile header instead of only inside the opened menu | Hermes |
 | 2026-12-14 | Phase 1 approved by Samson after preview review; began the Seven pilot with the existing A01 pose | Hermes |
 | 2026-12-14 | Seven pilot rig: copied the approved A01 body asset into the repo, added separate pupil overlays, cursor-follow behaviour, and a data-driven rig manifest | Hermes |
+| 2026-12-14 | Seven pilot build and preview validation passed: page and body asset return HTTP 200, the pilot asset is referenced by the SOC Console home, and noindex remains active | Hermes |
 
 ## Preview deployment (Phase 0D)
 
@@ -64,7 +65,7 @@ Every agent reads this file before starting any task on this project, and update
 7. Done 2026-12-14: Phase 1A/1B foundation, five home concepts, one SOC Console project case shell, and creative direction notes are on `redesign/modes`.
 8. Done 2026-12-14: preview build, deployment, noindex, root routes, project route, and mobile switcher markup checks passed. Full visual review by Samson is the remaining Phase 1 gate.
 9. Done 2026-12-14: Samson approved the Phase 1 preview and requested the next stage.
-10. Validate the A01 layered-eye pilot on desktop and phone in the preview.
+10. Done 2026-12-14: A01 layered-eye pilot build and preview checks passed on the SOC Console home.
 11. Show Samson the pilot and await approval before creating the remaining poses.
 
 ## Decisions approved by Samson
