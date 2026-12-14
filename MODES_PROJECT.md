@@ -9,7 +9,7 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
-**Phase 0: Safety setup** (in progress)
+**Phase 0: Safety setup** (complete; approved 2026-12-14)
 
 ## Done
 
@@ -21,6 +21,8 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Created this log (`MODES_PROJECT.md`) | Dev |
 | 2026-12-14 | Saved the approved plan, with section 9 (Saving and continuity) added, to the reference path | Dev |
 | 2026-12-14 | Phase 0D: preview deploy prepared (not deployed). See "Preview deployment" below | Dev |
+| 2026-12-14 | Phase 0E: Samson reviewed the live preview and approved the Phase 0 checkpoint | Hermes |
+| 2026-12-14 | Created and pushed the annotated `modes-phase-0` checkpoint tag on `redesign/modes` | Hermes |
 
 ## Preview deployment (Phase 0D)
 
@@ -44,16 +46,17 @@ Every agent reads this file before starting any task on this project, and update
 
 ## In progress
 
-- First preview deployment is being retried after correcting the Hostinger SSH absolute path to `/home/u918921040/domains/117secops.com/public_html/preview` on 2026-12-14. The initial upload reached Hostinger but `/public_html/preview` did not exist from the SSH home.
+- First preview deployment completed 2026-12-14 after correcting the Hostinger SSH absolute path to `/home/u918921040/domains/117secops.com/public_html/preview`. The initial upload reached Hostinger but `/public_html/preview` did not exist from the SSH home.
 
 ## Next (Phase 0, still to do)
 
 1. "Before" screenshots of every live page at desktop and phone width (Site Manager).
 2. Done 2026-12-14 (Samson): Hostinger subdomain `preview.117secops.com`, Cloudflare DNS, and the dedicated SSH key `modes-preview-2026-12-14`.
 3. Done 2026-12-14: preview-only SSH secret, Hostinger connection variables, pinned fingerprint variable, and repository variable `PREVIEW_DEPLOY_ENABLED=true` configured. Remote path corrected to the full Hostinger domain path after the first rsync attempt.
-4. First preview deploy, then check `preview.117secops.com`: it should look identical to the live site, and the headers, meta tags and robots.txt should block search engines.
-5. Show Samson the preview working.
-6. After Samson approves: tag `modes-phase-0` and push the tag.
+4. Done 2026-12-14: preview deployed and checked at `https://preview.117secops.com/`; HTTP 200, article route HTTP 200, `X-Robots-Tag` noindex header, noindex meta tag, and `robots.txt` Disallow `/` verified.
+5. Done 2026-12-14: Samson reviewed `https://preview.117secops.com/` and approved the Phase 0 checkpoint.
+6. Done 2026-12-14: annotated tag `modes-phase-0` created on the approved `redesign/modes` commit and pushed.
+7. Phase 1 remains paused until Samson explicitly starts implementation.
 
 ## Decisions approved by Samson
 
@@ -62,6 +65,7 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Modes redesign plan approved (see the plan file). |
 | 2026-12-14 | Phase 0 execution authorised. No deploy or publishing yet. |
 | 2026-12-14 | Saving and continuity rules (plan section 9) adopted. |
+| 2026-12-14 | Live noindex preview reviewed and Phase 0 checkpoint approved; keep `lab.117secops.com` unchanged. |
 
 ## Open problems
 
