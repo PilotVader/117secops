@@ -15,6 +15,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { ModeProjectMockup } from "@/components/modes/mode-project"
 import { StudioBanner } from "@/components/modes/studio-banner"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
 
 import type { Project, ProjectNavigationItem } from "@/lib/project"
 
@@ -118,6 +119,7 @@ export default function ProjectClientPage({
       <ModeProjectMockup project={project} />
       <StudioBanner eyebrow="project" title="Project spotlight" note={project.category === "red" ? "Red team" : project.category === "blue" ? "Blue team" : project.category} chip="Case study" className="pt-8" />
       <TerminalPrompt path="~/projects" command={`cat ${project.slug}/README.md`} output={project.category === "red" ? "team: red" : project.category === "blue" ? "team: blue" : `type: ${project.category ?? "project"}`} className="pt-8" />
+      <ReaderHeading section="Project notes" title="Case study" meta={project.category === "red" ? "Red team" : project.category === "blue" ? "Blue team" : project.category} className="pt-8" />
       <div className="px-4 pt-8">
         <div className="max-w-7xl mx-auto px-6">
         <Breadcrumbs

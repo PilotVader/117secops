@@ -3,6 +3,7 @@
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
 
 import { useMemo, useState, useEffect, useRef } from "react"
 import { Badge } from "@/components/ui/badge"
@@ -181,6 +182,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
       <SocConsoleStrip queue="casebook" title="Projects" status="documented" className="pt-8" />
       <StudioBanner eyebrow="portfolio" title="Things I have built, broken and secured" chip="Projects" className="pt-8" />
       <TerminalPrompt path="~/projects" command="ls -la casebook/" output="builds  labs  investigations" className="pt-8" />
+      <ReaderHeading section="Projects" title="The project archive, as plain documents." dek="Builds, labs and investigations, each written up in full." className="pt-8" />
       <div ref={topRef} className="px-4 pt-12">
         <div className="max-w-7xl mx-auto px-6">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Projects" }]} />

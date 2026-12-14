@@ -3,6 +3,7 @@
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
 
 /**
  * ARCHIVED CONTACT PAGE
@@ -61,6 +62,7 @@ export default function ArchivedContactPage() {
       <SocConsoleStrip queue="contact desk" title="Get in touch" status="open" className="pt-8" />
       <StudioBanner eyebrow="say hello" title="Let us talk security" chip="Contact" className="pt-8" />
       <TerminalPrompt path="~/contact" command="./say-hello.sh" output="opening message form below" className="pt-8" />
+      <ReaderHeading section="Correspondence" title="Write a note." dek="The message form is below." className="pt-8" />
       <div className="container mx-auto px-4 md:px-6 py-12">
         <motion.div
           className="flex flex-col items-center text-center space-y-4 mb-12"

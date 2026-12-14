@@ -3,6 +3,7 @@
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
 
 import type React from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -38,6 +39,7 @@ export default function AboutPage() {
         <SocConsoleStrip queue="analyst profile" title="About" status="active" />
         <StudioBanner eyebrow="about" title="The person behind 117 SecOps" chip="About" />
         <TerminalPrompt path="~" command="whoami" output="cybersecurity professional / builder / learner" />
+        <ReaderHeading section="About" title="Who writes this, and why." dek="A cybersecurity professional, builder and learner." />
         <div className="px-4 pt-4 mb-2">
           <div className="max-w-7xl mx-auto px-6">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
