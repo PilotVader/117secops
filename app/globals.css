@@ -1053,3 +1053,63 @@ html[data-mode]:not([data-mode="soc-console"]) .soc-strip-wrap { display: none; 
 }
 /* No flash for visitors whose saved mode is not Studio. */
 html[data-mode]:not([data-mode="studio"]) .studio-banner-wrap { display: none; }
+
+/* Phase 5C: Terminal page treatment (Kali/Parrot-inspired).
+   Scoped rules for components/modes/terminal-prompt.tsx. The window stays
+   dark in both themes because it is a terminal; only its frame adapts. */
+.term-window {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #1e3a5f;
+  border-radius: 0.6rem;
+  background: #0b0f17;
+  box-shadow: 0 10px 30px -12px rgb(54 123 240 / 0.35);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+.term-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid #1e293b;
+  background: #111827;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+.term-head-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-dots { display: inline-flex; gap: 0.35rem; flex-shrink: 0; }
+.term-dots i { display: block; width: 0.6rem; height: 0.6rem; border-radius: 9999px; background: #334155; }
+.term-dots i:first-child { background: #ef4444; }
+.term-dots i:nth-child(2) { background: #eab308; }
+.term-dots i:last-child { background: #22c55e; }
+.term-body { padding: 0.7rem 0.9rem 0.8rem; }
+.term-line { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.term-frame { color: #367bf0; }
+.term-user { color: #367bf0; font-weight: 700; }
+.term-path { color: #f8fafc; font-weight: 700; }
+.term-dollar { color: #367bf0; font-weight: 700; }
+.term-cmd { color: #f8fafc; }
+.term-out { color: #5eead4; }
+.term-err { color: #f87171; }
+.term-cursor {
+  display: inline-block;
+  width: 0.55rem;
+  height: 1em;
+  vertical-align: -0.15em;
+  background: #e2e8f0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term-cursor { animation: term-blink 1.1s steps(1) infinite; }
+}
+@keyframes term-blink { 50% { opacity: 0; } }
+.light .term-window { border-color: #94a3b8; box-shadow: 0 10px 30px -14px rgb(15 23 42 / 0.45); }
+/* The site's light-mode text overrides must not recolour the terminal. */
+.light .term-window .term-path, .light .term-window .term-cmd { color: #f8fafc; }
+@media (max-width: 480px) {
+  .term-window { font-size: 0.72rem; }
+}
+/* No flash for visitors whose saved mode is not Terminal. */
+html[data-mode]:not([data-mode="terminal"]) .term-wrap { display: none; }

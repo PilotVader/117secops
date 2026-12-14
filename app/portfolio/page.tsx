@@ -2,6 +2,7 @@
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
+import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -26,6 +27,7 @@ export function CertificationsPage() {
       <Background3D />
       <SocConsoleStrip queue="credentials" title="Certifications" status="verified" className="relative pt-8" />
       <StudioBanner eyebrow="credentials" title="Certifications and the learning path" chip="Certifications" className="relative pt-8" />
+      <TerminalPrompt path="~/certs" command="ls certifications/" output="credentials  learning-path" className="relative pt-8" />
       <div className="px-4 pt-8">
         <div className="max-w-7xl mx-auto px-6">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Certifications" }]} />

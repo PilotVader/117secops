@@ -2,6 +2,7 @@
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
+import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 
 import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
@@ -68,6 +69,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
       <article className="min-h-screen bg-white dark:bg-slate-950">
         <SocConsoleStrip queue="intel report" title={postData.title} status="published" className="pt-4" />
         <StudioBanner eyebrow="field note" title="A story from the lab notebook" chip={`${postData.readTime} min read`} className="pt-4" />
+        <TerminalPrompt path="~/blog" command={`less ${postData.slug ?? "field-note"}.md`} output={`${postData.readTime} min read`} className="pt-4" />
         {/* Breadcrumbs Section */}
         <div className="px-4 py-4">
           <div className="max-w-7xl mx-auto px-6">
