@@ -13,6 +13,7 @@ import { ProjectSidebar } from "@/components/projects/ProjectSidebar"
 import { PostNavigator, type NavigatorItem } from "@/components/navigation/PostNavigator"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { ModeProjectMockup } from "@/components/modes/mode-project"
+import { StudioBanner } from "@/components/modes/studio-banner"
 
 import type { Project, ProjectNavigationItem } from "@/lib/project"
 
@@ -114,6 +115,7 @@ export default function ProjectClientPage({
   return (
     <PageTransition>
       <ModeProjectMockup project={project} />
+      <StudioBanner eyebrow="project" title="Project spotlight" note={project.category === "red" ? "Red team" : project.category === "blue" ? "Blue team" : project.category} chip="Case study" className="pt-8" />
       <div className="px-4 pt-8">
         <div className="max-w-7xl mx-auto px-6">
         <Breadcrumbs

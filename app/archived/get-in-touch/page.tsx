@@ -1,6 +1,7 @@
 "use client"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+import { StudioBanner } from "@/components/modes/studio-banner"
 
 /**
  * ARCHIVED CONTACT PAGE
@@ -57,6 +58,7 @@ export default function ArchivedContactPage() {
   return (
     <PageTransition>
       <SocConsoleStrip queue="contact desk" title="Get in touch" status="open" className="pt-8" />
+      <StudioBanner eyebrow="say hello" title="Let us talk security" chip="Contact" className="pt-8" />
       <div className="container mx-auto px-4 md:px-6 py-12">
         <motion.div
           className="flex flex-col items-center text-center space-y-4 mb-12"

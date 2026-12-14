@@ -1,6 +1,7 @@
 "use client"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+import { StudioBanner } from "@/components/modes/studio-banner"
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -16,6 +17,7 @@ export default function NotFound() {
   return (
     <PageTransition>
       <SocConsoleStrip queue="triage" title="404 / route not found" status="unresolved" className="pt-8" />
+      <StudioBanner eyebrow="lost" title="This page wandered off" chip="404" className="pt-8" />
       <div className="container flex flex-col items-center justify-center min-h-[70vh] px-4 md:px-6 py-12 text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
           <h1 className="text-6xl md:text-8xl font-bold text-primary mb-4">404</h1>

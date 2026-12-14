@@ -978,3 +978,78 @@ html {
 /* No flash of the strip for visitors whose saved mode is not SOC Console
    (the inline no-flash script sets data-mode before React hydrates). */
 html[data-mode]:not([data-mode="soc-console"]) .soc-strip-wrap { display: none; }
+
+/* Phase 5B: Studio page treatment.
+   Scoped, theme-aware rules for components/modes/studio-banner.tsx, in the
+   palette of the Studio home hero (lilac to butter, purple #7b34dd). */
+.studio-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eadccd;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #f5d8ff, #fff0c8 60%, #fff8f0);
+  padding: 1.1rem 1.5rem;
+  color: #291d27;
+}
+.studio-banner::after {
+  content: "";
+  position: absolute;
+  right: -2.5rem;
+  top: -2.5rem;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 9999px;
+  background: rgb(123 52 221 / 0.12);
+  pointer-events: none;
+}
+.studio-banner-copy { position: relative; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.studio-banner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7b34dd;
+}
+.studio-banner-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #291d27;
+  overflow-wrap: anywhere;
+}
+.studio-banner-note { font-size: 0.875rem; color: #5b4a57; }
+.studio-banner-chip {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #7b34dd;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.dark .studio-banner {
+  border-color: rgb(234 220 205 / 0.18);
+  background: linear-gradient(135deg, rgb(123 52 221 / 0.3), rgb(250 204 21 / 0.08) 60%, rgb(41 29 39 / 0.45));
+  color: #f5ecf7;
+}
+.dark .studio-banner::after { background: rgb(216 180 254 / 0.1); }
+.dark .studio-banner-eyebrow { color: #d8b4fe; }
+.dark .studio-banner-title { color: #fdf4ff; }
+.dark .studio-banner-note { color: #d9c8d6; }
+@media (max-width: 480px) {
+  .studio-banner { padding: 1rem 1.1rem; }
+  .studio-banner-title { font-size: 1.1rem; }
+}
+/* No flash for visitors whose saved mode is not Studio. */
+html[data-mode]:not([data-mode="studio"]) .studio-banner-wrap { display: none; }
