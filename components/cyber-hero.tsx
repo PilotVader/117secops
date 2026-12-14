@@ -7,6 +7,16 @@ import { ArrowDown, Terminal, Shield, Zap } from "lucide-react"
 import Link from "next/link"
 import { TerminalInterface } from "./terminal-interface"
 
+/**
+ * Fixed pseudo-random value in [0, 1) for particle i. Deterministic, so the
+ * server HTML and the browser render match (Math.random here caused React
+ * hydration error #418 on the home page).
+ */
+function particle(i: number, salt: number) {
+  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453
+  return Math.round((x - Math.floor(x)) * 1000) / 1000
+}
+
 export function CyberHero() {
   const [typedText, setTypedText] = useState("")
   const [showTerminal, setShowTerminal] = useState(false)
@@ -89,10 +99,10 @@ export function CyberHero() {
               key={i}
               className="absolute w-1 h-1 bg-primary rounded-full opacity-20 animate-float"
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${3 + Math.random() * 2}s`,
+                left: `${particle(i, 1) * 100}%`,
+                top: `${particle(i, 2) * 100}%`,
+                animationDelay: `${particle(i, 3) * 3}s`,
+                animationDuration: `${3 + particle(i, 4) * 2}s`,
               }}
             />
           ))}

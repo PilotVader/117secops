@@ -28,13 +28,25 @@ export default async function Home() {
   const blogPosts = getAllBlogPosts()
   const featuredBlogPosts = blogPosts.slice(0, 3)
 
+  // Phase 6A: only the fields the SOC Console home needs, so the client payload stays small.
+  const soc = {
+    projects: featuredProjects.map(({ slug, title, description, image, category, tags }) => ({ slug, title, description, image, category, tags })),
+    posts: featuredBlogPosts.map(({ slug, title, excerpt, date, category, readTime }) => ({ slug, title, excerpt, date, category, readTime })),
+    projectCount: projects.length,
+    postCount: blogPosts.length,
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <main>
-        <ModeHomeMockup />
-        <CyberHero />
-        <CyberFeaturedProjects projects={featuredProjects} />
-        <CyberFeaturedBlogPosts blogPosts={featuredBlogPosts} />
+        <ModeHomeMockup soc={soc} />
+        {/* The original home sections. Hidden in SOC Console, whose full home (Phase 6A) already
+            carries this content; other modes keep them unchanged. See `.home-legacy` in globals.css. */}
+        <div className="home-legacy">
+          <CyberHero />
+          <CyberFeaturedProjects projects={featuredProjects} />
+          <CyberFeaturedBlogPosts blogPosts={featuredBlogPosts} />
+        </div>
       </main>
     </div>
   )
