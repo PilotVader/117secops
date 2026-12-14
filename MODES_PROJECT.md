@@ -32,7 +32,11 @@ Every agent reads this file before starting any task on this project, and update
   - The script fails the build if any page is still indexable.
 - **Production unaffected:** a normal build still outputs `index, follow`, and `deploy-hostinger.yml` is untouched.
 - **Upload safety:**
-  - It reads only the `preview` environment's six `HOSTINGER_*` secrets.
+  - It reads only the `preview` environment's settings:
+    - secret `HOSTINGER_SSH_PRIVATE_KEY` (dedicated key `modes-preview-2026-12-14`);
+    - `HOSTINGER_SSH_HOST`, `HOSTINGER_SSH_PORT`, `HOSTINGER_SSH_USER` and `HOSTINGER_REMOTE_PATH`, each as a secret or a variable;
+    - variable `HOSTINGER_SSH_FINGERPRINT`.
+  - Server identity (updated 2026-12-14): the server's key is read with `ssh-keyscan` at run time and used only if its fingerprint equals `HOSTINGER_SSH_FINGERPRINT`. No known_hosts secret is needed. Expected value: `SHA256:Ib/xOuoGk3YDjAulZ3y1nOGvmGkAbUKZMPyNguwFaiQ` (checked by Dev against 82.29.185.61:65002).
   - It refuses a target path without "preview" in it, or containing "..".
   - It never deletes files on the server (no `--delete`).
   - It uploads the preview `.htaccess`.
@@ -45,8 +49,12 @@ Every agent reads this file before starting any task on this project, and update
 ## Next (Phase 0, still to do)
 
 1. "Before" screenshots of every live page at desktop and phone width (Site Manager).
-2. Samson, in Hostinger: create the subdomain `preview.117secops.com` and note its folder path (it must contain "preview").
-3. Samson, in GitHub (Settings > Environments > preview): add the six secrets `HOSTINGER_SSH_HOST`, `HOSTINGER_SSH_PORT`, `HOSTINGER_SSH_USER`, `HOSTINGER_SSH_PRIVATE_KEY`, `HOSTINGER_SSH_KNOWN_HOSTS` and `HOSTINGER_REMOTE_PATH` (= the preview folder). Then add the repository variable `PREVIEW_DEPLOY_ENABLED` = `true` when he approves the first preview deploy.
+2. Done 2026-12-14 (Samson): Hostinger subdomain `preview.117secops.com`, Cloudflare DNS, and the dedicated SSH key `modes-preview-2026-12-14`.
+3. Samson, in GitHub (Settings > Environments > preview):
+   - secret `HOSTINGER_SSH_PRIVATE_KEY`;
+   - `HOSTINGER_SSH_HOST`, `HOSTINGER_SSH_PORT`, `HOSTINGER_SSH_USER` and `HOSTINGER_REMOTE_PATH` (the preview folder; it must contain "preview"), each as a secret or a variable;
+   - variable `HOSTINGER_SSH_FINGERPRINT`.
+   Then set the repository variable `PREVIEW_DEPLOY_ENABLED` = `true` when he approves the first preview deploy.
 4. First preview deploy, then check `preview.117secops.com`: it should look identical to the live site, and the headers, meta tags and robots.txt should block search engines.
 5. Show Samson the preview working.
 6. After Samson approves: tag `modes-phase-0` and push the tag.
