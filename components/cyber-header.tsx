@@ -101,6 +101,7 @@ export function CyberHeader() {
 
           {/* Mobile menu button with arrow hint */}
           <div className="md:hidden flex items-center gap-2">
+            <ModeSwitcher />
             <motion.div
               className="hidden"
               initial={{ opacity: 0, x: -10 }}
@@ -163,7 +164,6 @@ export function CyberHeader() {
                 </motion.div>
               ))}
               <div className="px-4 py-2 space-y-3">
-                <div className="flex justify-center"><ModeSwitcher /></div>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
