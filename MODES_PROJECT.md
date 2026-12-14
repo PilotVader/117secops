@@ -9,7 +9,7 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
-**Phase 3: Seven pose and motion set** (in progress; started 2026-12-14; Samson approved going beyond the pilot, relayed by Hermes)
+**Phase 4: polish** (in progress; started 2026-12-14; preview only. Samson kept the eight-pose set as is, relayed by Hermes)
 
 ## Done
 
@@ -36,6 +36,8 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | `/seven/` review gallery with all eight poses: preview builds only, noindex/nofollow; production builds emit only the noindex 404 fallback | Dev |
 | 2026-12-14 | Phase 3 checks passed: preview build (95 pages), noindex on 93/93 HTML pages, all Seven assets load, pointer tracking direction verified, desktop and 390 px phone width for all five modes, project page, 404, mode switcher and persistence, production build | Dev |
 | 2026-12-14 | Phase 3 preview deployed (run 49385661278, build and upload succeeded). Live checks: `/`, `/seven/`, all tested Seven WebP files HTTP 200; `X-Robots-Tag` noindex, noindex meta, `robots.txt` Disallow `/`; live gallery renders 8 poses and the eyes follow the pointer. Note: the upload does not delete old files, so the retired pilot PNG still exists on the preview server (noindex, unreferenced) | Dev |
+| 2026-12-14 | Phase 4 (commit `748eaf1`): fixed the garbled Terminal window header (`â—‹ â—‹ â—‹` → `○ ○ ○`, UTF-8 read as Windows-1252) and marked the decorative dots `aria-hidden`. No other visual, style or pose changes; no other garbled text found in `app/` or `components/` | Dev |
+| 2026-12-14 | Phase 4 checks passed. Local preview build: 95 pages, noindex 93/93. Local at 390 px and 1440 px: all five modes, project page, 404, `/seven/` with the same Seven poses and sizes as Phase 3 and no sideways scroll. Switcher updates `?mode=` and storage and keeps the choice after a reload; eyes follow the pointer. Preview run 49388368035 (build and upload succeeded). Live with a cache-busting query: all five modes, Terminal header `○ ○ ○`, poses unchanged, Seven images load, eyes track, choice kept, project page; `X-Robots-Tag`, noindex meta and `robots.txt` still block indexing | Dev |
 
 ## Preview deployment (Phase 0D)
 
@@ -75,7 +77,8 @@ Every agent reads this file before starting any task on this project, and update
 10. Done 2026-12-14: A01 layered-eye pilot build and preview checks passed on the SOC Console home.
 11. Done 2026-12-14: Samson approved going beyond the pilot; Phase 3 pose set built (see Done).
 12. Samson reviews `https://preview.117secops.com/seven/` and the mode homes, then approves or asks for changes to the pose set.
-13. Samson decides on the missing poses (see Open problems). Any new art needs a separate approved fal.ai plan.
+13. Done 2026-12-14: Samson kept the current eight-pose set (no new art) and started Phase 4 polish.
+14. Clear the stale preview CDN cache (see Open problems) so `https://preview.117secops.com/` shows the current build, then Samson reviews Phase 4.
 
 ## Decisions approved by Samson
 
@@ -88,10 +91,13 @@ Every agent reads this file before starting any task on this project, and update
 | 2026-12-14 | Phase 1 implementation started: first-time default is SOC Console; `?mode=` and local choice select among SOC Console, Studio, Terminal, Reader, and Classic. |
 | 2026-12-14 | Phase 1 preview approved; Phase 2 starts with one Seven pose pilot before any full pose set. |
 | 2026-12-14 | Proceed beyond the Seven pilot to Phase 3 on `redesign/modes`, preview only; reuse approved art, no generation or spend without a separate approved fal.ai plan (relayed by Hermes). |
+| 2026-12-14 | Keep the current eight-pose Seven set and its pose assignments; start Phase 4 polish, preview only, with no new art, fal.ai or spend (relayed by Hermes). |
 
 ## Open problems
 
-- **Missing poses (needs Samson):** no approved art exists for "typing at a laptop" or "hooded at a terminal". Stand-ins in use: phone (A16) for typing, on-guard (A14) for the Terminal. The hooded pose also conflicts with the identity doc v4 ("Seven never wears his hood up"). New art needs Samson's decision and a separate approved fal.ai plan.
+- **Stale preview CDN cache (needs Samson, found in Phase 4):** Hostinger's CDN (`x-hcdn-cache-status: HIT`, `Cache-Control: max-age=172800`) still serves old copies of `/` (built 18:36 GMT, before Phase 3), `/?mode=soc-console`, `/?mode=studio`, `/?mode=terminal` and `/?mode=reader`. For example, `/?mode=studio` shows no Seven. The server files are current: any extra query, such as `/?mode=studio&v=2`, shows the new build. Fix: Samson purges the CDN cache for `preview.117secops.com` in hPanel (no agent holds the Hostinger login), or the old copies expire within 48 hours. Optional follow-up, needs approval: a `Cache-Control: no-cache` rule for HTML in the preview `.htaccess` so later deploys show at once.
+- **Unknown addresses show the home page (existing, preview):** the repo `.htaccess` rewrites every unknown path to `index.html` (HTTP 200), so the Seven 404 page is reached only at `/404.html`. Production returns a real 404, so its server setup differs. Not changed; needs a decision before launch.
+- **Missing poses (closed 2026-12-14):** Samson kept the eight-pose set; stand-ins phone (A16) and on-guard (A14) stay. No new art.
 - **Mode styles not loaded (Phase 1, needs a decision):** the mode rules in `styles/globals.css` (`console-hero`, `studio-hero`, `terminal-desktop`, …) are never imported; the layout imports `app/globals.css`. The approved preview look is the current, unstyled-by-those-rules version, so this was left unchanged.
-- **Garbled text (Phase 1):** the Terminal window header in `mode-home.tsx` shows `â—‹ â—‹ â—‹` (broken encoding of three circles). Left unchanged, outside this task.
+- **Garbled text (Phase 1):** fixed in Phase 4 (`748eaf1`).
 - **Type errors (existing):** `next build` skips type checks; `tsc` reports existing errors (for example `mode-project.tsx` `project.tags` possibly undefined, plus blog/project files). The new Seven files add none.
