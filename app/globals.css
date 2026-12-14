@@ -902,3 +902,16 @@ html {
   background-color: rgb(147 51 234) !important;
   color: white !important;
 }
+
+/* Phase 3: Seven rig motion. Layers are positioned by components/modes/seven-rig.tsx. */
+.seven-rig { height: var(--seven-h); max-width: 100%; margin-inline: auto; user-select: none; }
+@media (max-width: 767px) { .seven-rig { height: var(--seven-h-mobile, var(--seven-h)); } }
+.seven-breathe { transform-origin: 50% 100%; animation: seven-breathe 4.8s ease-in-out infinite; }
+.seven-wave { animation: seven-wave 5.2s ease-in-out infinite; will-change: transform; }
+@keyframes seven-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.008); } }
+@keyframes seven-wave {
+  0%, 46%, 100% { transform: rotate(0deg); }
+  6% { transform: rotate(-11deg); } 14% { transform: rotate(8deg); } 22% { transform: rotate(-11deg); }
+  30% { transform: rotate(8deg); } 38% { transform: rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) { .seven-breathe, .seven-wave { animation: none; } }

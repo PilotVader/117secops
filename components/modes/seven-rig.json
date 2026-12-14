@@ -1,0 +1,332 @@
+{
+  "character_id": "seven",
+  "schema": "seven-rig.v2",
+  "rig_type": "layered_raster",
+  "units": "canvas px",
+  "poses": [
+    {
+      "id": "waving",
+      "plan_pose": "waving",
+      "source": "art/A01__seven__s117001.png",
+      "canvas": [
+        535,
+        1200
+      ],
+      "body": "seven-waving-body.webp",
+      "still": "seven-waving-still.webp",
+      "layers": [
+        {
+          "id": "hand",
+          "asset": "seven-waving-hand.webp",
+          "pivot": [
+            85.0,
+            362.8
+          ],
+          "motion": "wave"
+        }
+      ],
+      "motion": "wave",
+      "eyes": [
+        {
+          "cx": 257.6,
+          "cy": 157.0,
+          "rx": 21.3,
+          "ry": 13.6,
+          "irisX": 256.5,
+          "irisY": 153.6,
+          "irisR": 13.0,
+          "sclera": "#defdea",
+          "iris": "#629269",
+          "lid": "#8c7361"
+        },
+        {
+          "cx": 339.3,
+          "cy": 156.7,
+          "rx": 25.8,
+          "ry": 14.5,
+          "irisX": 339.2,
+          "irisY": 152.8,
+          "irisR": 13.9,
+          "sclera": "#dff4f0",
+          "iris": "#65976c",
+          "lid": "#8d7462"
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "plan_pose": "idle",
+      "source": "art/A03__seven-crossed-redo__s117203.png",
+      "canvas": [
+        385,
+        1200
+      ],
+      "body": "seven-idle-body.webp",
+      "still": "seven-idle-still.webp",
+      "layers": [],
+      "motion": "breathe",
+      "eyes": [
+        {
+          "cx": 133.6,
+          "cy": 173.2,
+          "rx": 20.7,
+          "ry": 11.7,
+          "irisX": 133.0,
+          "irisY": 165.2,
+          "irisR": 11.2,
+          "sclera": "#e3fee8",
+          "iris": "#58886e",
+          "lid": "#987b78"
+        },
+        {
+          "cx": 219.3,
+          "cy": 171.8,
+          "rx": 26.2,
+          "ry": 12.0,
+          "irisX": 218.1,
+          "irisY": 164.2,
+          "irisR": 11.5,
+          "sclera": "#e2fee9",
+          "iris": "#618367",
+          "lid": "#9bc085"
+        }
+      ]
+    },
+    {
+      "id": "presenting",
+      "plan_pose": "analyst at a dashboard (stand-in: presenting)",
+      "source": "art/A02__seven-pointing-redo__s117202.png",
+      "canvas": [
+        627,
+        1200
+      ],
+      "body": "seven-presenting-body.webp",
+      "still": "seven-presenting-still.webp",
+      "layers": [],
+      "motion": "breathe",
+      "eyes": [
+        {
+          "cx": 341.2,
+          "cy": 171.3,
+          "rx": 21.0,
+          "ry": 13.6,
+          "irisX": 341.7,
+          "irisY": 162.2,
+          "irisR": 13.1,
+          "sclera": "#e1fee8",
+          "iris": "#679771",
+          "lid": "#967b72"
+        },
+        {
+          "cx": 427.4,
+          "cy": 169.1,
+          "rx": 25.9,
+          "ry": 14.7,
+          "irisX": 426.7,
+          "irisY": 161.0,
+          "irisR": 14.2,
+          "sclera": "#d9fee5",
+          "iris": "#648866",
+          "lid": "#a4c58a"
+        }
+      ]
+    },
+    {
+      "id": "pointing",
+      "plan_pose": "pointing",
+      "source": "art/SEC-ART-SEVEN-SERIOUS/A15__pointing-dangerous-side__s117015.png",
+      "canvas": [
+        567,
+        1200
+      ],
+      "body": "seven-pointing-body.webp",
+      "still": "seven-pointing-still.webp",
+      "layers": [],
+      "motion": "breathe",
+      "eyes": [
+        {
+          "cx": 277.1,
+          "cy": 171.3,
+          "rx": 21.3,
+          "ry": 13.6,
+          "irisX": 277.0,
+          "irisY": 162.4,
+          "irisR": 13.1,
+          "sclera": "#e6fde5",
+          "iris": "#679371",
+          "lid": "#987d71"
+        },
+        {
+          "cx": 362.7,
+          "cy": 169.1,
+          "rx": 26.2,
+          "ry": 14.7,
+          "irisX": 363.2,
+          "irisY": 161.3,
+          "irisR": 14.2,
+          "sclera": "#ddfee7",
+          "iris": "#658d6b",
+          "lid": "#a9c58d"
+        }
+      ]
+    },
+    {
+      "id": "thinking",
+      "plan_pose": "thinking",
+      "source": "art/thumb-poses/S7-T01.png",
+      "canvas": [
+        565,
+        1200
+      ],
+      "body": "seven-thinking-body.webp",
+      "still": "seven-thinking-still.webp",
+      "layers": [],
+      "motion": "breathe",
+      "eyes": [
+        {
+          "cx": 261.2,
+          "cy": 222.4,
+          "rx": 32.9,
+          "ry": 17.8,
+          "irisX": 267.6,
+          "irisY": 218.4,
+          "irisR": 17.2,
+          "sclera": "#e1fef0",
+          "iris": "#4f885a",
+          "lid": "#967d6c"
+        },
+        {
+          "cx": 367.6,
+          "cy": 218.1,
+          "rx": 24.0,
+          "ry": 17.8,
+          "irisX": 376.2,
+          "irisY": 214.3,
+          "irisR": 17.2,
+          "sclera": "#e0f3f2",
+          "iris": "#538b60",
+          "lid": "#927865"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "plan_pose": "warning / stop",
+      "source": "art/SEC-ART-SEVEN-SERIOUS/A13__warning-one-hand-raised__s117013.png",
+      "canvas": [
+        493,
+        1200
+      ],
+      "body": "seven-alert-body.webp",
+      "still": "seven-alert-still.webp",
+      "layers": [],
+      "motion": "breathe",
+      "eyes": [
+        {
+          "cx": 202.6,
+          "cy": 171.0,
+          "rx": 21.0,
+          "ry": 13.9,
+          "irisX": 204.7,
+          "irisY": 165.3,
+          "irisR": 13.4,
+          "sclera": "#ebfee9",
+          "iris": "#496e5b",
+          "lid": "#9b8478"
+        },
+        {
+          "cx": 288.5,
+          "cy": 170.7,
+          "rx": 25.6,
+          "ry": 13.1,
+          "irisX": 287.8,
+          "irisY": 163.7,
+          "irisR": 12.5,
+          "sclera": "#e3fee8",
+          "iris": "#4f7e60",
+          "lid": "#9fa77d"
+        }
+      ]
+    },
+    {
+      "id": "on-guard",
+      "plan_pose": "terminal (stand-in: stern, arms crossed)",
+      "source": "art/SEC-ART-SEVEN-SERIOUS/A14__stern-arms-crossed__s117014.png",
+      "canvas": [
+        385,
+        1200
+      ],
+      "body": "seven-on-guard-body.webp",
+      "still": "seven-on-guard-still.webp",
+      "layers": [],
+      "motion": "breathe",
+      "eyes": [
+        {
+          "cx": 133.4,
+          "cy": 170.7,
+          "rx": 21.0,
+          "ry": 12.5,
+          "irisX": 133.8,
+          "irisY": 164.2,
+          "irisR": 12.0,
+          "sclera": "#e0feea",
+          "iris": "#5f896e",
+          "lid": "#947a73"
+        },
+        {
+          "cx": 219.8,
+          "cy": 169.4,
+          "rx": 26.2,
+          "ry": 12.3,
+          "irisX": 219.1,
+          "irisY": 161.8,
+          "irisR": 11.7,
+          "sclera": "#dcfde9",
+          "iris": "#5b8465",
+          "lid": "#a1bb87"
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "plan_pose": "typing (stand-in: checking a phone)",
+      "source": "art/SEC-ART-SEVEN-SERIOUS/A16__concerned-smartphone__s117016.png",
+      "canvas": [
+        437,
+        1200
+      ],
+      "body": "seven-phone-body.webp",
+      "still": "seven-phone-still.webp",
+      "layers": [],
+      "motion": "breathe",
+      "eyes": [
+        {
+          "cx": 146.9,
+          "cy": 171.5,
+          "rx": 21.0,
+          "ry": 11.7,
+          "irisX": 145.2,
+          "irisY": 170.5,
+          "irisR": 11.2,
+          "sclera": "#dbf9e8",
+          "iris": "#548265",
+          "lid": "#997e78"
+        },
+        {
+          "cx": 232.8,
+          "cy": 170.4,
+          "rx": 26.2,
+          "ry": 14.4,
+          "irisX": 226.9,
+          "irisY": 167.2,
+          "irisR": 13.9,
+          "sclera": "#dffceb",
+          "iris": "#4a785d",
+          "lid": "#99ac7d"
+        }
+      ]
+    }
+  ],
+  "source_root": "AI-Content-Creator/Productions/117-SecOps/01-brand/identity-v4",
+  "notes": "Bodies have the irises painted out over each eye-white ellipse (inset 2 px from rx/ry). The web component draws iris, pupil, lid line and blink lid as separate layers. Stills are the unaltered cut-outs, used for reduced motion. Built by Dev's pose pipeline from approved artwork only; no new generation."
+}

@@ -4,14 +4,20 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import PageTransition from "@/components/page-transition"
+import { useSiteMode } from "@/components/modes/mode-context"
+import { Seven } from "@/components/modes/seven-rig"
 
 export default function NotFound() {
+  const { mode } = useSiteMode()
+  // Seven appears in the animated modes only; Classic keeps the original page and Reader stays text-only.
+  const showSeven = mode !== "classic" && mode !== "reader"
   return (
     <PageTransition>
       <div className="container flex flex-col items-center justify-center min-h-[70vh] px-4 md:px-6 py-12 text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
           <h1 className="text-6xl md:text-8xl font-bold text-primary mb-4">404</h1>
         </motion.div>
+        {showSeven && <Seven pose="pointing" label="Seven pointing the way back" height={210} mobileHeight={170} className="mb-6" priority />}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
