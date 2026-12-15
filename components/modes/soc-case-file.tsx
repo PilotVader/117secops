@@ -52,14 +52,6 @@ export function SocCaseHead({ project, info }: { project: Project; info: CaseFil
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="pcase-bar" aria-hidden="true">
-        <span className="soc-home-pip" />
-        <span className="pcase-bar-strong">casebook</span>
-        <span className="scb-sep">/</span>
-        <span>{info.caseId}</span>
-        <span className="pcase-bar-right">status <b>documented</b></span>
-      </div>
-
       <div className="pcase-head">
         <motion.div className="soc-panel pcase-hero" variants={fadeUp} initial="hidden" animate="show">
           <span className="soc-eyebrow">case file / project evidence</span>
@@ -88,7 +80,7 @@ export function SocCaseHead({ project, info }: { project: Project; info: CaseFil
           <span className="soc-eyebrow">analyst on review</span>
           <span className="pcase-analyst-line">Seven is working through this case file.</span>
           <div className="pcase-seven">
-            <Seven pose="thinking" label="Seven, the on-shift analyst, thinking over this case file" height={240} mobileHeight={180} priority />
+            <Seven pose="thinking" label="Seven, thinking over this case file" height={240} mobileHeight={180} priority />
           </div>
         </motion.div>
       </div>

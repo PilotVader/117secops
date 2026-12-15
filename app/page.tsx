@@ -38,7 +38,8 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      <main>
+      {/* A <div>, not <main>: app/layout.tsx already provides the page's <main> (Phase 6E). */}
+      <div>
         <ModeHomeMockup soc={soc} />
         {/* The original home sections. Hidden in SOC Console, whose full home (Phase 6A) already
             carries this content; other modes keep them unchanged. See `.home-legacy` in globals.css. */}
@@ -47,7 +48,7 @@ export default async function Home() {
           <CyberFeaturedProjects projects={featuredProjects} />
           <CyberFeaturedBlogPosts blogPosts={featuredBlogPosts} />
         </div>
-      </main>
+      </div>
     </div>
   )
 }

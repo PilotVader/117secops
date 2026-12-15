@@ -1,8 +1,5 @@
 "use client"
 
-import { ShieldAlert } from "lucide-react"
-import { useSiteMode } from "./mode-context"
-
 type SocConsoleStripProps = {
   /** Console queue name, e.g. "intel feed" or "casebook". */
   queue: string
@@ -20,23 +17,11 @@ type SocConsoleStripProps = {
  * A slim status strip that sits above existing page content. It renders only in
  * SOC Console mode, so Studio, Terminal, Reader and Classic stay unchanged.
  * Styling lives in the scoped `soc-*` rules in app/globals.css (light and dark aware).
+ *
+ * Phase 6E: retired. The SOC Console workspace top bar (soc-shell.tsx) now shows
+ * the location and real facts for every page, so this strip renders nothing to
+ * avoid a repeated status line. The props stay so existing pages compile.
  */
-export function SocConsoleStrip({ queue, title, status = "monitored", detail, className = "" }: SocConsoleStripProps) {
-  const { mode } = useSiteMode()
-  if (mode !== "soc-console") return null
-
-  return (
-    <div className={`soc-strip-wrap px-4 ${className}`}>
-      <div className="soc-strip mx-auto max-w-7xl" role="note" aria-label={`SOC Console: ${queue}, ${title}`}>
-        <span className="soc-strip-label">
-          <ShieldAlert size={14} aria-hidden="true" /> soc console / {queue}
-        </span>
-        <span className="soc-strip-title">{title}</span>
-        {detail && <span className="soc-strip-detail">{detail}</span>}
-        <span className="soc-strip-status">
-          <span className="soc-pip" aria-hidden="true" /> status: {status}
-        </span>
-      </div>
-    </div>
-  )
+export function SocConsoleStrip(_props: SocConsoleStripProps) {
+  return null
 }

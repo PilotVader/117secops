@@ -78,6 +78,18 @@ export function caseIdMap(entries: CasebookEntry[]) {
   return ids
 }
 
+/**
+ * Stable intel IDs for blog posts: the oldest article is INT-001. Ties on the same
+ * date are broken by slug, so the intel feed, the article page and the workspace
+ * index always give a post the same ID (Phase 6E: one shared rule).
+ */
+export function intelIdMap(posts: { slug: string; date: string }[]) {
+  const map = new Map<string, string>()
+  const oldestFirst = [...posts].sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug))
+  oldestFirst.forEach((p, i) => map.set(p.slug, `INT-${String(i + 1).padStart(3, "0")}`))
+  return map
+}
+
 /** Jump instead of gliding when the visitor asks for reduced motion. */
 export function scrollBehavior(): ScrollBehavior {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"

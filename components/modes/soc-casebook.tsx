@@ -82,14 +82,6 @@ export function SocCasebook({ entries, filterEntries, onOpenSeries }: SocCaseboo
   return (
     <MotionConfig reducedMotion="user">
       <section className="scb" aria-labelledby="scb-title">
-        <div className="scb-bar" aria-hidden="true">
-          <span className="soc-home-pip" />
-          <span className="scb-bar-strong">casebook</span>
-          <span className="scb-sep">/</span>
-          <span>all operations</span>
-          <span className="scb-bar-right">queue <b>{entries.length} cases</b></span>
-        </div>
-
         <div className="scb-grid">
           <div className="scb-main">
             <motion.div
@@ -209,7 +201,7 @@ export function SocCasebook({ entries, filterEntries, onOpenSeries }: SocCaseboo
               <span className="soc-eyebrow">analyst on review</span>
               <span className="scb-analyst-line">Seven is reading through the open cases.</span>
               <div className="scb-seven">
-                <Seven pose="thinking" label="Seven, the on-shift analyst, thinking over the casebook" height={230} mobileHeight={190} />
+                <Seven pose="thinking" label="Seven, thinking over the casebook" height={230} mobileHeight={190} />
               </div>
             </div>
 

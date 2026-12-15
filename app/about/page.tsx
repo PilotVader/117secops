@@ -1,6 +1,6 @@
 "use client"
 
-import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+import { SocAbout } from "@/components/modes/soc-about"
 import { StudioBanner } from "@/components/modes/studio-banner"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
@@ -35,8 +35,11 @@ import { profile, educationLine, contactUrl } from "@/lib/profile"
 export default function AboutPage() {
   return (
     <PageTransition>
-      <div className="flex flex-col min-h-screen pt-20 overflow-x-hidden">
-        <SocConsoleStrip queue="analyst profile" title="About" status="active" />
+      {/* Phase 6E: SOC Console shows the analyst profile; every other mode keeps the original page. */}
+      <div className="soc-only soc-skin">
+        <SocAbout />
+      </div>
+      <div className="soc-hide flex flex-col min-h-screen pt-20 overflow-x-hidden">
         <StudioBanner eyebrow="about" title="The person behind 117 SecOps" chip="About" />
         <TerminalPrompt path="~" command="whoami" output="cybersecurity professional / builder / learner" />
         <ReaderHeading section="About" title="Who writes this, and why." dek="A cybersecurity professional, builder and learner." />

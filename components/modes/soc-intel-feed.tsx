@@ -6,7 +6,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion"
 import { ArrowRight, ChevronLeft, ChevronRight, Clock } from "lucide-react"
 import { getAllBlogPosts, getCategoryCounts } from "@/lib/blog"
 import { Seven } from "./seven-rig"
-import { caseDate, scrollBehavior } from "./case-utils"
+import { caseDate, intelIdMap, scrollBehavior } from "./case-utils"
 
 /**
  * Phase 6C: the Blog list in SOC Console mode, laid out as an intel feed.
@@ -45,12 +45,7 @@ export function SocIntelFeed() {
   const moved = useRef(false)
 
   // Stable intel IDs: oldest article is INT-001.
-  const ids = useMemo(() => {
-    const map = new Map<string, string>()
-    const oldestFirst = [...posts].sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug))
-    oldestFirst.forEach((p, i) => map.set(p.slug, `INT-${String(i + 1).padStart(3, "0")}`))
-    return map
-  }, [posts])
+  const ids = useMemo(() => intelIdMap(posts), [posts])
 
   const featured = posts[0]
   // Same rule as the original page: "All" lists everything after the featured article.
@@ -73,14 +68,6 @@ export function SocIntelFeed() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="scb sif" aria-labelledby="sif-title">
-        <div className="scb-bar" aria-hidden="true">
-          <span className="soc-home-pip" />
-          <span className="scb-bar-strong">intel feed</span>
-          <span className="scb-sep">/</span>
-          <span>field notes</span>
-          <span className="scb-bar-right">feed <b>live · {posts.length} reports</b></span>
-        </div>
-
         <div className="scb-grid">
           <div className="scb-main">
             <motion.div
@@ -218,7 +205,7 @@ export function SocIntelFeed() {
               <span className="soc-eyebrow">analyst on watch</span>
               <span className="scb-analyst-line">Seven is on alert, triaging the incoming reports.</span>
               <div className="scb-seven">
-                <Seven pose="alert" label="Seven, the on-shift analyst, on alert over the intel feed" height={230} mobileHeight={190} />
+                <Seven pose="alert" label="Seven, on alert over the intel feed" height={230} mobileHeight={190} />
               </div>
             </div>
 

@@ -5,7 +5,8 @@ import "./globals.css"
 import "../styles/prism-tailwind.css"
 import { CyberHeader } from "@/components/cyber-header"
 import Footer from "@/components/footer"
-import { SocHeader, SocFooter } from "@/components/modes/soc-shell"
+import { SocWorkspaceShell, WorkspaceProvider } from "@/components/modes/soc-shell"
+import { getWorkspaceIndex } from "@/lib/workspace-index"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ModeProvider } from "@/components/modes/mode-context"
 
@@ -80,11 +81,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // Phase 6E: real content summary for the SOC Console workspace (quick jump, counts, status).
+  const workspaceIndex = await getWorkspaceIndex()
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -118,13 +121,15 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
           <ModeProvider>
-            <div className="flex min-h-screen flex-col">
-              <div className="shell-default"><CyberHeader /></div>
-              <div className="shell-soc"><SocHeader /></div>
-              <main className="flex-1 pt-28">{children}</main>
-              <div className="shell-default"><Footer /></div>
-              <div className="shell-soc"><SocFooter /></div>
-            </div>
+            <WorkspaceProvider index={workspaceIndex}>
+              <div className="flex min-h-screen flex-col">
+                <div className="shell-default"><CyberHeader /></div>
+                {/* Phase 6E: SOC Console workspace (left rail, top bar, drawer, quick jump); no portfolio footer in SOC Console. */}
+                <div className="shell-soc"><SocWorkspaceShell /></div>
+                <main className="site-main flex-1 pt-28">{children}</main>
+                <div className="shell-default"><Footer /></div>
+              </div>
+            </WorkspaceProvider>
           </ModeProvider>
         </ThemeProvider>
       </body>
