@@ -1,7 +1,6 @@
-import { getSortedProjectsData } from "@/lib/project"
+import { getCasebookProjects } from "@/lib/casebook"
 import ProjectsClientPage from "./ProjectsClientPage"
 import type { Metadata } from "next"
-import buildsProjects from "@/public/data/builds-projects.json"
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -17,22 +16,6 @@ export const metadata: Metadata = {
 }
 
 export default async function ProjectsPage() {
-  const projects = await getSortedProjectsData()
-  const builds = buildsProjects.map((build) => ({
-    slug: build.slug,
-    title: build.title,
-    description: build.summary,
-    // date and category come from scripts/generate-builds-data.js (shared with Terminal Mode)
-    date: build.date,
-    author: "Samson Otori",
-    client: "117 SecOps",
-    category: build.category as "Software Development" | "AI & Agent Systems",
-    tags: [build.category, ...build.techStack],
-    content: build.content,
-    image: build.image,
-    technologies: build.techStack,
-    source: "build" as const,
-  }))
-
-  return <ProjectsClientPage initialProjects={[...projects, ...builds]} />
+  // Markdown projects plus builds; shared with the project detail page (lib/casebook.ts).
+  return <ProjectsClientPage initialProjects={await getCasebookProjects()} />
 }

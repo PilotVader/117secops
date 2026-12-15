@@ -12,7 +12,8 @@ import { ImageGallery } from "@/components/ui/image-gallery"
 import { ProjectSidebar } from "@/components/projects/ProjectSidebar"
 import { PostNavigator, type NavigatorItem } from "@/components/navigation/PostNavigator"
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { ModeProjectMockup } from "@/components/modes/mode-project"
+import { SocCaseAside, SocCaseHead, SocCaseProgress, SocCaseReportHead, SocCaseTail } from "@/components/modes/soc-case-file"
+import type { CaseFileInfo } from "@/components/modes/case-utils"
 import { StudioBanner } from "@/components/modes/studio-banner"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
@@ -60,6 +61,7 @@ interface ProjectClientPageProps {
   categoryCounts: { [key: string]: number }
   previousProject?: ProjectNavigationItem
   nextProject?: ProjectNavigationItem
+  caseInfo: CaseFileInfo
 }
 
 export default function ProjectClientPage({ 
@@ -70,6 +72,7 @@ export default function ProjectClientPage({
   categoryCounts,
   previousProject,
   nextProject,
+  caseInfo,
 }: ProjectClientPageProps) {
   const params = useParams()
   const slug = params?.slug
@@ -115,12 +118,16 @@ export default function ProjectClientPage({
   const nextNav = mapProjectToNavigatorItem(nextProject)
 
   return (
+    <>
+    {/* Reading progress sits outside PageTransition: a transformed parent would break position: fixed. */}
+    <div className="soc-only"><SocCaseProgress /></div>
     <PageTransition>
-      <ModeProjectMockup project={project} />
+      {/* Phase 6C: SOC Console (also the default before a mode is set) shows the case file;
+          other modes keep the original parts (.soc-hide). The write-up and gallery are shared. */}
       <StudioBanner eyebrow="project" title="Project spotlight" note={project.category === "red" ? "Red team" : project.category === "blue" ? "Blue team" : project.category} chip="Case study" className="pt-8" />
       <TerminalPrompt path="~/projects" command={`cat ${project.slug}/README.md`} output={project.category === "red" ? "team: red" : project.category === "blue" ? "team: blue" : `type: ${project.category ?? "project"}`} className="pt-8" />
       <ReaderHeading section="Project notes" title="Case study" meta={project.category === "red" ? "Red team" : project.category === "blue" ? "Blue team" : project.category} className="pt-8" />
-      <div className="px-4 pt-8">
+      <div className="soc-hide px-4 pt-8">
         <div className="max-w-7xl mx-auto px-6">
         <Breadcrumbs
           items={[
@@ -131,20 +138,25 @@ export default function ProjectClientPage({
         />
         </div>
       </div>
-      <div className="container mx-auto px-4 md:px-6 py-8">
+      <div className="pcase container mx-auto px-4 md:px-6 py-8">
         {/* Back Navigation */}
         <Link
           href="/projects/"
-          className="inline-flex items-center text-purple-600 hover:text-purple-700 mb-8 transition-colors duration-400"
+          className="soc-hide inline-flex items-center text-purple-600 hover:text-purple-700 mb-8 transition-colors duration-400"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to all projects
         </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Main Content */}
-          <div className="lg:col-span-3">
+        <div className="soc-only pcase-top">
+          <SocCaseHead project={project} info={caseInfo} />
+        </div>
 
+        <div className="pcase-grid grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Main Content */}
+          <div className="pcase-main lg:col-span-3">
+
+          <div className="soc-hide">
           <div className="mb-8">
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">{project.title}</h1>
 
@@ -263,18 +275,21 @@ export default function ProjectClientPage({
               </div>
             )}
           </div>
+          </div>
 
+          <section id="case-report" className="pcase-report" aria-label="Case report">
+          <span className="soc-only"><SocCaseReportHead info={caseInfo} /></span>
           {/* Use enhanced BlogContentRenderer with inline gallery support */}
           <BlogContentRenderer
             content={project.content}
             groupId={`project-${project.slug}`}
           />
-
-          
+          </section>
 
           {/* Project Gallery */}
           {project.images && project.images.length > 0 && (
-            <div className="mt-12 mb-8">
+            <div id="case-evidence" className="pcase-gallery mt-12 mb-8">
+              <span className="soc-only soc-eyebrow">evidence locker</span>
               <h2 className={`text-2xl font-bold mb-6 ${
                 colorScheme === "red" 
                   ? "text-red-600" 
@@ -288,6 +303,7 @@ export default function ProjectClientPage({
             </div>
           )}
 
+          <div className="soc-hide">
           {/* Display tags if available */}
           {project.tags && project.tags.length > 0 && (
             <div className="mt-8 pt-6 border-t">
@@ -356,17 +372,28 @@ export default function ProjectClientPage({
           />
           </div>
 
+          <div className="soc-only pcase-tail">
+            <SocCaseTail project={project} info={caseInfo} previous={previousProject} next={nextProject} />
+          </div>
+          </div>
+
           {/* Sidebar */}
-          <div className="lg:col-span-1">
+          <div className="pcase-aside lg:col-span-1">
+            <div className="soc-only">
+              <SocCaseAside project={project} info={caseInfo} related={relatedProjects} />
+            </div>
+            <div className="soc-hide">
             <ProjectSidebar
               relatedProjects={relatedProjects}
               oldestProjects={oldestProjects}
               newestProjects={newestProjects}
               categoryCounts={categoryCounts}
             />
+            </div>
           </div>
         </div>
       </div>
     </PageTransition>
+    </>
   )
 }

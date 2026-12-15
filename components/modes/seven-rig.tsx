@@ -55,7 +55,12 @@ export function Seven({ pose: poseId, label, className = "", height = 300, mobil
   const pose = POSES.find((item) => item.id === poseId) ?? POSES[0]
   const [W, H] = pose.canvas
   const frameRef = useRef<HTMLDivElement>(null)
-  const reduceMotion = useReducedMotion()
+  // Wait until mounted before using the reduced-motion setting: the static HTML is
+  // always the animated rig, so the first browser render must match it (no #418).
+  const prefersReducedMotion = useReducedMotion()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const reduceMotion = mounted && prefersReducedMotion
 
   // Normalised look direction (-1..1). Springs smooth the movement.
   const spring = { stiffness: 220, damping: 22, mass: 0.4 }

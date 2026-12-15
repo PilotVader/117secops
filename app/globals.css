@@ -1653,3 +1653,160 @@ html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reade
   .scb-bar-right { margin-left: 0; }
   .scb-filter { flex: 1 1 calc(50% - 0.45rem); justify-content: space-between; }
 }
+
+/* ------------------------------------------------------------------
+   Phase 6C: SOC Console case file (project detail page).
+   The page keeps one DOM for every mode: the SOC pieces are .soc-only,
+   the original pieces .soc-hide, and the shared write-up and gallery get
+   their console panel look only under the SOC guard below (SOC Console,
+   or no mode chosen yet). Palette: the same .soc-skin variables.
+   ------------------------------------------------------------------ */
+html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase {
+  --soc-bg: #0b1020; --soc-panel: #0f1629; --soc-panel-2: #131c33;
+  --soc-line: rgba(148, 163, 184, 0.16); --soc-line-strong: rgba(167, 139, 250, 0.35);
+  --soc-text: #e2e8f0; --soc-muted: #94a3b8; --soc-accent: #a78bfa; --soc-accent-strong: #7c3aed;
+  --soc-ok: #4ade80; --soc-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+  max-width: 84rem; padding-top: 1.5rem;
+}
+html.light:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase {
+  --soc-bg: #f6f7fb; --soc-panel: #ffffff; --soc-panel-2: #f8fafc;
+  --soc-line: #e2e8f0; --soc-line-strong: rgba(109, 40, 217, 0.35);
+  --soc-text: #0f172a; --soc-muted: #475569; --soc-accent: #6d28d9; --soc-accent-strong: #6d28d9;
+  --soc-ok: #15803d; --soc-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-grid > * { grid-column: auto; min-width: 0; }
+@media (min-width: 1024px) {
+  html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-grid { grid-template-columns: minmax(0, 1fr) 19rem; }
+}
+html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-main { display: flex; flex-direction: column; gap: 1rem; }
+html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-report,
+html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-gallery {
+  margin: 0; background: var(--soc-panel); border: 1px solid var(--soc-line); border-radius: 1rem;
+  box-shadow: var(--soc-shadow); padding: 1.25rem; min-width: 0; scroll-margin-top: 7rem;
+}
+@media (min-width: 768px) {
+  html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-report,
+  html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-gallery { padding: 1.75rem 2rem; }
+}
+html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .pcase-gallery h2 { margin-top: 0.4rem; font-size: 1.25rem; color: var(--soc-text) !important; }
+
+.pcase { color: inherit; }
+.pcase a:focus-visible, .pcase button:focus-visible { outline: 2px solid var(--soc-accent, #7c3aed); outline-offset: 2px; border-radius: 0.45rem; }
+.pcase-bar, .pcase-id, .pcase-mono, .pcase-part, .pcase-facts dt, .pcase-cover-label, .pcase-brief-num, .pcase-report-head,
+.pcase-details dt, .pcase-part-num, .pcase-chip-label, .pcase-chip-tool, .pcase-nav-dir {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.pcase-progress {
+  position: fixed; left: 0; right: 0; top: 5.5rem; z-index: 51; height: 2px; transform-origin: 0 50%;
+  background: linear-gradient(90deg, #7c3aed, #a78bfa); pointer-events: none;
+}
+.pcase-top { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.25rem; }
+.pcase-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+  border: 1px solid var(--soc-line); border-radius: 0.75rem; background: var(--soc-panel); padding: 0.6rem 1rem;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soc-muted);
+}
+.pcase-bar-strong { color: var(--soc-text); font-weight: 600; }
+.pcase-bar-right { margin-left: auto; }
+.pcase-bar-right b { color: var(--soc-ok); font-weight: 600; }
+.pcase-head { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.pcase-head > * { min-width: 0; }
+@media (min-width: 1024px) { .pcase-head { grid-template-columns: minmax(0, 1fr) 19rem; } }
+.pcase-hero {
+  position: relative; overflow: hidden;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(124, 58, 237, 0.16), transparent 60%), linear-gradient(var(--soc-panel), var(--soc-panel));
+}
+.pcase-ids { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.8rem; }
+.pcase-id { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--soc-accent); }
+.pcase-part { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soc-muted); }
+.pcase .pcase-title {
+  margin-top: 0.7rem; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.08; font-weight: 700;
+  letter-spacing: -0.02em; color: var(--soc-text); overflow-wrap: anywhere;
+}
+.light .pcase .pcase-title, .light .pcase .pcase-h2 { color: #0f172a !important; }
+.pcase-lede { display: block; margin-top: 0.8rem; max-width: 46rem; font-size: 1rem; line-height: 1.65; color: var(--soc-muted); }
+.pcase-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1.25rem; }
+@media (min-width: 640px) { .pcase-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pcase-facts div { border: 1px solid var(--soc-line); border-radius: 0.7rem; background: var(--soc-panel-2); padding: 0.55rem 0.75rem; min-width: 0; }
+.pcase-facts dt { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soc-muted); }
+.pcase-facts dd { margin-top: 0.15rem; font-size: 0.9rem; font-weight: 600; color: var(--soc-text); overflow-wrap: anywhere; }
+.pcase-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+.pcase-analyst { display: flex; flex-direction: column; }
+.pcase-analyst-line { display: block; margin-top: 0.5rem; font-size: 0.88rem; color: var(--soc-muted); }
+.pcase-seven { flex: 1; display: flex; align-items: flex-end; justify-content: center; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--soc-line); }
+.pcase-cover { margin: 0; padding: 0.75rem; }
+.pcase-cover-label {
+  display: flex; justify-content: space-between; gap: 1rem; padding: 0.1rem 0.3rem 0.6rem;
+  font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soc-muted);
+}
+.pcase-cover-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.7rem; background: var(--soc-line); }
+.pcase-brief { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .pcase-brief { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
+.pcase-brief-num { font-size: 0.72rem; color: var(--soc-accent); }
+.pcase .pcase-h2 { display: block; margin-top: 0.3rem; font-size: 1.1rem; font-weight: 700; color: var(--soc-text); }
+.pcase-brief-text { display: block; margin-top: 0.5rem; font-size: 0.92rem; line-height: 1.6; color: var(--soc-muted); }
+.pcase-results { margin-top: 0.5rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: 0.3rem; font-size: 0.92rem; line-height: 1.55; color: var(--soc-muted); }
+.pcase-report-head {
+  display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--soc-line); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soc-muted);
+}
+.pcase-report-head span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.pcase-report-head svg { color: var(--soc-accent); }
+
+/* Case file side panels */
+.pcase-side { display: flex; flex-direction: column; gap: 1rem; }
+.pcase-details { display: grid; gap: 0.5rem; margin-top: 0.8rem; font-size: 0.85rem; }
+.pcase-details div { display: flex; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.45rem; border-bottom: 1px dashed var(--soc-line); }
+.pcase-details dt { flex: none; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soc-muted); }
+.pcase-details dd { text-align: right; color: var(--soc-text); overflow-wrap: anywhere; }
+.pcase-ok { color: var(--soc-ok) !important; }
+.pcase-accent { color: var(--soc-accent); font-weight: 700; }
+.pcase-series-name { display: block; margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--soc-text); overflow-wrap: anywhere; }
+.pcase-parts { display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+.pcase-parts li { overflow: hidden; }
+.pcase-part-link {
+  display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.45rem 0.6rem; border: 1px solid var(--soc-line);
+  border-radius: 0.55rem; background: var(--soc-panel-2); font-size: 0.8rem; color: var(--soc-text); transition: border-color .2s;
+}
+.pcase-part-link:hover { border-color: var(--soc-line-strong); }
+.pcase-part-link.is-current { border-color: var(--soc-accent-strong); box-shadow: inset 3px 0 0 var(--soc-accent); }
+.pcase-part-num { flex: none; font-size: 0.7rem; color: var(--soc-accent); padding-top: 0.1rem; }
+.pcase-part-title { line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pcase-more { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.25rem; margin-top: 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--soc-accent); }
+.pcase-more svg { transition: transform .2s; }
+.pcase-flip { transform: rotate(180deg); }
+.pcase-linked { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.pcase-linked-item {
+  display: flex; flex-direction: column; gap: 0.35rem; padding: 0.6rem 0.7rem; border: 1px solid var(--soc-line);
+  border-radius: 0.6rem; background: var(--soc-panel-2); transition: border-color .2s;
+}
+.pcase-linked-item:hover { border-color: var(--soc-line-strong); }
+.pcase-linked-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.75rem; }
+.pcase-linked-title { font-size: 0.84rem; font-weight: 600; line-height: 1.35; color: var(--soc-text); overflow-wrap: anywhere; }
+
+/* Case file tail */
+.pcase-tail { display: flex; flex-direction: column; gap: 1rem; }
+.pcase-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.8rem; }
+.pcase-chip-label { min-width: 3rem; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soc-muted); }
+.pcase-chip { font-size: 0.74rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--soc-line); background: var(--soc-panel-2); color: var(--soc-text); overflow-wrap: anywhere; }
+.pcase-chip-tool { border-radius: 0.35rem; color: var(--soc-muted); }
+.pcase-nav { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .pcase-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pcase-nav > * { min-width: 0; }
+.pcase-nav-card {
+  display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 1rem; border: 1px solid var(--soc-line);
+  border-radius: 0.85rem; background: var(--soc-panel); color: var(--soc-text); transition: border-color .2s, box-shadow .2s;
+}
+.pcase-nav-card:hover { border-color: var(--soc-accent); box-shadow: var(--soc-shadow); }
+.pcase-nav-next { align-items: flex-end; text-align: right; }
+.pcase-nav-dir { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soc-muted); }
+.pcase-nav-title { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.pcase-nav-date { font-size: 0.75rem; color: var(--soc-muted); }
+.pcase-back { display: flex; }
+@media (max-width: 480px) {
+  .pcase-bar { font-size: 0.64rem; letter-spacing: 0.08em; }
+  .pcase-bar-right { margin-left: 0; }
+  .pcase-cover-label span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pcase-more svg { transition: none; } }

@@ -3,6 +3,9 @@ import ProjectClientPage from "./ProjectClientPage"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import buildsProjects from "@/public/data/builds-projects.json"
+import { getCasebookProjects } from "@/lib/casebook"
+import { caseIdMap, cleanName, groupCasebook, team } from "@/components/modes/case-utils"
+import type { CaseFileInfo } from "@/components/modes/case-utils"
 
 function getBuildProject(slug: string) {
   const build = buildsProjects.find((item) => item.slug === slug)
@@ -21,6 +24,36 @@ function getBuildProject(slug: string) {
     image: build.image,
     technologies: build.techStack,
     images: [],
+  }
+}
+
+/**
+ * Phase 6C: SOC Console case information for one project, worked out from the
+ * same casebook list as the Projects page so the case ID and series match.
+ * Only small fields are sent to the browser (no other project bodies).
+ */
+async function getCaseFileInfo(slug: string, relatedSlugs: string[]): Promise<CaseFileInfo> {
+  const entries = groupCasebook(await getCasebookProjects())
+  const ids = caseIdMap(entries)
+  const index = entries.findIndex((entry) => entry.projects.some((p) => p.slug === slug))
+  const entry = entries[index]
+  const idFor = (s: string) => {
+    const e = entries.find((item) => item.projects.some((p) => p.slug === s))
+    return e ? ids.get(e.name) ?? "" : ""
+  }
+  const parts = entry && entry.projects.length > 1
+    ? entry.projects.map((p, n) => ({ slug: p.slug, title: p.title, part: p.series?.part ?? n + 1, date: p.date }))
+    : []
+  const listed = entry?.projects.find((p) => p.slug === slug)
+  return {
+    caseId: entry ? ids.get(entry.name) ?? "CASE" : "CASE",
+    team: team(listed ?? {}),
+    date: listed?.date,
+    seriesName: parts.length ? cleanName(entry!.name) : undefined,
+    parts,
+    position: index + 1,
+    total: entries.length,
+    relatedIds: Object.fromEntries(relatedSlugs.map((s) => [s, idFor(s)])),
   }
 }
 
@@ -93,6 +126,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const newestProjects = getNewestProjects(slug, [...relatedSlugs, ...oldestSlugs], 3)
   const categoryCounts = getProjectCategoryCounts()
   const { previous: previousProject, next: nextProject } = await getAdjacentProjects(slug)
+  const caseInfo = await getCaseFileInfo(slug, [...relatedSlugs, ...(previousProject ? [previousProject.slug] : []), ...(nextProject ? [nextProject.slug] : [])])
 
   return (
     <ProjectClientPage 
@@ -103,6 +137,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       categoryCounts={categoryCounts}
       previousProject={previousProject}
       nextProject={nextProject}
+      caseInfo={caseInfo}
     />
   )
 }

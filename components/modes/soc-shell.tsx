@@ -8,6 +8,7 @@ import { ArrowUp, Github, Linkedin, Menu, X } from "lucide-react"
 import { navItems, contactUrl } from "@/lib/profile"
 import { ModeSwitcher } from "./mode-switcher"
 import { ModeToggle } from "@/components/mode-toggle"
+import { scrollBehavior } from "./case-utils"
 
 /**
  * Phase 6B: the SOC Console site shell (header and footer).
@@ -199,7 +200,7 @@ export function SocFooter() {
         <div className="soc-footer-bar">
           <span className="soc-footer-state"><span className="soc-home-pip" aria-hidden="true" />systems nominal</span>
           <span>&copy; {year} 117SecOps</span>
-          <button type="button" className="soc-top-btn" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+          <button type="button" className="soc-top-btn" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}>
             <ArrowUp size={16} aria-hidden="true" /> top
           </button>
         </div>

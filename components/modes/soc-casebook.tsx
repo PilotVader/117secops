@@ -6,6 +6,9 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion"
 import { ArrowRight, ChevronLeft, ChevronRight, Layers } from "lucide-react"
 import type { Project } from "@/lib/project"
 import { Seven } from "./seven-rig"
+import { caseDate, caseIdMap, cleanName, scrollBehavior, team, type CasebookEntry } from "./case-utils"
+
+export type { CasebookEntry }
 
 /**
  * Phase 6B: the Projects page in SOC Console mode, laid out as a casebook.
@@ -21,12 +24,6 @@ import { Seven } from "./seven-rig"
  * !important; the console palette comes from the .soc-skin variables.
  */
 
-export interface CasebookEntry {
-  name: string
-  projects: Project[]
-  latestDate: string
-}
-
 export const CASEBOOK_FILTERS: { value: string; label: string }[] = [
   { value: "all", label: "All" },
   { value: "blue", label: "Blue Team" },
@@ -38,30 +35,6 @@ export const CASEBOOK_FILTERS: { value: string; label: string }[] = [
 ]
 
 const PAGE_SIZE = 12
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-
-/** "2026-03-07..." -> "07 Mar 2026", parsed by hand so the server and browser agree. */
-function caseDate(value?: string) {
-  const m = value?.match(/^(\d{4})-(\d{2})-(\d{2})/)
-  if (!m || m[1] === "1970") return ""
-  return `${m[3]} ${MONTHS[Number(m[2]) - 1] ?? ""} ${m[1]}`
-}
-
-function cleanName(name: string) {
-  return name.replace(/^((Project\s+\d+(?:\.\d+)?):?\s*)\1/i, "$1").replace(/\s{2,}/g, " ").trim()
-}
-
-/** Team label and colour for the first part of a case. */
-function team(project: Project): { label: string; tone: string } {
-  const tags = (project.tags || []).map((t) => t.toLowerCase())
-  if (project.category === "red" || tags.includes("red team")) return { label: "Red Team", tone: "red" }
-  if (project.category === "blue" || tags.includes("blue team")) return { label: "Blue Team", tone: "blue" }
-  if (project.category === "Infrastructure") return { label: "Infrastructure", tone: "green" }
-  if (project.category === "AI & Agent Systems") return { label: "AI & Agents", tone: "amber" }
-  if (project.category === "Software Development") return { label: "Software", tone: "violet" }
-  if (tags.includes("cloud") || tags.includes("aws") || tags.includes("azure") || tags.includes("gcp")) return { label: "Cloud", tone: "violet" }
-  return { label: project.category || "Project", tone: "violet" }
-}
 
 interface SocCasebookProps {
   entries: CasebookEntry[]
@@ -75,18 +48,8 @@ export function SocCasebook({ entries, filterEntries, onOpenSeries }: SocCaseboo
   const topRef = useRef<HTMLDivElement | null>(null)
   const moved = useRef(false)
 
-  // Stable case IDs: "Project 6.4" -> PRJ-6.4, builds -> BLD-nn, others -> CASE-nnn (oldest is 001).
-  const caseIds = useMemo(() => {
-    const ids = new Map<string, string>()
-    let builds = entries.filter((e) => e.projects[0]?.source === "build").length
-    entries.forEach((entry, index) => {
-      const num = cleanName(entry.name).match(/^Project\s+(\d+(?:\.\d+)?)/i)
-      if (num) ids.set(entry.name, `PRJ-${num[1]}`)
-      else if (entry.projects[0]?.source === "build") ids.set(entry.name, `BLD-${String(builds--).padStart(2, "0")}`)
-      else ids.set(entry.name, `CASE-${String(entries.length - index).padStart(3, "0")}`)
-    })
-    return ids
-  }, [entries])
+  // Stable case IDs (shared with the case file page).
+  const caseIds = useMemo(() => caseIdMap(entries), [entries])
 
   const counts = useMemo(() => {
     const out: Record<string, number> = {}
@@ -110,7 +73,7 @@ export function SocCasebook({ entries, filterEntries, onOpenSeries }: SocCaseboo
   // Bring the queue back into view after a filter or page change (not on first load).
   useEffect(() => {
     if (!moved.current) return
-    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    topRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })
   }, [filter, current])
 
   const choose = (value: string) => { moved.current = true; setFilter(value); setPage(1) }
