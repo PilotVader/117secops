@@ -15,6 +15,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { SocCaseAside, SocCaseHead, SocCaseProgress, SocCaseReportHead, SocCaseTail } from "@/components/modes/soc-case-file"
 import type { CaseFileInfo } from "@/components/modes/case-utils"
 import { StudioBanner } from "@/components/modes/studio-banner"
+import { useSiteMode } from "@/components/modes/mode-context"
+import { TerminalDocument } from "@/components/modes/terminal-document"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -74,6 +76,7 @@ export default function ProjectClientPage({
   nextProject,
   caseInfo,
 }: ProjectClientPageProps) {
+  const {mode}=useSiteMode()
   const params = useParams()
   const slug = params?.slug
 
@@ -95,6 +98,13 @@ export default function ProjectClientPage({
   if (!project) {
     notFound()
   }
+
+  if (mode==="terminal") return (
+    <TerminalDocument title={project.title} content={project.content} image={project.image}
+      slug={"project-"+project.slug} meta={[project.date || "", project.category || "project", "Samson Otori"]}>
+      {!!project.images?.length && <section><h2>Evidence</h2><ImageGallery images={project.images}/></section>}
+    </TerminalDocument>
+  )
 
   // Determine color scheme based on project category
   const colorScheme = project.category === "red" ? "red" : project.category === "Infrastructure" ? "green" : "blue"

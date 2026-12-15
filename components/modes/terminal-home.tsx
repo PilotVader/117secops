@@ -22,6 +22,6 @@ export function TerminalHome() {
     </div>
     <p>Welcome to my portfolio site, where I document my journey through cybersecurity experiments, projects, and learning experiences.</p>
     <p><strong>{counts.cases}</strong> project groups · <strong>{counts.intel}</strong> articles</p>
-    <div className="tty-prompt">┌──(<strong>samson㉿kali</strong>)-[~]</div>
+
   </motion.section>
 }

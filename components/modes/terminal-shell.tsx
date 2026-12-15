@@ -1,7 +1,8 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { CornerDownLeft, X } from "lucide-react"
+import { Prompt } from "./terminal-document"
+import { X } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "react"
 import { createTerminal, type Terminal, type Line } from "@/lib/terminal/engine"
@@ -36,11 +37,21 @@ export function TerminalWorkspaceShell({children}:{children:ReactNode}) {
   return <Desktop>{children}</Desktop>
 }
 
+function parentFolder(path:string) {
+  return path.match(/^\/(projects|blog)\/[^/]+/)?.[1]
+}
+
+function taskFor(path:string) {
+  if(path==="/")return "shell"
+  if(/^\/(blog|projects)\/?$/.test(path))return path.split("/")[1]
+  return path
+}
+
 function Desktop({children}:{children:ReactNode}) {
   const path=usePathname() || "/"
   const router=useRouter()
   const {setMode}=useSiteMode()
-  const first=path==="/" ? "shell" : path
+  const first=taskFor(path)
   const [tasks,setTasks]=useState([first])
   const [active,setActive]=useState(first)
   const [engine,setEngine]=useState<Terminal>()
@@ -61,7 +72,7 @@ function Desktop({children}:{children:ReactNode}) {
     setActive(id)
   }
   function launch(id:string) {
-    if(id==="/") id="shell"
+    id=taskFor(id)
     if(id.startsWith("/") && id!==path) {
       menu.current?.close()
       router.push(id,{scroll:false})
@@ -69,6 +80,8 @@ function Desktop({children}:{children:ReactNode}) {
   }
   function hide(id:string,close=false) {
     if(close) setTasks(old=>old.filter(x=>x!==id))
+    const folder=parentFolder(id)
+    if(close && folder){show(folder);return}
     setActive("")
     desk.current?.focus()
   }
@@ -77,7 +90,7 @@ function Desktop({children}:{children:ReactNode}) {
   useEffect(()=>{
     if(previous.current!==path){
       previous.current=path
-      show(path==="/"?"shell":path)
+      show(taskFor(path))
     }
   },[path])
   useEffect(()=>{
@@ -88,12 +101,12 @@ function Desktop({children}:{children:ReactNode}) {
     tick()
     const interval=setInterval(tick,10000)
     function key(e:KeyboardEvent) {
-      if(menu.current?.open || e.metaKey || e.altKey || (e.target as HTMLElement)?.closest("input,textarea,select,[contenteditable]")) return
+      if(menu.current?.open || e.metaKey || e.altKey) return
       if(e.ctrlKey && e.code==="Space"){e.preventDefault();menu.current?.showModal()}
-      if(e.key==="/"){
+      if(e.key==="/" && !(e.target as HTMLElement)?.closest("input,textarea,select,[contenteditable]")){
         e.preventDefault()
         show("shell")
-        requestAnimationFrame(()=>document.querySelector<HTMLInputElement>(".tty-dock input")?.focus())
+        requestAnimationFrame(()=>document.querySelector<HTMLInputElement>(".shell-command input")?.focus())
       }
     }
     window.addEventListener("keydown",key)
@@ -112,22 +125,33 @@ function Desktop({children}:{children:ReactNode}) {
       <button className="kstatus" onClick={()=>setQuiet(!quiet)} aria-label="Toggle desktop effects" aria-pressed={!quiet}><Glyph name="tasks"/>{tasks.length}</button>
       <time><Glyph name="clock"/>{time} UTC</time><ModeSwitcher/>
     </header>
-    <dialog ref={menu} className="tty-menu" aria-label="Applications">
+    <dialog ref={menu} className="tty-menu" aria-label="Applications" onClick={event=>{
+      if(event.target!==event.currentTarget)return
+      const r=event.currentTarget.getBoundingClientRect()
+      if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)menu.current?.close()
+    }}>
       <button aria-label="Close menu" onClick={()=>menu.current?.close()}><X/></button>
       <nav>{shortcuts}</nav>
       <button onClick={()=>{menu.current?.close();hide(active)}}>Show desktop</button>
       <button onClick={()=>setQuiet(!quiet)}>{quiet?"Show":"Hide"} effects</button>
     </dialog>
     <div className="kstage">
-      {!quiet && !reduce && <div className="tty-glass" aria-hidden="true">{Array.from({length:16},(_,i)=>
-        <i key={i} style={{left:i*6.5+"%",animationDelay:-i*4.3+"s",animationDuration:16+i%7+"s"}}>101 001 117 01</i>)}</div>}
+      {!quiet && !reduce && <div className="tty-glass" aria-hidden="true">{Array.from({length:10},(_,i)=>
+        <i key={i} style={{left:i*10.2+"%",animationDelay:-i*4.3+"s",animationDuration:16+i%7+"s"}}>101 001 117 01</i>)}</div>}
       <nav className="kicons" aria-label="Desktop shortcuts">{shortcuts.slice(1,5)}<div>{shortcuts[0]}{shortcuts.slice(5)}</div></nav>
       {!quiet && <div className="kseven"><Seven pose={pose} label={"Seven, "+pose} height={155} mobileHeight={86} priority/></div>}
       {tasks.map(id=><Frame key={id} id={id} visible={active===id} hide={hide}>
-        {id==="shell" ? <><TerminalHome/><CommandBar engine={engine} failed={failed} focus={setTyping} launch={launch}/></> :
+        {id==="shell" ? <Shell visible={active===id} engine={engine} failed={failed} focus={setTyping} launch={launch}/> :
           id==="blog" || id==="projects" ? <Folder kind={id} engine={engine} failed={failed} launch={launch}/> :
           id==="skills" || id==="socials" || id==="card" ? <ProfileFile id={id} launch={launch}/> :
-          id===path ? children : null}
+          id===path ? <div className="shell-reader">
+            <div className="shell-toolbar">
+              <button onClick={()=>show(parentFolder(id) || "shell")}>← Back to {parentFolder(id) || "shell"}</button>
+              <button onClick={()=>show("shell")}>~/ $</button>
+            </div>
+            <Prompt path={parentFolder(id) ? "/"+parentFolder(id) : ""} command={"less "+app(id)[1]}/>
+            {children}
+          </div> : null}
       </Frame>)}
     </div>
     <div className="ktasks" role="toolbar" aria-label="Taskbar">
@@ -142,7 +166,7 @@ function Desktop({children}:{children:ReactNode}) {
 
 function ProfileFile({id,launch}:{id:string;launch:(id:string)=>void}) {
   return <section className="kprofile">
-    <Icon name={id}/><h1>~/{id}.md</h1>
+    <Prompt path="" command={"cat "+id+".md"}/><Icon name={id}/><h1>~/{id}.md</h1>
     {id==="skills" && profile.skills.map(skill=><section key={skill.name}><h2>{skill.name}</h2><p>{skill.description}</p></section>)}
     {id==="socials" && profile.contact.map(link=><p key={link.label}><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a> · {link.description}</p>)}
     {id==="card" && <><h2>{profile.name}</h2><p>{profile.idCard.specialty}</p><p>{profile.idCard.portfolio}</p>
@@ -155,11 +179,17 @@ function Folder({kind,engine,failed,launch}:{kind:"blog"|"projects";engine?:Term
   const [filter,setFilter]=useState("")
   const files=engine?.index[kind].filter(file=>(file.title+" "+file.tags.join(" ")).toLowerCase().includes(filter.toLowerCase()))
   return <section className="kfolder">
-    <div><input type="search" aria-label="Filter files" placeholder="Filter by title or tag" value={filter} onChange={e=>setFilter(e.target.value)}/>
-      <button onClick={()=>launch("/"+kind+"/")}>Full archive ↗</button></div>
-    <p role="status">~/{kind}/ · {files ? files.length+" files" : failed?"Index unavailable":"Loading…"}</p>
-    {files?.map(file=><button key={file.route} onClick={()=>launch(file.route)}>
-      <Icon name="readme"/><span>{file.title}</span><small>{file.date}</small></button>)}
+    <div className="shell-toolbar"><button onClick={()=>launch("shell")}>← Back to shell</button>
+      <input type="search" aria-label="Filter files" placeholder="Filter title or tag" value={filter} onChange={e=>setFilter(e.target.value)}/>
+    </div>
+    <Prompt path={"/"+kind} command="ls -lt"/>
+    <p role="status">{files ? "total "+files.length : failed?"Index unavailable":"Loading…"}</p>
+    {files?.map(file=><a key={file.route} href={file.route} onClick={e=>{
+      if(e.metaKey || e.ctrlKey || e.shiftKey)return
+      e.preventDefault();launch(file.route)
+    }}>
+      <small>-r--r--r--</small><time>{file.date}</time><span>{file.title}<em>.md</em></span>
+    </a>)}
   </section>
 }
 
@@ -212,7 +242,9 @@ function Frame({id,visible,hide,children}:{id:string;visible:boolean;hide:(id:st
         <button key={name} title={name} aria-label={name} onClick={()=>name==="Close"?hide(id,true):name==="Minimize"?hide(id):setFull(!full)}><Glyph name={name}/></button>)}
       <span>{id==="shell"?"samson@kali: ~":title}</span>
     </div>
-    <div className="kpane" ref={pane} tabIndex={0} onScroll={e=>{if(visible)scroll.current=e.currentTarget.scrollTop}}>{children}</div>
+    <div className="kpane" ref={pane} onClick={e=>{
+      if(id==="shell" && e.target===e.currentTarget && !window.getSelection()?.toString())pane.current?.querySelector("input")?.focus()
+    }} tabIndex={0} onScroll={e=>{if(visible)scroll.current=e.currentTarget.scrollTop}}>{children}</div>
     {!full && <button className="kresize" aria-label="Resize window" title="Drag or use arrow keys" onPointerDown={e=>start(e,true)} onPointerMove={move}
       onKeyDown={e=>{
         if(!e.key.startsWith("Arrow"))return
@@ -224,65 +256,114 @@ function Frame({id,visible,hide,children}:{id:string;visible:boolean;hide:(id:st
 }
 
 
-function CommandBar({focus,engine,failed,launch}:{focus:(v:boolean)=>void;engine?:Terminal;failed:boolean;launch:(id:string)=>void}) {
-  const {setMode}=useSiteMode()
-  const [cwd, setCwd] = useState<string[]>([])
-  const [history, setHistory] = useState<string[]>([])
-  const [pos, setPos] = useState(0)
-  const [lines, setLines] = useState<Line[]>([])
-  const [text, setText] = useState("")
-  const input = useRef<HTMLInputElement>(null)
-  const output = useRef<HTMLDivElement>(null)
-  useEffect(()=>{if(output.current) output.current.scrollTop=0},[lines])
+type RecordLine = { path: string; command: string; lines: Line[]; profile?: boolean }
+type Launch = (id: string) => void
 
-  function run(command:string) {
-    if(!engine || !command.trim()) return
-    const shortcut:Record<string,string>={skills:"skills",socials:"socials",contact:"socials",card:"card",projects:"projects",blog:"blog",about:"/about/","about.md":"/about/","readme":"/about/",certs:"/certifications/",certifications:"/certifications/"}
-    const name=command.trim().toLowerCase().replace(/^open +/,"").replace(/\/$/,"")
-    const next = [...history,command].slice(-100)
-    if(name==="neofetch"){setText("");setLines([]);input.current?.closest(".kpane")?.scrollTo(0,0);return}
-    const result = engine.execute(name==="demo"?"latest":command,{cwd,history:next})
+function Shell({focus, engine, failed, launch, visible}: {
+  focus: (value:boolean)=>void; engine?:Terminal; failed:boolean; launch:Launch; visible:boolean
+}) {
+  const {setMode}=useSiteMode()
+  const [cwd,setCwd]=useState<string[]>([])
+  const [history,setHistory]=useState<string[]>([])
+  const [pos,setPos]=useState(0)
+  const [records,setRecords]=useState<RecordLine[]>([{path:"",command:"neofetch",lines:[],profile:true}])
+  const [text,setText]=useState("")
+  const draft=useRef("")
+  const input=useRef<HTMLInputElement>(null)
+  const path=cwd.length ? "/"+cwd.join("/") : ""
+
+  function focusPrompt() {
+    input.current?.focus({preventScroll:true})
+    input.current?.scrollIntoView({block:"nearest"})
+  }
+  useEffect(()=>{
+    if(visible && engine && matchMedia("(pointer:fine)").matches) {
+      const frame=requestAnimationFrame(focusPrompt)
+      return ()=>cancelAnimationFrame(frame)
+    }
+  },[visible,engine])
+  useEffect(()=>{
+    if(visible) input.current?.scrollIntoView({block:"nearest"})
+  },[records])
+
+  function run(raw:string) {
+    if(!engine) return
+    const command=raw.trim()
+    const next=command ? [...history,command].slice(-100) : history
     setHistory(next)
     setPos(next.length)
-    setCwd(result.cwd)
     setText("")
-    setLines(result.effect ? [] : [[{text:"$ "+command,style:"head"}],...result.lines])
-    if(Object.prototype.hasOwnProperty.call(shortcut,name)){setLines([]);launch(shortcut[name]);return}
-    if(result.effect?.type==="navigate"){launch(result.effect.route);return}
-    if(result.effect?.type==="exit") {setMode("classic");return}
-    input.current?.focus()
+    draft.current=""
+    const name=command.toLowerCase().replace(/^(open|less)\s+/,"").replace(/^~?\//,"").replace(/\/$/,"")
+    const aliases:Record<string,string>={skills:"skills",socials:"socials",contact:"socials",card:"card",
+      projects:"projects",blog:"blog",about:"/about/","about.md":"/about/",readme:"/about/","readme.md":"/about/",
+      certificates:"/certifications/",certs:"/certifications/",certifications:"/certifications/"}
+    const item=Object.prototype.hasOwnProperty.call(aliases,name) ? aliases[name] : undefined
+    const file=/^(open|less)\s+/i.test(command) && [...engine.index.projects,...engine.index.blog].find(
+      entry=>entry.title.toLowerCase()+".md"===name || entry.slug===name.replace(/\.md$/,"") || entry.route.slice(1,-1)===name.replace(/\.md$/,""))
+    const result=engine.execute(name==="demo"?"latest":command,{cwd,history:next})
+    let lines:Line[]=result.lines
+    const target=item || (file && file.route) || (result.effect?.type==="navigate" ? result.effect.route : undefined)
+    if(!command || name==="neofetch") lines=[]
+    else if(target) lines=[[{text:"Opening "+app(target)[1],style:"ok"}]]
+    else if(/^ls(?:\s+-l)?(?:\s+(?:~\/?|\/|\.))?$/.test(command) && (!path || /[~/]$/.test(command))) {
+      lines=apps.filter(([id])=>id!=="shell").map(([id,label])=>{
+        const folder=id==="projects" || id==="blog"
+        const title=id==="/about/" ? "about.md (readme)" : label.toLowerCase()
+        return [{text:folder?"dr-x  ":"-r--  ",style:"dim"},
+          {text:title+(folder?"/":""),action:{type:"run",command:"open "+(id==="/about/"?"about":title)}}]
+      })
+    }
+    if(result.effect?.type==="clear") setRecords([])
+    else setRecords(old=>[...old,{path,command,lines,profile:name==="neofetch"}].slice(-100))
+    setCwd(result.cwd)
+    if(target) launch(target)
+    else if(result.effect?.type==="exit") setMode("classic")
+    else focusPrompt()
   }
-  return <div className="tty-dock" onKeyDown={e=>{if(e.key==="Escape"){e.preventDefault();setLines([]);input.current?.blur()}}}>
-    {failed && <p>Index unavailable. Open the full archive from a folder.</p>}
-    {!!lines.length && <div className="tty-output" ref={output} role="region" aria-label="Command output" tabIndex={0}>
-      <button className="tty-close" aria-label="Dismiss output" onClick={()=>setLines([])}><X size={18}/></button>
-      <div aria-live="polite">{lines.map((line,i)=><div key={i}>{line.map(({text,action,style},j)=>{
-        if(action?.type==="external") return <a key={j} href={action.url} target="_blank" rel="noopener noreferrer">{text}</a>
-        if(action?.type==="nav") return <button key={j} onClick={()=>launch(action.route)}>{text}</button>
-        if(action?.type==="run") return <button key={j} onClick={()=>run(action.command)}>{text}</button>
-        return <span data-tone={style} key={j}>{text}</span>
-      })}</div>)}</div>
-    </div>}
-    <form onSubmit={e=>{e.preventDefault();run(text)}}>
-      <b title={cwd.join("/")}>└─{cwd.length ? "~/"+cwd.at(-1) : ""}$</b>
+
+  return <div className="shell-stream" data-start={records.length===1 && records[0].profile} onClick={e=>{
+    if(!(e.target as HTMLElement).closest("a,button,input") && !window.getSelection()?.toString()) focusPrompt()
+  }}>
+    <div role="log" aria-label="Terminal history" aria-relevant="additions">
+      {records.map((record,i)=><div className="shell-entry" key={i}>
+        {record.profile ? <TerminalHome/> : <Prompt path={record.path} command={record.command || " "}/>}
+        {record.lines.map((line,j)=><div className="shell-line" key={j}>{line.map(({text,action,style},k)=>{
+          if(action?.type==="external") return <a key={k} href={action.url} target="_blank" rel="noopener noreferrer">{text}</a>
+          if(action?.type==="nav") return <a key={k} href={action.route} onClick={e=>{e.preventDefault();launch(action.route)}}>{text}</a>
+          if(action?.type==="run") return <button key={k} onClick={()=>run(action.command)}>{text}</button>
+          return <span data-tone={style} key={k}>{text}</span>
+        })}</div>)}
+      </div>)}
+    </div>
+    {failed && <p role="alert">Index unavailable. Reload to retry.</p>}
+    <Prompt path={path}/>
+    <form className="shell-command" onSubmit={e=>{e.preventDefault();run(text)}}>
+      <span aria-hidden="true">└─$ </span>
       <input aria-label="Terminal command" ref={input} autoComplete="off" autoCapitalize="off" spellCheck={false}
-        placeholder={engine ? "Type help or press /" : "Loading index…"} disabled={!engine}
-        onFocus={()=>focus(true)} onBlur={()=>focus(false)} value={text} onChange={e=>setText(e.target.value)}
+        enterKeyHint="go" disabled={!engine} onFocus={()=>focus(true)} onBlur={()=>focus(false)}
+        value={text} onChange={e=>setText(e.target.value)}
         onKeyDown={e=>{
+          if(e.nativeEvent.isComposing)return
+          if(e.key==="Escape" || (e.ctrlKey && e.key==="c" && !window.getSelection()?.toString())){
+            e.preventDefault();setText("");setPos(history.length);draft.current="";return
+          }
+          if(e.ctrlKey && e.key==="l"){e.preventDefault();setRecords([]);return}
           if(e.key==="ArrowUp" || e.key==="ArrowDown"){
             e.preventDefault()
+            if(pos===history.length)draft.current=text
             const n=Math.max(0,Math.min(history.length,pos+(e.key==="ArrowUp"?-1:1)))
-            setPos(n);setText(history[n] || "")
+            setPos(n);setText(history[n] ?? draft.current)
           }
           if(e.key==="Tab" && !e.shiftKey && text && engine){
             const match=engine.complete(text,{cwd,history})
             if(match.value!==text){e.preventDefault();setText(match.value)}
-            if(match.options.length) setLines([[{text:match.options.join("  ")}]])
+            if(match.options.length)setRecords(old=>[...old,{path,command:text,lines:[[{text:match.options.join("  ")}]]}].slice(-100))
           }
         }}/>
-      <button aria-label="Run command"><CornerDownLeft size={18}/></button>
-      {["ls","projects","blog","skills","demo","help"].map(cmd=><button key={cmd} type="button" onClick={()=>run(cmd)}>{cmd}</button>)}
+      {!text && <i aria-hidden="true"/>}
     </form>
-    <div className="khint">Try open 6.4 · / focus · Ctrl+Space launcher · Drag the title bar or resize from the corner · ● close / minimize / maximize</div>
+    <div className="shell-guide">Try {["ls","projects","blog","skills","demo","help"].map(cmd=>
+      <button key={cmd} onClick={()=>run(cmd)}>{cmd}</button>)} · ↑ ↓ history · Ctrl+Space apps</div>
   </div>
 }

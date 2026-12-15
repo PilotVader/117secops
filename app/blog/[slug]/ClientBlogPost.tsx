@@ -2,6 +2,7 @@
 
 import { useSiteMode } from "@/components/modes/mode-context"
 import { StudioBanner } from "@/components/modes/studio-banner"
+import { TerminalDocument } from "@/components/modes/terminal-document"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 import { SocArticle } from "@/components/modes/soc-article"
@@ -69,6 +70,11 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
   const shareOnFacebook = () => {
     window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`, '_blank')
   }
+
+  if (mode==="terminal") return (
+    <TerminalDocument title={postData.title} content={postData.content} image={postData.image}
+      slug={"blog-"+postData.slug} meta={[postData.date, postData.category, postData.readTime+" min read", "Samson Otori"]}/>
+  )
 
   return (
     <>

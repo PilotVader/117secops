@@ -1,9 +1,9 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
 <defs>
 <radialGradient id="sky" cx=".65" cy=".48" r=".68"><stop stop-color="#08365c"/><stop offset=".48" stop-color="#061b32"/><stop offset="1" stop-color="#020910"/></radialGradient>
 <linearGradient id="foil" x2=".86" y2="1"><stop stop-color="#70ffe0"/><stop offset=".36" stop-color="#0a9ebe"/><stop offset=".73" stop-color="#1547aa"/><stop offset="1" stop-color="#081c39"/></linearGradient>
-<pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M0 54V0H54" fill="none" stroke="#549ed5" opacity=".14"/><path d="M0 3V0H3" stroke="#77b7eb" opacity=".45"/></pattern>
-<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#000" opacity=".24"/></pattern>
+<pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M0 54V0H54" fill="none" stroke="#549ed5" opacity=".08"/><path d="M0 3V0H3" stroke="#77b7eb" opacity=".45"/></pattern>
+<pattern id="scan" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#000" opacity=".08"/></pattern>
 </defs>
 <path fill="url(#sky)" d="M0 0h1600v1000H0z"/><path fill="url(#grid)" d="M0 0h1600v1000H0z"/>
 <g transform="translate(810 496)">
