@@ -2226,7 +2226,8 @@ html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reade
 @media (min-width: 768px) { .sab-card { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .sab-card > div { padding: 0.55rem 0.7rem; border-radius: 0.6rem; border: 1px solid var(--soc-line); background: var(--soc-panel-2); min-width: 0; }
 .sab-card dt { font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soc-muted); }
-.sab-card dd { margin-top: 0.15rem; font-size: 0.8rem; font-weight: 600; color: var(--soc-text); overflow-wrap: anywhere; }
+.sab-card dd { margin-top: 0.15rem; font-size: 0.8rem; font-weight: 600; color: var(--soc-text); overflow-wrap: break-word; }
+@media (max-width: 419px) { .sab-card dd { font-size: 0.72rem; } }
 .sab-card .sab-ok { color: var(--soc-ok); }
 .sab-grid { display: grid; gap: 1rem; margin-top: 1rem; grid-template-columns: minmax(0, 1fr); }
 .sab-grid > * { min-width: 0; }
