@@ -13,6 +13,9 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Done
 
+- 2026-12-15 ? Phase 7A revision requested by Samson via Hermes after the first Terminal design was rejected. Reviewed all three recording frame sets, rewantth.dev Kali and public rewantth.github.io source. Replaced the rail and portfolio home with terminal tabs, a real UTC clock, profile output, expandable files, mobile dialog and a persistent browser command line using the existing site index. Added scoped archive layouts, grid, scanlines, rain, pointer lighting and contextual Seven. No new artwork. Preview only, awaiting review, no checkpoint.
+- Validation on the local preview export: 93 terminal tests passed, 93 HTML files noindexed. Home, projects, blog, about, certifications, SOC automation and NemesIIS in both saved themes at 1440 normal and 390 reduced (28 checks). No page overflow, broken loaded visible images or reported hydration warnings. Checked slash, ls, Escape, help, mobile drawer, mode isolation and saved Terminal across loads. Browser clicks at phone width, no physical touchscreen. Existing type errors remain outside changed files. Main stays at 9b20322.
+
 | Date | Item | Who |
 |---|---|---|
 | 2026-12-14 | Checked that the working tree was clean and that local `main` = `origin/main` (`9b20322`) | Dev |

@@ -1,13 +1,43 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Link from "next/link"
-import { Activity, ArrowUpRight, BookOpen, FolderSearch, ShieldCheck } from "lucide-react"
-import { Seven } from "./seven-rig"
+import { motion, useReducedMotion } from "framer-motion"
+import profile from "@/content/site/profile.json"
 import type { SocHomeData } from "./soc-home"
 
 export function TerminalHome({ soc }: { soc: SocHomeData }) {
-  const stats = [["projects", String(soc.projectCount), "casebook/"], ["field notes", String(soc.postCount), "intel/"], ["status", "online", "117secops"]]
-  const queue = [...soc.projects.map((item) => ({ ...item, kind: "case" as const })), ...soc.posts.map((item) => ({ ...item, kind: "intel" as const }))].slice(0, 6)
-  return <main className="term-home" aria-labelledby="term-home-title"><section className="term-home-hero"><div className="term-home-copy"><p className="term-prompt"><span>┌──(</span>samson㉿117secops<span>)-[~]</span></p><p className="term-prompt"><span>└─$</span> ./start-shift --mode=terminal</p><h1 id="term-home-title">Security work, opened from the command line.</h1><p className="term-muted">A practical workstation for projects, field notes and the defensive systems behind them.</p><div className="term-home-actions"><Link href="/projects" className="term-command-link"><FolderSearch size={15} /> ls casebook/ <ArrowUpRight size={13} /></Link><Link href="/blog" className="term-command-link"><BookOpen size={15} /> ls intel/ <ArrowUpRight size={13} /></Link></div></div><div className="term-operator"><div className="term-operator-label"><span className="term-live-dot" /> operator present <span>SEVEN / ON GUARD</span></div><Seven pose="on-guard" label="Seven monitoring the terminal workstation" height={245} mobileHeight={190} priority /></div></section><section className="term-stat-grid" aria-label="Workspace status">{stats.map(([label, value, path], index) => <motion.article key={label} className="term-stat" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.07 }} whileHover={{ y: -3 }}><span>{label}</span><strong>{value}</strong><small>cat {path}</small></motion.article>)}</section><section className="term-dashboard-grid"><div className="term-panel term-queue"><div className="term-panel-head"><span><Activity size={14} /> active queue</span><small>latest objects</small></div><div className="term-queue-list">{queue.map((item, index) => <Link key={`${item.kind}-${item.slug}`} href={`/${item.kind === "case" ? "projects" : "blog"}/${item.slug}`} className="term-queue-row"><span className="term-row-index">0{index + 1}</span><span><b>{item.title}</b><small>{item.kind} / {"category" in item ? item.category : "report"}</small></span><ArrowUpRight size={13} /></Link>)}</div></div><div className="term-panel term-readout"><div className="term-panel-head"><span><ShieldCheck size={14} /> system readout</span><small>safe mode</small></div><div className="term-readout-lines"><p><i>[ok]</i> route index loaded</p><p><i>[ok]</i> content integrity nominal</p><p><i>[ok]</i> interactive shell ready</p><p className="term-highlight"><i>[run]</i> type <b>help</b> in the terminal overlay</p></div><div className="term-mini-prompt"><span>samson@117secops:~$</span><b>_</b></div></div></section></main>
+  const reduced = useReducedMotion()
+  return <motion.section className="tty-home" initial={reduced ? false : {opacity:0.4,y:6}} animate={{opacity:1,y:0}}>
+    <div className="tty-prompt">┌──(<strong>samson㉿117secops</strong>)-[~]<br/>└─$ <span>whoami</span></div>
+    <div className="tty-id">
+      <pre aria-hidden="true">{`  ██    ██   ███████
+ ███   ███       ██
+  ██    ██      ██
+  ██    ██     ██
+ ████  ████   ██`}</pre>
+      <div>
+        <h1>{profile.name}</h1>
+        <div><strong>role     </strong>{profile.idCard.specialty}</div>
+        <div><strong>focus    </strong>SOC • DFIR • Threat hunting</div>
+        <div><strong>shell    </strong>117secops / browser</div>
+        <div className="tty-colors" aria-hidden="true">████████████████</div>
+      </div>
+    </div>
+    <p>Welcome to my portfolio site, where I document my journey through cybersecurity experiments, projects, and learning experiences.</p>
+    <div className="tty-prompt">└─$ <span>ls -lt ~/</span></div>
+    <div className="tty-files">
+      {(["projects","blog"] as const).map(folder=>{
+        const projects = folder==="projects"
+        return <section key={folder}>
+          <h2><Link href={"/"+folder}>{folder}/ ↗</Link> <small>{projects?soc.projectCount:soc.postCount} entries</small></h2>
+          {(projects?soc.projects:soc.posts).map(item=>
+            <details key={item.slug}>
+              <summary>{item.title}</summary>
+              <div>{"description" in item?item.description:item.excerpt} <Link href={"/"+folder+"/"+item.slug}>Open file ↗</Link></div>
+            </details>)}
+        </section>
+      })}
+    </div>
+    <div className="tty-links">└─$ <Link href="/about">about/</Link> <Link href="/certifications">certifications/</Link></div>
+  </motion.section>
 }

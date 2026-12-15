@@ -1,5 +1,6 @@
 "use client"
 
+import { MotionConfig } from "framer-motion"
 import { createContext, useContext, useEffect, useState } from "react"
 
 export const MODES = ["soc-console", "studio", "terminal", "reader", "classic"] as const
@@ -38,7 +39,13 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
     window.history.replaceState({}, "", url)
   }
 
-  return <ModeContext.Provider value={{ mode, setMode }}>{children}</ModeContext.Provider>
+  return (
+    <ModeContext.Provider value={{ mode, setMode }}>
+      <MotionConfig reducedMotion={mode === "terminal" ? "user" : "never"}>
+        {children}
+      </MotionConfig>
+    </ModeContext.Provider>
+  )
 }
 
 export function useSiteMode() {
