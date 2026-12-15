@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="sky" cx=".65" cy=".48" r=".68"><stop stop-color="#08365c"/><stop offset=".48" stop-color="#061b32"/><stop offset="1" stop-color="#020910"/></radialGradient>
+<linearGradient id="foil" x2=".86" y2="1"><stop stop-color="#70ffe0"/><stop offset=".36" stop-color="#0a9ebe"/><stop offset=".73" stop-color="#1547aa"/><stop offset="1" stop-color="#081c39"/></linearGradient>
+<pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M0 54V0H54" fill="none" stroke="#549ed5" opacity=".14"/><path d="M0 3V0H3" stroke="#77b7eb" opacity=".45"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#000" opacity=".24"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v1000H0z"/><path fill="url(#grid)" d="M0 0h1600v1000H0z"/>
+<g transform="translate(810 496)">
+<g fill="none" stroke="#378ec6" opacity=".36"><circle r="337" stroke-dasharray="1 8" stroke-width="6"/><circle r="315"/><circle r="246" stroke-dasharray="120 20 5 40"/><path d="M-410 0h820M0-400v800M-245 245l490-490"/></g>
+<g fill="url(#foil)" stroke="#56d6ff" stroke-opacity=".25" stroke-linejoin="round">
+<path d="M-528-184L-78-65 15 69-188-55z"/><path d="M-418-70L-153-30 15 69-222 4z"/>
+<path d="M-316 44L-133 44 15 69-243 106z"/>
+<path d="M-170 318L-36 85 15 69-61 226z"/>
+<path d="M-78-65L162-176 278-150 178-128 15 69z"/>
+<path d="M-36 85L178-128 365-144 262-83 112-65 42 67-92 182z"/>
+<path d="M178-128L318-209 520-254 365-144z"/>
+<path d="M178-128L365-144 412-108 272-106z" fill="#062641"/>
+<path d="M268-135l45-2-30 12z" fill="#a2ffdb"/>
+</g></g><path fill="url(#scan)" d="M0 0h1600v1000H0z"/></svg>

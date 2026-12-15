@@ -2288,8 +2288,7 @@ html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reade
 }
 
 /* Terminal desktop. Theme tokens are local so leaving the shell restores the chosen palette. */
-html[data-mode="terminal"] :is(.shell-default,.shell-soc,.home-legacy,.term-wrap),
-html:not([data-mode="terminal"]) .shell-terminal { display:none }
+html[data-mode="terminal"] :is(.shell-default,.shell-soc,.home-legacy,.term-wrap) {display:none}
 html[data-mode="terminal"] {
   color-scheme:dark;
   --background:215 55% 6%; --foreground:205 40% 88%; --card:214 45% 10%; --card-foreground:205 40% 88%;
@@ -2301,7 +2300,6 @@ html[data-mode="terminal"] body {
   background:radial-gradient(ellipse at 10% 0%,#09243a,transparent 60%),#050b13;
   background-attachment:fixed; font:14px/1.6 "JetBrains Mono",Consolas,monospace; color:var(--ink)
 }
-html[data-mode="terminal"] .site-main {padding:94px 0 145px; min-width:0; overflow-x:clip; overflow-wrap:anywhere}
 html[data-mode="terminal"] .site-main > div {background:transparent!important; min-height:0}
 html[data-mode="terminal"] .site-main :is(h1,h2,h3,h4,h5,h6,p,.text-sm,.text-xs,.text-foreground,.text-muted-foreground) {color:var(--ink)!important;font-family:inherit}
 html[data-mode="terminal"] .site-main :is(.bg-white,.bg-gray-50,.bg-gray-100,.bg-card,.bg-background) {background:#091725!important;border-color:var(--edge)}
@@ -2318,22 +2316,9 @@ html[data-mode="terminal"] :is(button,a,summary):is(:hover,:focus-visible,:activ
 }
 .tty-glass i {position:absolute;writing-mode:vertical-rl;text-orientation:upright;color:#55ffca16;font:12px monospace;animation:ttyRain linear infinite}
 @keyframes ttyRain {from{transform:translateY(-400px)}to{transform:translateY(105vh)}}
-.tty-top,.tty-title,.tty-dock {position:fixed;inset-inline:0;z-index:65;background:#081420fa;border-block:1px solid var(--edge)}
-.tty-top,.tty-title,.tty-top nav,.tty-brand,.tty-dock form {display:flex;align-items:center}
-.tty-top {top:0;height:52px;gap:14px;padding:0 18px;font-size:13px}
-.tty-brand {color:var(--mint);gap:8px;font-weight:bold}
-.tty-top nav {height:100%}
-.tty-top nav a {padding:14px 16px}
-.tty small,.tty-home small {color:#8babc5;font-size:12px;letter-spacing:0}
+.tty small:not(:where(.site-main *)),.tty-home small {color:#8babc5;font-size:12px;letter-spacing:0}
 .tty [aria-current] {color:var(--mint);background:#103044;box-shadow:inset 0 -2px var(--mint)}
-.tty-top time {margin-left:auto;color:var(--ice);white-space:nowrap}
-.tty-top .mode-switcher {background:#102638!important;color:var(--ink)!important;border:1px solid var(--edge);border-radius:3px;padding:6px}
-.tty-top select {color:var(--mint)!important;background:#102638!important}
-.tty button {color:var(--ice);min-height:40px;padding:0 8px}
-.tty-title {top:52px;justify-content:space-between;background:#0b1d2d;height:36px;padding:0 18px;font-size:12px;color:#a1c1d6;gap:10px}
-.tty-title b {color:var(--mint);white-space:nowrap}
-.tty-title span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.tty-title button {flex-shrink:0;min-height:32px}
+.tty button:not(:where(.site-main *)) {color:var(--ice);min-height:40px;padding:0 8px}
 .tty-menu {margin:0 0 0 auto;background:#081420;border-left:1px solid var(--edge);color:var(--ink);width:min(330px,92vw);height:100dvh;max-height:100dvh;padding:20px}
 .tty-menu::backdrop {background:#000a}
 .tty-menu a {display:block;padding:14px}
@@ -2347,13 +2332,6 @@ html[data-mode="terminal"] :is(button,a,summary):is(:hover,:focus-visible,:activ
 .tty-id h1 {font-size:1.55em;font-weight:700}
 .tty-colors {font-size:12px;letter-spacing:2px;margin-top:8px}
 .tty-home p {max-width:80ch;margin-bottom:26px}
-.tty-files {display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin:12px 0 22px;padding-right:120px}
-.tty-files section {border-top:1px solid var(--edge);min-width:0}
-.tty-files h2 {padding:9px 0}
-.tty-files summary {cursor:pointer;padding:8px 3px;font-size:.91em;border-bottom:1px dashed var(--edge)}
-.tty-files summary::marker {color:var(--ice)}
-.tty-files details div {background:#0b1d2d;padding:14px;font-size:.91em}
-.tty-seven {position:fixed;z-index:42;right:1.6vw;bottom:64px;pointer-events:none;filter:drop-shadow(0 0 20px #23e9b633)}
 .tty-dock {bottom:0;padding-bottom:env(safe-area-inset-bottom);border-top-color:#237590}
 .tty-dock form {height:58px;gap:10px;padding:0 2vw;background:#091d2a}
 .tty-dock b {max-width:25%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2364,21 +2342,11 @@ html[data-mode="terminal"] :is(button,a,summary):is(:hover,:focus-visible,:activ
 .tty-output [data-tone=error] {color:#ff958b}
 .tty-output .tty-close {float:right;position:sticky;top:0;background:#142e43;padding:6px}
 @media(max-width:1100px){
-  .tty-top nav {display:none}
-  .tty-files {padding-right:0}
-  .tty-seven {transform-origin:bottom right;scale:.65}
 }
 @media(max-width:760px){
-  .tty-top {padding:0 8px;gap:5px}
-  .tty-top time,.tty-top .mode-switcher span[aria-hidden],.tty-dock form button[type=button]:not(:last-child) {display:none}
-  .tty-top .mode-switcher {margin-left:auto}
-  .tty-title {padding:0 10px}
   .tty-id {align-items:flex-start;flex-direction:column;gap:12px}
   .tty-id pre {font-size:11px}
-  .tty-files {grid-template-columns:1fr}
-  .tty-seven {scale:.8;opacity:.82!important}
   .tty-dock form {gap:4px}
-  .tty-files summary {padding-block:12px}
 }
 @media(prefers-reduced-motion:reduce){
   html[data-mode="terminal"] *,html[data-mode="terminal"] {animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -2404,8 +2372,135 @@ html[data-mode="terminal"] .site-main .items-stretch.grid-cols-1 :is(a,button):h
 }
 @media(max-width:760px){
   html[data-mode="terminal"] .site-main nav.flex-wrap span {max-width:100%;white-space:normal;overflow-wrap:anywhere}
-  .tty-seven {right:0;scale:.68;opacity:.65!important}
 }
+/* Terminal desktop: the window is the scrolling surface, including on touch screens. */
+html[data-mode="terminal"] body {overflow:hidden}
+html[data-mode="terminal"] .site-main {padding:0 0 44px;min-width:0;overflow-wrap:anywhere}
+.kdesk {position:fixed;inset:0;height:100dvh;display:grid;grid-template-rows:46px minmax(0,1fr) 50px;background:#030c17 url(/images/modes/terminal/wallpaper.svg) center/cover;color:var(--ink);font-size:13px}
+.ksystem,.ksystem nav,.ktasks,.kchrome,.ksystem time,.kdesk button:not(:where(.site-main *)) {display:flex;align-items:center;gap:8px}
+.ksystem,.ktasks {padding:0 12px;background:#050e19ed;box-shadow:0 0 24px #0007;z-index:4}
+.ksystem {border-bottom:1px solid var(--edge)}
+.ksystem img,.ktasks img {width:24px;height:24px}
+.ksystem b {color:var(--mint)}
+.ksystem .kstatus {margin-left:auto}
+.ksystem nav {gap:2px}
+.ksystem nav img,.kicons small {display:none}
+.ksystem nav button {font-size:12px;border-bottom:2px solid transparent}
+.ksystem nav button:hover {border-color:var(--mint)}
+.ksystem time {white-space:nowrap}
+.ksystem .mode-switcher,.ksystem select {color:#7dffda!important;background:#0c2035!important;border-radius:4px;border-color:#23455e}
+.kstage {position:relative;min-height:0;overflow:hidden}
+.kstage .tty-glass {position:absolute;z-index:0}
+.kicons {position:absolute;inset:12px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.kicons button {flex-direction:column;width:94px;gap:5px;color:white;font-size:12px;padding:9px 0;text-shadow:0 2px 3px #000;border-radius:5px}
+.kicons img {width:42px;height:42px;filter:drop-shadow(0 4px 4px #0007)}
+.kseven {position:absolute;bottom:8px;right:2%;pointer-events:none;filter:drop-shadow(0 4px 20px #27c4c544)}
+.kwin {position:absolute;top:6%;left:12%;width:76%;height:85%;display:flex;flex-direction:column;overflow:hidden;background:#050e18f7;box-shadow:0 18px 64px #000b,0 0 0 1px #24516b;border-radius:7px;min-width:0;container-type:inline-size}
+.kwin[hidden] {display:none}
+.kwin.kfull {inset:0;width:100%;height:100%;border-radius:0}
+.kchrome {flex:none;gap:0;background:linear-gradient(#12273b,#0b1b2b);border-bottom:1px solid #203c53;cursor:move;user-select:none;touch-action:none}
+.kchrome span {flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10%;font-size:12px}
+.kchrome button {justify-content:center;min-width:38px;padding:0;color:#68eac0}
+.kchrome button:first-child {color:#ff838f}
+.kchrome button:nth-child(2) {color:#ffd159}
+.kpane {flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-color:#226080 #071528;scrollbar-width:thin;min-width:0;position:relative}
+.kwin .kresize {position:absolute;right:0;bottom:0;cursor:nwse-resize;touch-action:none;padding:8px;min-height:32px;background:#0e2237;border-radius:8px 0 0}
+.kwin .tty-home {padding:26px 4% 0;margin:0;font-size:clamp(13px,1.6cqw,16px)}
+.kwin .tty-home p {margin:10px 0;color:var(--ink)!important}
+.kwin .tty-id h1 {color:var(--mint)!important}
+.kwin .tty-id {gap:4cqw}
+.kwin .tty-id pre {font-size:clamp(11px,2cqw,22px)}
+.kwin .tty-dock {position:sticky;bottom:0;z-index:1;margin-top:16px;background:#081722}
+.kwin .tty-dock form {display:flex;align-items:center;padding-right:34px}
+.kwin .tty-output {max-height:36dvh;padding:12px 4%}
+.kwin .tty-output button {display:inline-flex}
+.ktasks {overflow-x:auto;scrollbar-width:thin;border-top:1px solid var(--edge);gap:4px}
+.ktasks button {flex:none;min-width:42px;justify-content:center;border-radius:4px}
+.ktasks span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:15ch}
+.ktasks button[aria-pressed=true] {background:#14304a;box-shadow:inset 0 -2px var(--mint)}
+.tty-menu nav button {width:100%;height:52px}
+.kfolder {padding:14px 3% 48px}
+.kfolder>div {display:flex;align-items:center;gap:8px}
+.kfolder input {flex:1;min-width:0;font-size:16px;background:#0c2033;padding:9px;border:1px solid var(--edge)}
+.kfolder p {margin:14px 0;color:var(--mint)!important}
+.kfolder>button {text-align:left;width:100%;padding:12px 3px;border-block-start:1px solid var(--edge);color:var(--ink);overflow-wrap:anywhere}
+.kfolder img {width:24px}
+.kfolder small {margin-left:auto;white-space:nowrap}
+@media(max-width:1150px){.ksystem nav{display:none}}
+@media(max-width:760px){
+  .ksystem,.ktasks {padding-inline:5px;gap:3px}
+  .ksystem time svg,.ksystem .kstatus,.ksystem .mode-switcher span[aria-hidden] {display:none}
+  .ksystem time {margin-left:auto;font-size:11px}
+  .ksystem .mode-switcher {padding:6px}
+  .kwin {left:3%;width:94%;height:84%;top:8%}
+  .kchrome button {min-width:44px;min-height:44px}
+  .kchrome span {margin-right:6px}
+  .kicons {flex-direction:row;align-content:flex-start;gap:3px}
+  .kicons button {width:29%}
+  .kresize {min-width:36px}
+  .ktasks span {max-width:8ch}
+}
+@media(max-width:360px){.ksystem time{display:none}.ksystem .mode-switcher{margin-left:auto}}
+@container(max-width:660px){
+  .kwin .tty-id {flex-direction:column;align-items:start}
+  .kwin .tty-id pre {font-size:11px}
+  .kwin .tty-dock form button[type=button]:not(:last-child),.kfolder small {display:none}
+  .kwin .tty-dock form {gap:2px}
+  .kwin .tty-dock input {font-size:14px}
+  .kfolder>div {flex-direction:column;align-items:stretch}
+}
+
+.kicons>div {position:absolute;right:0;top:0;display:grid;gap:6px}
+.kicons>div small,.tty-menu small {display:none}
+.kchrome button svg {background:currentColor;border-radius:50%;width:13px;height:13px}
+.kchrome button:is(:hover,:focus-visible) svg {background:none}
+.kchrome button:first-child svg {color:#ff6678}
+.kchrome button:nth-child(2) svg {color:#ffc65e}
+.kchrome button:nth-child(3) svg {color:#58e59b}
+.kchrome button {min-width:32px}
+.kchrome span {margin-right:96px}
+.ksystem nav button[aria-pressed=true] {background:#154d99;color:white;border-color:#65bdff}
+.kpalette {margin-left:auto;color:#ff7385;white-space:nowrap}
+.kpalette b {color:#ffc850}
+.kpalette i {color:#51f1bf}
+.ksystem .kstatus {margin-left:0}
+.ktasks time {margin-left:auto;white-space:nowrap;color:#95b6c7;padding-inline:8px}
+.kseven {filter:grayscale(1) sepia(1) saturate(4) hue-rotate(95deg) drop-shadow(0 0 12px #59ffac59)}
+.kseven:after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,#0005 2px 3px)}
+.kprofile {padding:5%;max-width:72ch;overflow-wrap:anywhere}
+.kprofile h1,.kprofile h2,.kprofile a {color:var(--mint)!important;font-size:1.16em;margin:1em 0 .35em}
+.kprofile p {color:var(--ink)!important;margin-bottom:14px}
+.tty-id img {width:min(26cqw,255px);filter:drop-shadow(0 0 20px #1269d699)}
+.tty-id .tty-colors {width:152px;height:14px;background:linear-gradient(90deg,#153459 12%,#f06e83 12% 25%,#52efa0 25% 38%,#ffce64 38% 50%,#4489ee 50% 62%,#ca91ff 62% 75%,#50e4f3 75% 88%,#c9e8ff 88%)}
+.khint {color:#97afb9;font-size:11px;padding:8px 38px 8px 16px;border-top:1px solid var(--edge)}
+.kwin .tty-dock {position:static;margin-top:0}
+.kwin .tty-dock form {padding-left:4%;background:transparent;height:46px}
+.kwin .tty-dock form button {font-size:12px}
+.kwin .tty-dock input {background:#071522}
+.kwin .tty-output {max-height:26dvh}
+.kwin .tty-home {font-size:clamp(13px,1.4cqw,15px)}
+@media(max-width:1150px){.ksystem .kquick,.kpalette{display:none}.ksystem .kstatus{margin-left:auto}}
+@media(max-width:760px){
+  .kicons>div {position:static;display:contents}
+  .kchrome span {margin-right:4px}
+  .kchrome button {min-width:42px}
+  .ktasks time {display:none}
+  .kwin .tty-home {padding:12px 4% 0}
+  .kwin .tty-id {margin:10px 0;gap:6px}
+  .kwin .tty-id img {width:106px}
+  .kseven {right:12px;bottom:12px}
+  .kwin {background:#050e18}
+  .kstage:has(.kwin:not([hidden])) .kseven {visibility:hidden}
+  .kstage:has(.kwin:not([hidden]):not(.kfull):not([style*="width"]) .tty-home) .kseven {visibility:visible;z-index:2;right:8%;bottom:5%;max-height:76px}
+  .kstage:has(.kwin:not([hidden]) .tty-output) .kseven {visibility:hidden}
+  .kwin .khint {padding-right:72px}
+  .kwin .tty-dock {padding-bottom:78px}
+  .kwin:has(.tty-home) .kpane {padding-bottom:12px}
+  .kwin {top:3%;height:94%}
+}
+@container(max-width:820px){.kwin .tty-dock form button[type=button]:not(:last-child){display:none}}
+
+
 /* Phase 6E: SOC article share row and author block */
 .soc-article-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 1rem; }
 .soc-article-share > span { margin-right: 0.25rem; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soc-muted); }

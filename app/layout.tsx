@@ -127,8 +127,9 @@ export default async function RootLayout({
                 <div className="shell-default"><CyberHeader /></div>
                 {/* Phase 6E: SOC Console workspace (left rail, top bar, drawer, quick jump); no portfolio footer in SOC Console. */}
                 <div className="shell-soc"><SocWorkspaceShell /></div>
-                <div className="shell-terminal"><TerminalWorkspaceShell /></div>
-                <main className="site-main flex-1 pt-28">{children}</main>
+                <TerminalWorkspaceShell>
+                  <main className="site-main flex-1 pt-28">{children}</main>
+                </TerminalWorkspaceShell>
                 <div className="shell-default"><Footer /></div>
               </div>
             </WorkspaceProvider>
