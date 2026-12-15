@@ -6,6 +6,7 @@ import "../styles/prism-tailwind.css"
 import { CyberHeader } from "@/components/cyber-header"
 import Footer from "@/components/footer"
 import { SocWorkspaceShell, WorkspaceProvider } from "@/components/modes/soc-shell"
+import { TerminalWorkspaceShell } from "@/components/modes/terminal-shell"
 import { getWorkspaceIndex } from "@/lib/workspace-index"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ModeProvider } from "@/components/modes/mode-context"
@@ -126,6 +127,7 @@ export default async function RootLayout({
                 <div className="shell-default"><CyberHeader /></div>
                 {/* Phase 6E: SOC Console workspace (left rail, top bar, drawer, quick jump); no portfolio footer in SOC Console. */}
                 <div className="shell-soc"><SocWorkspaceShell /></div>
+                <div className="shell-terminal"><TerminalWorkspaceShell /></div>
                 <main className="site-main flex-1 pt-28">{children}</main>
                 <div className="shell-default"><Footer /></div>
               </div>

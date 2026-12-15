@@ -5,6 +5,7 @@ import { Activity, ArrowUpRight, BookOpen, FileText, ShieldCheck, TerminalSquare
 import { useSiteMode } from "./mode-context"
 import { Seven } from "./seven-rig"
 import { SocHome, type SocHomeData } from "./soc-home"
+import { TerminalHome } from "./terminal-home"
 
 const cards = [
   { label: "Projects", value: "61", note: "documented builds", icon: ShieldCheck },
@@ -39,15 +40,7 @@ export function ModeHomeMockup({ soc }: { soc?: SocHomeData }) {
   }
 
   if (mode === "terminal") {
-    return (
-      <main className="mode-home mode-terminal mx-auto max-w-[1500px] px-4 pb-16 pt-8 font-mono">
-        <div className="terminal-topbar"><span className="terminal-dot" /><span>samson@117secops:~</span><span className="ml-auto opacity-60">MODE: TERMINAL</span></div>
-        <section className="terminal-desktop mt-4 grid min-h-[620px] gap-6 p-6 md:grid-cols-[180px_1fr]">
-          <aside className="space-y-5 text-center text-xs"><div className="desktop-icon"><TerminalSquare size={32} />terminal</div><div className="desktop-icon"><BookOpen size={32} />blog</div><div className="desktop-icon"><ShieldCheck size={32} />projects</div><div className="hidden pt-6 md:block"><Seven pose="on-guard" label="Seven keeping watch over the terminal" height={190} /></div></aside>
-          <div className="terminal-window self-center"><div className="terminal-window-head">117secops-console <span aria-hidden="true">○ ○ ○</span></div><div className="p-5 text-sm leading-8"><p><span className="text-green-400">samson@117secops</span>:~$ whoami</p><p className="text-cyan-300">cybersecurity professional / builder / learner</p><p><span className="text-green-400">samson@117secops</span>:~$ cat welcome.txt</p><p className="text-slate-300">Build carefully. Document honestly. Defend what matters.</p><p><span className="text-green-400">samson@117secops</span>:~$ <span className="animate-pulse">_</span></p></div></div>
-        </section>
-      </main>
-    )
+    return <TerminalHome soc={soc ?? { projects: [], posts: [], projectCount: 0, postCount: 0 }} />
   }
 
   if (mode === "reader") {
