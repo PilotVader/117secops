@@ -13,15 +13,18 @@ export function TerminalHome() {
     <div className="tty-id">
       <img width="260" height="156" alt="" src="/images/modes/terminal/wing.svg"/>
       <div>
-        <h1>{profile.name}</h1>
-        <div><strong>role     </strong>{profile.idCard.specialty}</div>
-        <div><strong>focus    </strong>SOC • DFIR • Threat hunting</div>
-        <div><strong>shell    </strong>zsh · browser simulation</div>
-        <div className="tty-colors" aria-hidden="true"></div>
+        <h1>samson@kali</h1>
+        <dl>
+          <dt>Name</dt><dd>{profile.name}</dd>
+          <dt>OS</dt><dd>Kali GNU/Linux Rolling</dd>
+          <dt>Shell</dt><dd>zsh</dd>
+          <dt>Terminal</dt><dd>simulated, in your browser</dd>
+          <dt>Focus</dt><dd>Cybersecurity · detection · secure engineering</dd>
+          <dt>Role</dt><dd>{profile.headline}</dd>
+          <dt>Archive</dt><dd>{counts.cases} project groups · {counts.intel} writeups</dd>
+        </dl>
+        <div className="tty-colors" aria-hidden="true"/>
       </div>
     </div>
-    <p>Welcome to my portfolio site, where I document my journey through cybersecurity experiments, projects, and learning experiences.</p>
-    <p><strong>{counts.cases}</strong> project groups · <strong>{counts.intel}</strong> articles</p>
-
   </motion.section>
 }

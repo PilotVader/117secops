@@ -2307,19 +2307,17 @@ html[data-mode="terminal"] .site-main :is(.shadow-lg,.rounded-xl,.rounded-lg) {b
 html[data-mode="terminal"] .site-main :is(h1,h2) {color:var(--mint)!important;letter-spacing:-.035em}
 html[data-mode="terminal"] :focus-visible {outline:2px solid var(--mint)!important;outline-offset:2px}
 html[data-mode="terminal"] :is(button,a,summary):is(:hover,:focus-visible,:active) {color:var(--mint)!important;background-color:#104051!important}
-.tty-glass {
-  position:fixed;inset:0;z-index:39;pointer-events:none;overflow:hidden;
-  background:radial-gradient(160px at var(--tty-spot,-200px -200px),#36ffca0c,transparent),
-    repeating-linear-gradient(transparent 0 3px,#0001 3px 4px),
-    linear-gradient(#4ed6ff08 1px,transparent 1px),linear-gradient(90deg,#4ed6ff08 1px,transparent 1px);
-  background-size:auto,auto,44px 44px,44px 44px
+.kstage .tty-glass {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tty-glass i {
+  position:absolute;white-space:pre;color:#37f19b88;font:12px/14px Consolas,monospace;
+  mask-image:linear-gradient(transparent,#000 95%);animation:ttyRain linear infinite
 }
-.tty-glass i {position:absolute;writing-mode:vertical-rl;text-orientation:upright;color:#55ffca16;font:12px monospace;animation:ttyRain linear infinite}
-@keyframes ttyRain {from{transform:translateY(-400px)}to{transform:translateY(105vh)}}
+.tty-glass i::after {content:"$";display:block;color:#84ffc8b3}
+@keyframes ttyRain {from{transform:translateY(-100%)}to{transform:translateY(100dvh)}}
 .tty small:not(:where(.site-main *)),.tty-home small {color:#8babc5;font-size:12px;letter-spacing:0}
 .tty [aria-current] {color:var(--mint);background:#103044;box-shadow:inset 0 -2px var(--mint)}
 .tty button:not(:where(.site-main *)) {color:var(--ice);min-height:40px;padding:0 8px}
-.tty-menu {margin:0 0 0 auto;background:#081420;border-left:1px solid var(--edge);color:var(--ink);width:min(330px,92vw);height:100dvh;max-height:100dvh;padding:20px}
+.tty-menu {margin:0;background:#081420;border-left:1px solid var(--edge);color:var(--ink);width:min(330px,92vw);height:100dvh;max-height:100dvh;padding:20px}
 .tty-menu::backdrop {background:#000a}
 .tty-menu a {display:block;padding:14px}
 .tty-home {padding:clamp(18px,3vw,52px) 5vw 12px;max-width:1360px;margin:auto;font-size:clamp(14px,1.08vw,17px)}
@@ -2383,7 +2381,6 @@ html[data-mode="terminal"] .site-main {padding:0 0 44px;min-width:0;overflow-wra
 .kicons {position:absolute;inset:12px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px}
 .kicons button {flex-direction:column;width:94px;gap:5px;color:white;font-size:12px;padding:9px 0;text-shadow:0 2px 3px #000;border-radius:5px}
 .kicons img {width:42px;height:42px;filter:drop-shadow(0 4px 4px #0007)}
-.kseven {position:absolute;bottom:8px;right:2%;pointer-events:none;filter:drop-shadow(0 4px 20px #27c4c544)}
 .kwin {position:absolute;top:6%;left:12%;width:76%;height:85%;display:flex;flex-direction:column;overflow:hidden;background:#050e18f7;box-shadow:0 18px 64px #000b,0 0 0 1px #24516b;border-radius:7px;min-width:0;container-type:inline-size}
 .kwin[hidden] {display:none}
 .kwin.kfull {inset:0;width:100%;height:100%;border-radius:0}
@@ -2443,8 +2440,6 @@ html[data-mode="terminal"] .site-main {padding:0 0 44px;min-width:0;overflow-wra
 .kpalette i {color:#51f1bf}
 .ksystem .kstatus {margin-left:0}
 .ktasks time {margin-left:auto;white-space:nowrap;color:#95b6c7;padding-inline:8px}
-.kseven {filter:grayscale(1) sepia(1) saturate(4) hue-rotate(95deg) drop-shadow(0 0 12px #59ffac59)}
-.kseven:after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,#0005 2px 3px)}
 .kprofile {padding:5%;max-width:72ch;overflow-wrap:anywhere}
 .kprofile h1,.kprofile h2,.kprofile a {color:var(--mint)!important;font-size:1.16em;margin:1em 0 .35em}
 .kprofile p {color:var(--ink)!important;margin-bottom:14px}
@@ -2460,10 +2455,7 @@ html[data-mode="terminal"] .site-main {padding:0 0 44px;min-width:0;overflow-wra
   .kwin .tty-home {padding:12px 4% 0}
   .kwin .tty-id {margin:10px 0;gap:6px}
   .kwin .tty-id img {width:106px}
-  .kseven {right:12px;bottom:12px}
   .kwin {background:#050e18}
-  .kstage:has(.kwin:not([hidden])) .kseven {visibility:hidden}
-  .kstage:has(.kwin:not([hidden]):not(.kfull):not([style*="width"]) .shell-stream[data-start="true"]) .kseven {visibility:visible;z-index:2;right:8%;bottom:5%;max-height:76px}
   .kwin:has(.tty-home) .kpane {padding-bottom:12px}
   .kwin {top:3%;height:94%}
 }
@@ -2473,11 +2465,22 @@ html[data-mode="terminal"] .site-main {padding:0 0 44px;min-width:0;overflow-wra
 .kdesk .tty-menu {position:fixed;inset:46px auto auto 6px;margin:0;height:auto;max-height:calc(100dvh - 54px);padding:8px 12px;border:1px solid var(--edge);box-shadow:0 14px 40px #0008}
 .kdesk .tty-menu::backdrop {background:#020b1526}
 .kdesk .tty-menu nav button {height:44px}
-.kdesk .kwin {background:#060f19}
-.kstage .tty-glass {background:none}
-.kstage .tty-glass i {opacity:.48;font-size:10px;letter-spacing:-1px}
-.kseven:after {opacity:.25}
-.kseven {filter:grayscale(1) sepia(.8) saturate(2.1) hue-rotate(98deg)}
+.kdesk .kwin {background:#071323;box-shadow:0 16px 54px #0009,0 0 0 1px #247abe}
+.kwin[data-app="child"] {z-index:2}
+.kwin[data-app="child"]:not(.kfull) {top:14%;left:17%;width:71%;height:80%}
+.kwin .kraise {position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+html[data-mode="terminal"] .kwin .kraise:is(:hover,:focus-visible,:active) {background:transparent!important}
+.kseven {pointer-events:none;position:relative;align-self:flex-end;margin:auto 2% 0 0;
+  filter:grayscale(1) sepia(1) saturate(4) hue-rotate(90deg)}
+.kseven::after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#00172044 3px 4px)}
+.kseven + .shell-guide {margin-top:0}
+.shell-stream .tty-id dl {display:grid;grid-template-columns:9ch 1fr;gap:2px 1ch}
+.shell-stream .tty-id dt {color:#65baff}
+.shell-stream .tty-id h1 {font:700 1.06em/1.6 monospace;width:fit-content;border-bottom:1px dashed #5688ad;margin-bottom:8px}
+@media(max-width:760px){
+  .kwin[data-app="child"]:not(.kfull) {top:10%;left:5%;width:92%;height:88%}
+  .tty-glass i:nth-child(even) {display:none}
+}
 .shell-stream,.shell-reader,.kfolder {font:normal clamp(13px,1.44cqw,15px)/1.65 "JetBrains Mono",Consolas,monospace;overflow-wrap:anywhere}
 .shell-stream {min-height:100%;cursor:text;padding:22px 3.5% 40px;display:flex;flex-direction:column}
 .shell-stream .tty-home {padding:0;font:inherit;max-width:none}
@@ -2498,7 +2501,7 @@ html[data-mode="terminal"] .shell-command input {flex:1;min-width:0;font:inherit
 .shell-line a,.shell-line button {text-decoration:underline;text-decoration-color:#295268;text-underline-offset:3px}
 .shell-guide {margin-top:auto;cursor:auto;font-size:12px;border-top:1px solid var(--edge);padding-top:8px}
 .kdesk .shell-guide button {padding:3px 6px}
-.shell-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--edge);margin-bottom:14px;background:#060f19;position:sticky;top:0;z-index:3}
+.shell-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--edge);margin-bottom:14px;background:#071323;position:sticky;top:0;z-index:3}
 .kdesk .shell-toolbar button {padding:0;color:var(--mint)}
 .shell-reader,.kfolder {padding:0 3.5% 42px}
 .kfolder .shell-toolbar input {font:inherit;background:none;max-width:24ch;border:none;border-bottom:1px solid #377793;border-radius:0}
@@ -2522,7 +2525,7 @@ html[data-mode="terminal"] .shell-paper .blog-content :is(h1,h2,h3,h4) {font-siz
 .shell-paper img {max-width:100%}
 .shell-paper footer {color:var(--ice);margin-top:22px}
 @container(max-width:660px){
-  .shell-stream {padding:14px 14px 68px}
+  .shell-stream {padding:14px 14px 10px}
   .shell-guide {padding-right:38px}
   .kdesk .shell-guide button,.kdesk .shell-line button {min-height:34px}
   .shell-command {font-size:16px}

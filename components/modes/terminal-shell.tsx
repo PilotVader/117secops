@@ -47,12 +47,20 @@ function taskFor(path:string) {
   return path
 }
 
+// Stable character streams keep the wallpaper independent of shell input and clock ticks.
+const alphabet="01@}{<>:+=#%/?!7abcf"
+const streams=Array.from({length:78},(_,i)=>{
+  const glyphs=Array.from({length:9+i%13},(_,j)=>alphabet[(i*7+j*j+3*j)%alphabet.length])
+  return <i key={i} style={{left:(i*37%78)*1.28+"%",animationDelay:-(i*3.71%14)+"s",
+    animationDuration:9+i%8+"s"}}>{glyphs.join("\n")}</i>
+})
+
 function Desktop({children}:{children:ReactNode}) {
   const path=usePathname() || "/"
   const router=useRouter()
   const {setMode}=useSiteMode()
   const first=taskFor(path)
-  const [tasks,setTasks]=useState([first])
+  const [tasks,setTasks]=useState(first==="shell" ? [first] : ["shell",first])
   const [active,setActive]=useState(first)
   const [engine,setEngine]=useState<Terminal>()
   const [failed,setFailed]=useState(false)
@@ -80,8 +88,7 @@ function Desktop({children}:{children:ReactNode}) {
   }
   function hide(id:string,close=false) {
     if(close) setTasks(old=>old.filter(x=>x!==id))
-    const folder=parentFolder(id)
-    if(close && folder){show(folder);return}
+    if(id && id!=="shell" && tasks.includes("shell")){show("shell");return}
     setActive("")
     desk.current?.focus()
   }
@@ -132,16 +139,15 @@ function Desktop({children}:{children:ReactNode}) {
     }}>
       <button aria-label="Close menu" onClick={()=>menu.current?.close()}><X/></button>
       <nav>{shortcuts}</nav>
-      <button onClick={()=>{menu.current?.close();hide(active)}}>Show desktop</button>
+      <button onClick={()=>{menu.current?.close();setActive("")}}>Show desktop</button>
       <button onClick={()=>setQuiet(!quiet)}>{quiet?"Show":"Hide"} effects</button>
     </dialog>
     <div className="kstage">
-      {!quiet && !reduce && <div className="tty-glass" aria-hidden="true">{Array.from({length:10},(_,i)=>
-        <i key={i} style={{left:i*10.2+"%",animationDelay:-i*4.3+"s",animationDuration:16+i%7+"s"}}>101 001 117 01</i>)}</div>}
+      {!quiet && !reduce && <div className="tty-glass" aria-hidden="true">{streams}</div>}
       <nav className="kicons" aria-label="Desktop shortcuts">{shortcuts.slice(1,5)}<div>{shortcuts[0]}{shortcuts.slice(5)}</div></nav>
-      {!quiet && <div className="kseven"><Seven pose={pose} label={"Seven, "+pose} height={155} mobileHeight={86} priority/></div>}
-      {tasks.map(id=><Frame key={id} id={id} visible={active===id} hide={hide}>
-        {id==="shell" ? <Shell visible={active===id} engine={engine} failed={failed} focus={setTyping} launch={launch}/> :
+      {tasks.map(id=><Frame key={id} id={id} visible={active===id} behind={id==="shell" && !!active && active!==id} raise={()=>show(id)} hide={hide}>
+        {id==="shell" ? <Shell visible={active===id} engine={engine} failed={failed} focus={setTyping} launch={launch}
+          rig={!quiet && <div className="kseven"><Seven pose={pose} label={"Seven, "+pose} height={116} mobileHeight={74} priority/></div>}/> :
           id==="blog" || id==="projects" ? <Folder kind={id} engine={engine} failed={failed} launch={launch}/> :
           id==="skills" || id==="socials" || id==="card" ? <ProfileFile id={id} launch={launch}/> :
           id===path ? <div className="shell-reader">
@@ -155,7 +161,7 @@ function Desktop({children}:{children:ReactNode}) {
       </Frame>)}
     </div>
     <div className="ktasks" role="toolbar" aria-label="Taskbar">
-      <button ref={desk} title="Show desktop" aria-label="Show desktop" onClick={()=>hide(active)}><Icon name="desktop"/></button>
+      <button ref={desk} title="Show desktop" aria-label="Show desktop" onClick={()=>setActive("")}><Icon name="desktop"/></button>
       <button title="Launch terminal" aria-label="Launch terminal" onClick={()=>show("shell")}><Icon name="shell"/></button>
       {tasks.map(id=><button key={id} title={app(id)[1]} aria-pressed={active===id} onClick={()=>active===id?hide(id):launch(id)}>
         <Icon name={app(id)[2]}/><span>{id==="shell"?"zsh ~ kali":app(id)[1]}</span></button>)}
@@ -194,7 +200,7 @@ function Folder({kind,engine,failed,launch}:{kind:"blog"|"projects";engine?:Term
 }
 
 type Box={x:number;y:number;w:number;h:number}
-function Frame({id,visible,hide,children}:{id:string;visible:boolean;hide:(id:string,close?:boolean)=>void;children:ReactNode}) {
+function Frame({id,visible,behind,raise,hide,children}:{behind:boolean;raise:()=>void;id:string;visible:boolean;hide:(id:string,close?:boolean)=>void;children:ReactNode}) {
   const [full,setFull]=useState(false)
   const [box,setBox]=useState<Box>()
   const ref=useRef<HTMLElement>(null)
@@ -231,21 +237,22 @@ function Frame({id,visible,hide,children}:{id:string;visible:boolean;hide:(id:st
     const dx=e.clientX-g.x,dy=e.clientY-g.y,b=g.start
     fit(g.resize?{...b,w:b.w+dx,h:b.h+dy}:{...b,x:b.x+dx,y:b.y+dy})
   }
-  return <motion.section ref={ref} role="region" aria-label={title} tabIndex={-1} hidden={!visible}
+  return <motion.section ref={ref} role="region" aria-label={title} tabIndex={-1} hidden={!visible && !behind} data-background={behind} data-app={id==="shell"?"shell":"child"}
     className={"kwin"+(full?" kfull":"")} style={!full&&box?{left:box.x,top:box.y,width:box.w,height:box.h}:{}}
-    initial={false} animate={{opacity:visible?1:0}} transition={{duration:reduce?0:.14}}
+    initial={false} animate={{opacity:visible || behind?1:0}} transition={{duration:reduce?0:.14}}
     onKeyDown={e=>{
       if(e.key==="Escape" && !e.defaultPrevented && !(e.target as HTMLElement).closest("input,select,textarea"))hide(id)
     }}>
-    <div className="kchrome" onPointerDown={e=>start(e)} onPointerMove={move} onDoubleClick={e=>{if(!(e.target as HTMLElement).closest("button"))setFull(!full)}}>
+    <div className="kchrome" inert={behind} onPointerDown={e=>start(e)} onPointerMove={move} onDoubleClick={e=>{if(!(e.target as HTMLElement).closest("button"))setFull(!full)}}>
       {["Close","Minimize",full?"Restore":"Maximize"].map(name=>
         <button key={name} title={name} aria-label={name} onClick={()=>name==="Close"?hide(id,true):name==="Minimize"?hide(id):setFull(!full)}><Glyph name={name}/></button>)}
-      <span>{id==="shell"?"samson@kali: ~":title}</span>
+      <span>{id==="shell"?"samson@kali: ~":"samson@kali: ~/"+(parentFolder(id) ? parentFolder(id)+"/" : "")+title}</span>
     </div>
-    <div className="kpane" ref={pane} onClick={e=>{
+    <div className="kpane" inert={behind} ref={pane} onClick={e=>{
       if(id==="shell" && e.target===e.currentTarget && !window.getSelection()?.toString())pane.current?.querySelector("input")?.focus()
     }} tabIndex={0} onScroll={e=>{if(visible)scroll.current=e.currentTarget.scrollTop}}>{children}</div>
-    {!full && <button className="kresize" aria-label="Resize window" title="Drag or use arrow keys" onPointerDown={e=>start(e,true)} onPointerMove={move}
+    {behind && <button className="kraise" aria-label="Return to terminal" onClick={raise}/>}
+    {!full && !behind && <button className="kresize" aria-label="Resize window" title="Drag or use arrow keys" onPointerDown={e=>start(e,true)} onPointerMove={move}
       onKeyDown={e=>{
         if(!e.key.startsWith("Arrow"))return
         e.preventDefault()
@@ -259,7 +266,8 @@ function Frame({id,visible,hide,children}:{id:string;visible:boolean;hide:(id:st
 type RecordLine = { path: string; command: string; lines: Line[]; profile?: boolean }
 type Launch = (id: string) => void
 
-function Shell({focus, engine, failed, launch, visible}: {
+function Shell({focus, engine, failed, launch, visible, rig}: {
+  rig: ReactNode;
   focus: (value:boolean)=>void; engine?:Terminal; failed:boolean; launch:Launch; visible:boolean
 }) {
   const {setMode}=useSiteMode()
@@ -363,6 +371,7 @@ function Shell({focus, engine, failed, launch, visible}: {
         }}/>
       {!text && <i aria-hidden="true"/>}
     </form>
+    {rig}
     <div className="shell-guide">Try {["ls","projects","blog","skills","demo","help"].map(cmd=>
       <button key={cmd} onClick={()=>run(cmd)}>{cmd}</button>)} · ↑ ↓ history · Ctrl+Space apps</div>
   </div>

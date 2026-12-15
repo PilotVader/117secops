@@ -13,6 +13,10 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Done
 
+- 2026-12-15 ? Phase 7A Terminal review revision, awaiting approval. Compared Samson's photo, 00-20-20 recording and rewantth.dev. Added vertical green streams behind opaque windows, moved approved Seven into the shell above its guide, rebuilt neofetch from profile and group/post counts, anchored launcher left. Directory and reader windows sit over the retained shell. Minimize/close reveals the shell, Back restores the directory, taskbar reopens files. Preview only, no tag.
+- Local checks: 93 shell tests, build and 93/93 noindex, 1440 normal and 390 reduced browser checks including launcher, history, draft, controls, Reader switch and reload, About, project 6.4 and IIS configuration post (36 images decoded). Mobile emulated with pointer input. Standalone TypeScript still has 22 errors outside changed files.
+
+
 - 2026-12-15 | Phase 7A, shell revision requested by Samson via Hermes. Revisited the third recording and rewantth.dev Kali. Integrated command transcript, cursor, click-to-focus, history and desktop ls links. Project/blog routes now use terminal listings and a shared monospace document reader with metadata, inline media, back and close-to-directory actions. Anchored launcher to the brand, softened the wallpaper and Seven effects, kept all 14 SVGs. Corrected two shared gallery filenames for projects 6.3 and 6.4. Preview only, pending review.
 - Local export: 93/93 pages noindex, 80 directory targets present, 93 command tests passed, all 336 renderer image paths present. Browser checks at 1440 dark normal and 390 light reduced on seven routes found no horizontal overflow or hydration diagnostics. Exercised Ctrl+Space, click focus, ls, history, Ctrl+L, open 6.4, filter retention, reader controls and saved mode. After the gallery corrections all 71 image elements on 6.3, 6.4 and the IIS article decoded. Existing 22 type errors in five unchanged files remain. Phone viewport emulated.
 
