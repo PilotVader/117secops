@@ -1811,6 +1811,59 @@ html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reade
 }
 @media (prefers-reduced-motion: reduce) { .pcase-more svg { transition: none; } }
 
+/* Phase 6D: SOC Console article report. The original article remains in the
+   DOM for the other modes; this scoped surface replaces it only in SOC mode. */
+html[data-mode]:not([data-mode="soc-console"]) .soc-article { display: none; }
+html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reader"]):not([data-mode="classic"]) .soc-hide { display: none; }
+.soc-article { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1rem 5rem; color: var(--soc-text); }
+.soc-article-bar { display:flex; justify-content:space-between; gap:.75rem; border:1px solid var(--soc-line); border-radius:.55rem; padding:.7rem .9rem; color:var(--soc-muted); font:600 .68rem/1.2 ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; }
+.soc-article-bar span:first-child { display:inline-flex; align-items:center; gap:.5rem; }
+.soc-article-bar b { color:var(--soc-ok); }
+.soc-article-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; margin-top:1rem; }
+@media (min-width:1024px) { .soc-article-grid { grid-template-columns:minmax(0,1fr) 19rem; } }
+.soc-article-main { display:flex; flex-direction:column; gap:1rem; min-width:0; }
+.soc-article-head { padding:clamp(1.15rem,3vw,2.3rem); }
+.soc-article-tags,.soc-article-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+.soc-article-tags { margin-top:.8rem; }
+.soc-article-id { color:var(--soc-accent); font:700 .72rem/1.2 ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; }
+.soc-article-title { margin:.75rem 0 0; color:var(--soc-text) !important; font-size:clamp(2rem,5vw,4.2rem); line-height:1.02; letter-spacing:-.045em; overflow-wrap:break-word; }
+.soc-article-lede { display:block; max-width:48rem; margin:1rem 0 0; color:var(--soc-muted) !important; font-size:1.04rem; line-height:1.65; }
+.soc-article-meta { margin-top:1.25rem; color:var(--soc-muted); font-size:.8rem; }
+.soc-article-meta span { display:inline-flex; align-items:center; gap:.35rem; }
+.soc-article-cover { margin:0; padding:.7rem; }
+.soc-article-cover img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:.55rem; background:var(--soc-line); }
+.soc-article-cover figcaption { padding:.55rem .15rem 0; color:var(--soc-muted); font:600 .65rem/1.2 ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; }
+.soc-article-report { padding:clamp(1rem,3vw,2rem); }
+.soc-article-report-head { display:flex; justify-content:space-between; gap:.5rem; padding-bottom:.8rem; border-bottom:1px solid var(--soc-line); color:var(--soc-muted); font:600 .68rem/1.2 ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; }
+.soc-article-content { display:grid; grid-template-columns:1fr; gap:1.5rem; padding-top:1rem; }
+@media (min-width:900px) { .soc-article-content { grid-template-columns:12rem minmax(0,1fr); } }
+.soc-article-content > div:first-child { position:sticky; top:6rem; align-self:start; }
+.soc-article-content .prose { color:var(--soc-text); min-width:0; }
+.soc-article-content .prose h2,.soc-article-content .prose h3 { color:var(--soc-text) !important; }
+.soc-article-chips { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--soc-line); }
+.soc-article-chips > span:first-child { color:var(--soc-muted); font:600 .65rem/1.2 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+.soc-article-chips > span:not(:first-child) { padding:.2rem .55rem; border:1px solid var(--soc-line); border-radius:999px; color:var(--soc-muted); font-size:.75rem; }
+.soc-article-side { display:flex; flex-direction:column; gap:1rem; }
+.soc-article-analyst,.soc-article-brief { padding:1rem; }
+.soc-article-analyst > span:nth-child(2) { display:block; margin-top:.5rem; color:var(--soc-muted); font-size:.85rem; line-height:1.5; }
+.soc-article-analyst > div { display:flex; justify-content:center; margin-top:.7rem; border-top:1px solid var(--soc-line); }
+.soc-article-brief dl { display:grid; gap:.55rem; margin:1rem 0; font-size:.82rem; }
+.soc-article-brief dl div { display:flex; justify-content:space-between; gap:.5rem; padding-bottom:.4rem; border-bottom:1px dashed var(--soc-line); }
+.soc-article-brief dt { color:var(--soc-muted); font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; }
+.soc-article-brief dd { margin:0; color:var(--soc-text); text-align:right; }
+.soc-article-brief .soc-btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; width:100%; }
+.soc-article-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+.soc-article-nav > a,.soc-article-related > a { display:flex; align-items:center; gap:.55rem; min-width:0; padding:.85rem; border:1px solid var(--soc-line); border-radius:.65rem; color:var(--soc-text); transition:border-color .2s, transform .2s; }
+.soc-article-nav > a:hover,.soc-article-related > a:hover { border-color:var(--soc-accent); transform:translateY(-2px); }
+.soc-article-nav .next { justify-content:flex-end; text-align:right; }
+.soc-article-nav a span { color:var(--soc-muted); font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; }
+.soc-article-nav strong { display:block; margin-top:.25rem; color:var(--soc-text); font-size:.85rem; line-height:1.3; overflow-wrap:anywhere; }
+.soc-article-related { display:grid; gap:.55rem; }
+.soc-article-related > a { justify-content:space-between; }
+.soc-article-related > a > span:nth-child(2) { flex:1; font-size:.86rem; line-height:1.35; }
+@media (max-width:639px) { .soc-article { padding-inline:.75rem; } .soc-article-bar { font-size:.58rem; } .soc-article-bar span:last-child { display:none; } .soc-article-nav { grid-template-columns:1fr; } .soc-article-content > div:first-child { position:static; } }
+@media (prefers-reduced-motion: reduce) { .soc-article-nav > a,.soc-article-related > a { transition:none; } }
+
 /* ===== Phase 6C: SOC Console intel feed (blog list). Reuses the casebook (.scb-*) layout. ===== */
 .sif-feature {
   display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; padding: 0 !important;

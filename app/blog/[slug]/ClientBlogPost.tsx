@@ -4,6 +4,7 @@ import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
+import { SocArticle } from "@/components/modes/soc-article"
 
 import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
@@ -72,6 +73,8 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
         <StudioBanner eyebrow="field note" title="A story from the lab notebook" chip={`${postData.readTime} min read`} className="pt-4" />
         <TerminalPrompt path="~/blog" command={`less ${postData.slug ?? "field-note"}.md`} output={`${postData.readTime} min read`} className="pt-4" />
         <ReaderHeading section="Article" title="A quiet copy for careful reading." meta={`${postData.readTime} min read`} className="pt-4" />
+        <SocArticle post={postData} allPosts={allPosts} />
+        <div className="soc-hide">
         {/* Breadcrumbs Section */}
         <div className="px-4 py-4">
           <div className="max-w-7xl mx-auto px-6">
@@ -216,6 +219,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
             </div>
           </div>
         )}
+        </div>
       </article>
     </>
   )
