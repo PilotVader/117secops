@@ -1810,3 +1810,33 @@ html:not([data-mode="studio"]):not([data-mode="terminal"]):not([data-mode="reade
   .pcase-cover-label span:last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pcase-more svg { transition: none; } }
+
+/* ===== Phase 6C: SOC Console intel feed (blog list). Reuses the casebook (.scb-*) layout. ===== */
+.sif-feature {
+  display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; padding: 0 !important;
+  color: var(--soc-text); text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.sif-feature:hover { border-color: var(--soc-line-strong); transform: translateY(-1px); box-shadow: var(--soc-shadow); }
+.sif-feature:focus-visible, .sif-reset:focus-visible { outline: 2px solid var(--soc-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sif-feature:hover { transform: none; } }
+.sif-feature-img { display: block; aspect-ratio: 16 / 9; background: var(--soc-line); overflow: hidden; }
+.sif-feature-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sif-feature-body { display: flex; flex-direction: column; gap: 0.55rem; padding: 1rem 1.1rem 1.15rem; min-width: 0; }
+.sif-feature-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.sif-flag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.12rem 0.45rem; border-radius: 0.35rem; color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.12);
+}
+.light .sif-flag { color: #b91c1c; }
+.sif-feature-title { font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.25; color: var(--soc-text); overflow-wrap: anywhere; }
+.sif-feature-desc { font-size: 0.92rem; line-height: 1.6; color: var(--soc-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sif-feature-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--soc-muted); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.sif-feature-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.sif-dot { width: 0.25rem; height: 0.25rem; border-radius: 999px; background: var(--soc-muted); }
+@media (min-width: 768px) {
+  .sif-feature { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .sif-feature-img { aspect-ratio: auto; min-height: 15rem; }
+  .sif-feature-body { justify-content: center; padding: 1.4rem 1.5rem; }
+}
+.sif-count { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soc-muted); }
+.sif-reset { margin-left: 0.25rem; color: var(--soc-accent); font-weight: 600; text-decoration: underline; background: none; border: 0; cursor: pointer; font: inherit; }
