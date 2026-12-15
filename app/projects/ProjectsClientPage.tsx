@@ -1,6 +1,6 @@
 "use client"
 
-import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+import { SocCasebook } from "@/components/modes/soc-casebook"
 import { StudioBanner } from "@/components/modes/studio-banner"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
@@ -179,7 +179,11 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
 
   return (
     <PageTransition>
-      <SocConsoleStrip queue="casebook" title="Projects" status="documented" className="pt-8" />
+      {/* Phase 6B: SOC Console (and the default before a mode is set) shows the casebook; other modes keep the original page below. */}
+      <div className="soc-only soc-skin px-4 pt-6 md:px-6 md:pt-8">
+        <SocCasebook entries={seriesEntries} filterEntries={filterProjects} onOpenSeries={openSeriesModal} />
+      </div>
+      <div className="soc-hide">
       <StudioBanner eyebrow="portfolio" title="Things I have built, broken and secured" chip="Projects" className="pt-8" />
       <TerminalPrompt path="~/projects" command="ls -la casebook/" output="builds  labs  investigations" className="pt-8" />
       <ReaderHeading section="Projects" title="The project archive, as plain documents." dek="Builds, labs and investigations, each written up in full." className="pt-8" />
@@ -265,8 +269,10 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
             )
           })}
         </Tabs>
+      </div>
+      </div>
 
-        {/* Modals */}
+        {/* Modals (shared by every mode) */}
         <ProjectLightbox
           isOpen={isLightboxOpen}
           onClose={() => setIsLightboxOpen(false)}
@@ -281,7 +287,6 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
           series={selectedSeries}
           seriesName={selectedSeriesName}
         />
-      </div>
     </PageTransition>
   )
 }

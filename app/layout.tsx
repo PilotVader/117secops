@@ -5,6 +5,7 @@ import "./globals.css"
 import "../styles/prism-tailwind.css"
 import { CyberHeader } from "@/components/cyber-header"
 import Footer from "@/components/footer"
+import { SocHeader, SocFooter } from "@/components/modes/soc-shell"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ModeProvider } from "@/components/modes/mode-context"
 
@@ -118,9 +119,11 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
           <ModeProvider>
             <div className="flex min-h-screen flex-col">
-              <CyberHeader />
+              <div className="shell-default"><CyberHeader /></div>
+              <div className="shell-soc"><SocHeader /></div>
               <main className="flex-1 pt-28">{children}</main>
-              <Footer />
+              <div className="shell-default"><Footer /></div>
+              <div className="shell-soc"><SocFooter /></div>
             </div>
           </ModeProvider>
         </ThemeProvider>
