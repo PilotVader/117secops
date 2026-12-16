@@ -5,11 +5,22 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowDown, Terminal, Shield, Zap } from "lucide-react"
 import Link from "next/link"
-import { TerminalInterface } from "./terminal-interface"
+import { useSiteMode } from "./modes/mode-context"
+
+/**
+ * Fixed pseudo-random value in [0, 1) for particle i. Deterministic, so the
+ * server HTML and the browser render match (Math.random here caused React
+ * hydration error #418 on the home page).
+ */
+function particle(i: number, salt: number) {
+  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453
+  return Math.round((x - Math.floor(x)) * 1000) / 1000
+}
 
 export function CyberHero() {
+  const { mode } = useSiteMode()
+  const Heading = mode === "studio" || mode === "reader" ? "h2" : "h1"
   const [typedText, setTypedText] = useState("")
-  const [showTerminal, setShowTerminal] = useState(false)
   const [glitchActive, setGlitchActive] = useState(false)
   const [glitchText, setGlitchText] = useState("Check Out My Blog")
   const roles = ["Cybersecurity Analyst", "SOC Analyst", "Security Engineer"]
@@ -89,10 +100,10 @@ export function CyberHero() {
               key={i}
               className="absolute w-1 h-1 bg-primary rounded-full opacity-20 animate-float"
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${3 + Math.random() * 2}s`,
+                left: `${particle(i, 1) * 100}%`,
+                top: `${particle(i, 2) * 100}%`,
+                animationDelay: `${particle(i, 3) * 3}s`,
+                animationDuration: `${3 + particle(i, 4) * 2}s`,
               }}
             />
           ))}
@@ -116,13 +127,13 @@ export function CyberHero() {
           </div>
 
           {/* Main heading */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 font-mono">
+          <Heading className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 font-mono">
             <span className="text-cyber-glow">Hi, I'm</span>
             <br />
             <span className="text-cyber-glow">
               Samson Otori
             </span>
-          </h1>
+          </Heading>
 
           {/* Typing animation for roles */}
           <div className="text-2xl md:text-3xl lg:text-4xl mb-8 h-16 flex items-center justify-center">
@@ -139,7 +150,6 @@ export function CyberHero() {
           </p>
 
           {/* Action buttons */}
-          {/* All three buttons share Explore My Work's natural width (13rem = 208px). */}
           <div className="flex flex-col sm:flex-row items-center gap-4 justify-center mb-16">
             <Link href="/projects" className="block w-52">
               <Button 
@@ -150,14 +160,6 @@ export function CyberHero() {
                 Explore My Work
               </Button>
             </Link>
-                         <Button 
-               size="lg"
-               onClick={() => setShowTerminal(true)}
-               className="w-52 cyber-border bg-transparent text-foreground hover:bg-red-600 hover:text-white"
-             >
-               <Shield className="w-5 h-5 mr-2" />
-               Terminal Mode
-             </Button>
             <Link href="/blog" className="block w-52">
               <Button 
                 size="lg"
@@ -186,11 +188,6 @@ export function CyberHero() {
           </div>
         </div>
       </section>
-
-      {/* Terminal Interface */}
-      {showTerminal && (
-        <TerminalInterface onClose={() => setShowTerminal(false)} />
-      )}
     </>
   )
 }

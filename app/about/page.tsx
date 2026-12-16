@@ -1,5 +1,12 @@
 "use client"
 
+import { SocAbout } from "@/components/modes/soc-about"
+import { StudioProfile } from "@/components/modes/studio"
+import { SherlockProfile } from "@/components/modes/sherlock"
+import { useSiteMode } from "@/components/modes/mode-context"
+import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
+
 import type React from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -28,9 +35,18 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { profile, educationLine, contactUrl } from "@/lib/profile"
 
 export default function AboutPage() {
+  const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockProfile/>
+  if (mode === "studio") return <StudioProfile/>
   return (
     <PageTransition>
-      <div className="flex flex-col min-h-screen pt-20 overflow-x-hidden">
+      {/* Phase 6E: SOC Console shows the analyst profile; every other mode keeps the original page. */}
+      <div className="soc-only soc-skin">
+        <SocAbout />
+      </div>
+      <div className="soc-hide flex flex-col min-h-screen pt-20 overflow-x-hidden">
+        <TerminalPrompt path="~" command="whoami" output="cybersecurity professional / builder / learner" />
+        <ReaderHeading section="About" title="Who writes this, and why." dek="A cybersecurity professional, builder and learner." />
         <div className="px-4 pt-4 mb-2">
           <div className="max-w-7xl mx-auto px-6">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />

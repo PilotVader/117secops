@@ -9,6 +9,7 @@ import { ModeToggle } from "@/components/mode-toggle"
 import Logo3D from "@/components/3d-logo"
 import { motion } from "framer-motion"
 import { navItems, contactUrl } from "@/lib/profile"
+import { ModeSwitcher } from "@/components/modes/mode-switcher"
 
 export function CyberHeader() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -72,6 +73,7 @@ export function CyberHeader() {
 
           {/* Action Buttons */}
           <div className="hidden md:flex items-center gap-4">
+            <ModeSwitcher />
             <motion.div
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -99,6 +101,7 @@ export function CyberHeader() {
 
           {/* Mobile menu button with arrow hint */}
           <div className="md:hidden flex items-center gap-2">
+            <ModeSwitcher />
             <motion.div
               className="hidden"
               initial={{ opacity: 0, x: -10 }}

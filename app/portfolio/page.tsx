@@ -1,4 +1,12 @@
 "use client"
+import { Credentials, Desk } from "@/components/modes/soc-investigation"
+import { useSiteMode } from "@/components/modes/mode-context"
+
+import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+import { StudioCredentials, StudioNotice } from "@/components/modes/studio"
+import { SherlockCredentials, SherlockNotice } from "@/components/modes/sherlock"
+import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
 
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -18,9 +26,16 @@ export function CertificationsPage() {
 
   const sortedCertifications = useMemo(() => sortCertifications(certifications), [])
 
+  const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockCredentials/>
+  if (mode === "studio") return <StudioCredentials/>
+  if (mode === "soc-console") return <Credentials/>
   return (
     <PageTransition>
       <Background3D />
+      <SocConsoleStrip queue="credentials" title="Certifications" status="verified" className="relative pt-8" />
+      <TerminalPrompt path="~/certs" command="ls certifications/" output="credentials  learning-path" className="relative pt-8" />
+      <ReaderHeading section="Credentials" title="Certifications and the learning path behind them." className="relative pt-8" />
       <div className="px-4 pt-8">
         <div className="max-w-7xl mx-auto px-6">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Certifications" }]} />
@@ -285,7 +300,11 @@ const awards = [
 
 export default function PortfolioRedirect() {
   useEffect(() => {
-    window.location.replace("/certifications/")
+    window.location.replace(document.documentElement.dataset.mode === "reader" ? "/certifications/?mode=reader" : "/certifications/")
   }, [])
+  const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockNotice title="Page moved"><a href="/certifications/">Open certificates</a></SherlockNotice>
+  if (mode === "studio") return <StudioNotice title="Page moved"><a className="ink-part" href="/certifications/">Open certificates</a></StudioNotice>
+  if (mode === "soc-console") return <Desk title="Record moved"><a href="/certifications/">Open credentials</a></Desk>
   return <p className="p-8 text-center">This page has moved to <a className="underline" href="/certifications/">Certifications</a>.</p>
 }

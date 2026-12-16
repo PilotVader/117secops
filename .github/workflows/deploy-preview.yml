@@ -1,0 +1,182 @@
+# Build the Modes redesign and upload it to the no-index preview site
+# (preview.117secops.com). Runs only for pushes to redesign/modes.
+#
+# Safety:
+# - Trigger, job condition and the GitHub "preview" environment (whose branch
+#   policy allows only redesign/modes) all limit this to redesign/modes. It can
+#   never run for main.
+# - It reads only the "preview" environment's settings. Production secrets live
+#   in the "production" environment and are not visible here.
+#     secret   HOSTINGER_SSH_PRIVATE_KEY   (dedicated preview key)
+#     secret or variable  HOSTINGER_SSH_HOST, HOSTINGER_SSH_PORT,
+#                         HOSTINGER_SSH_USER, HOSTINGER_REMOTE_PATH
+#     variable HOSTINGER_SSH_FINGERPRINT   (public ED25519 host key
+#                                           fingerprint, "SHA256:...")
+# - Host identity: the server's ED25519 key is fetched with ssh-keyscan at run
+#   time and used only if its fingerprint equals HOSTINGER_SSH_FINGERPRINT.
+#   Otherwise the job stops before any key or file is sent.
+# - The upload refuses any target path that does not contain "preview", so a
+#   wrong secret cannot point it at the live site's public_html.
+# - No --delete: it never removes files on the server.
+# - The upload job is off until the repository variable
+#   PREVIEW_DEPLOY_ENABLED is set to "true" (after Samson adds the secrets).
+#   Until then each push only builds and checks the preview output.
+name: Build and deploy preview (no-index)
+
+on:
+  push:
+    branches: [redesign/modes]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build no-index preview
+    if: github.ref == 'refs/heads/redesign/modes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SITE_ENV: preview
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Add preview no-index output
+        run: node scripts/preview-noindex.mjs out
+
+      - name: Check export
+        run: |
+          set -euo pipefail
+          test -f out/index.html
+          test -f out/.htaccess
+          grep -qx 'Disallow: /' out/robots.txt
+          grep -q 'X-Robots-Tag "noindex, nofollow, noarchive"' out/.htaccess
+          grep -q 'RewriteRule \^ index.html \[QSA,L\]' out/.htaccess
+          grep -qi '<meta name="robots" content="noindex, nofollow' out/index.html
+          if grep -rIlE 'github_pat_|ghp_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY' out; then
+            echo 'Credential-like string found in build output'
+            exit 1
+          fi
+          echo "Files: $(find out -type f | wc -l)"
+
+      - name: Store build
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-out
+          path: out/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Upload to Hostinger preview
+    needs: build
+    if: github.ref == 'refs/heads/redesign/modes' && vars.PREVIEW_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: preview
+    env:
+      # Non-key settings may be stored as either a secret or a variable in the
+      # "preview" environment. The private key is only ever read as a secret.
+      HOST: ${{ secrets.HOSTINGER_SSH_HOST || vars.HOSTINGER_SSH_HOST }}
+      PORT: ${{ secrets.HOSTINGER_SSH_PORT || vars.HOSTINGER_SSH_PORT }}
+      USER_NAME: ${{ secrets.HOSTINGER_SSH_USER || vars.HOSTINGER_SSH_USER }}
+      REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH || vars.HOSTINGER_REMOTE_PATH }}
+      FINGERPRINT: ${{ vars.HOSTINGER_SSH_FINGERPRINT }}
+    steps:
+      - name: Get build
+        uses: actions/download-artifact@v4
+        with:
+          name: preview-out
+          path: out
+
+      - name: Check deployment settings
+        env:
+          KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+        run: |
+          missing=0
+          for v in HOST PORT USER_NAME KEY REMOTE_PATH FINGERPRINT; do
+            [ -n "${!v}" ] || { echo "Missing preview deployment setting: $v"; missing=1; }
+          done
+          [[ "$PORT" =~ ^[0-9]+$ ]] || { echo 'PORT must be a number'; missing=1; }
+          [[ "$FINGERPRINT" =~ ^SHA256:[A-Za-z0-9+/]{43}=?$ ]] || { echo 'HOSTINGER_SSH_FINGERPRINT must look like SHA256:<43 chars>'; missing=1; }
+          exit $missing
+
+      - name: Check target is the preview folder
+        run: |
+          set -euo pipefail
+          p="${REMOTE_PATH%/}"
+          case "$p" in
+            /*) ;;
+            *) echo 'Refusing: target must be an absolute path'; exit 1 ;;
+          esac
+          case "$p" in
+            *preview*) ;;
+            *) echo 'Refusing: target path must contain "preview" (never the live site)'; exit 1 ;;
+          esac
+          case "$p" in
+            *..*) echo 'Refusing: target path must not contain ".."'; exit 1 ;;
+          esac
+          test -f out/.htaccess && grep -q 'X-Robots-Tag' out/.htaccess
+          grep -qx 'Disallow: /' out/robots.txt
+
+      - name: Verify server identity (ssh-keyscan + pinned fingerprint)
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          scan="$(mktemp)"
+          for attempt in 1 2 3; do
+            ssh-keyscan -T 15 -p "$PORT" -t ed25519 "$HOST" > "$scan" 2>/dev/null || true
+            [ -s "$scan" ] && break
+            echo "ssh-keyscan attempt $attempt returned nothing; retrying"; sleep 5
+          done
+          [ -s "$scan" ] || { echo 'Refusing: could not read the server host key'; exit 1; }
+          # Every key returned must match the pinned fingerprint.
+          got="$(ssh-keygen -lf "$scan" -E sha256 | awk '{print $2}' | sort -u)"
+          echo "Server ED25519 fingerprint: $got"
+          if [ "$got" != "$FINGERPRINT" ]; then
+            echo "Refusing: host key fingerprint does not match HOSTINGER_SSH_FINGERPRINT"
+            exit 1
+          fi
+          install -m 644 "$scan" ~/.ssh/known_hosts
+          rm -f "$scan"
+
+      - name: Install deploy key
+        env:
+          KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+        run: |
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+      - name: Upload with rsync
+        run: |
+          set -euo pipefail
+          # The preview's own .htaccess (with X-Robots-Tag) IS uploaded here.
+          rsync -rltz --itemize-changes --human-readable --stats \
+            --chmod=D755,F644 --exclude=.well-known/ \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o HostKeyAlgorithms=ssh-ed25519 -o IdentitiesOnly=yes -o BatchMode=yes" \
+            out/ "$USER_NAME@$HOST:${REMOTE_PATH%/}/"
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f "$HOME/.ssh/deploy_key"

@@ -872,7 +872,7 @@ export function BlogContentRenderer({
         "/images/projects/project-6-3/17 – Compliance Failures.png"
       ],
       "nessus-agent-export": [
-        "/images/projects/project-6-3/18 – Exporting Scan Results.png"
+        "/images/projects/project-6-3/19 – Exporting Scan Results.png"
       ],
       // Tenable Nessus Agent Scanning - Linux (Project 6.4)
       "linux-agent-vm-deploy": [
@@ -921,7 +921,7 @@ export function BlogContentRenderer({
         "/images/projects/project-6-4/15 – Linux Compliance - Host Audits.png"
       ],
       "linux-agent-export": [
-        "/images/projects/project-6-4/16 – Exporting Scan Results.png"
+        "/images/projects/project-6-4/16 – Exporting Linux Scan Results.png"
       ],
       "goshen-glance": [
         "/images/blog/goshen-medical-breach/Incident at a glance.png"

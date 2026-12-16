@@ -1,4 +1,12 @@
 "use client"
+import { ArchivedContact } from "@/components/modes/soc-investigation"
+import { useSiteMode } from "@/components/modes/mode-context"
+
+import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
+import { StudioNotice } from "@/components/modes/studio"
+import { SherlockNotice } from "@/components/modes/sherlock"
+import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
 
 /**
  * ARCHIVED CONTACT PAGE
@@ -52,8 +60,15 @@ export default function ArchivedContactPage() {
     setSubmitted(true)
   }
 
+  const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockNotice title="Tip line"><p>The form is archived. Find Samson on LinkedIn or GitHub below.</p></SherlockNotice>
+  if (mode === "studio") return <StudioNotice title="Say hello."><p>The form is archived. Find Samson on LinkedIn or GitHub below.</p></StudioNotice>
+  if (mode === "soc-console") return <ArchivedContact/>
   return (
     <PageTransition>
+      <SocConsoleStrip queue="contact desk" title="Get in touch" status="open" className="pt-8" />
+      <TerminalPrompt path="~/contact" command="./say-hello.sh" output="opening message form below" className="pt-8" />
+      <ReaderHeading section="Correspondence" title="Write a note." dek="The message form is below." className="pt-8" />
       <div className="container mx-auto px-4 md:px-6 py-12">
         <motion.div
           className="flex flex-col items-center text-center space-y-4 mb-12"
@@ -294,4 +309,4 @@ export default function ArchivedContactPage() {
       </div>
     </PageTransition>
   )
-} 
+}

@@ -1,5 +1,13 @@
 "use client"
 
+import { useSiteMode } from "@/components/modes/mode-context"
+import { StudioArticle } from "@/components/modes/studio-story"
+import { SherlockArticle } from "@/components/modes/sherlock-report"
+import { TerminalDocument } from "@/components/modes/terminal-document"
+import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
+import { SocArticle } from "@/components/modes/soc-article"
+
 import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
@@ -17,6 +25,11 @@ interface ClientBlogPostProps {
 }
 
 export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
+  // Phase 6E: the report body and table of contents render once, in the layout of
+  // the active mode (both are built on the client, so the static HTML is unchanged).
+  const { mode } = useSiteMode()
+  const socActive = mode === "soc-console"
+
   if (!postData) {
     notFound()
   }
@@ -59,10 +72,21 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
     window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`, '_blank')
   }
 
+  if (mode==="reader") return <SherlockArticle post={postData} related={relatedPosts} share={{X:shareOnTwitter,LinkedIn:shareOnLinkedIn,Facebook:shareOnFacebook}}/>
+  if (mode==="studio") return <StudioArticle post={postData} related={relatedPosts} share={{X:shareOnTwitter,LinkedIn:shareOnLinkedIn,Facebook:shareOnFacebook}}/>
+  if (mode==="terminal") return (
+    <TerminalDocument title={postData.title} content={postData.content} image={postData.image}
+      slug={"blog-"+postData.slug} meta={[postData.date, postData.category, postData.readTime+" min read", "Samson Otori"]}/>
+  )
+
   return (
     <>
       
       <article className="min-h-screen bg-white dark:bg-slate-950">
+        <TerminalPrompt path="~/blog" command={`less ${postData.slug ?? "field-note"}.md`} output={`${postData.readTime} min read`} className="pt-4" />
+        <ReaderHeading section="Article" title="A quiet copy for careful reading." meta={`${postData.readTime} min read`} className="pt-4" />
+        <SocArticle post={postData} allPosts={allPosts} active={socActive} />
+        <div className="soc-hide">
         {/* Breadcrumbs Section */}
         <div className="px-4 py-4">
           <div className="max-w-7xl mx-auto px-6">
@@ -156,7 +180,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
             {/* Sidebar TOC (Desktop Only) */}
             <aside className="hidden xl:block xl:col-span-3">
               <div className="sticky top-24">
-                <TableOfContents content={postData.content} />
+                {!socActive && <TableOfContents content={postData.content} />}
               </div>
             </aside>
 
@@ -165,12 +189,12 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
               <div className="max-w-3xl mx-auto">
                 {/* Mobile TOC: the panel is fixed to the bottom of the screen, so this wrapper takes no space. */}
                 <div className="xl:hidden">
-                  <TableOfContents content={postData.content} />
+                  {!socActive && <TableOfContents content={postData.content} />}
                 </div>
 
                 {/* Blog Content */}
                 <div className="prose prose-lg dark:prose-invert max-w-none">
-                  <BlogContentRenderer content={postData.content} />
+                  {!socActive && <BlogContentRenderer content={postData.content} />}
                 </div>
 
                 {/* Tags */}
@@ -207,6 +231,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
             </div>
           </div>
         )}
+        </div>
       </article>
     </>
   )

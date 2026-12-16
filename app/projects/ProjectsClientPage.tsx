@@ -1,5 +1,12 @@
 "use client"
 
+import { SocCasebook, CASEBOOK_FILTERS } from "@/components/modes/soc-casebook"
+import { StudioProjects } from "@/components/modes/studio"
+import { SherlockProjects } from "@/components/modes/sherlock"
+import { useSiteMode } from "@/components/modes/mode-context"
+import { TerminalPrompt } from "@/components/modes/terminal-prompt"
+import { ReaderHeading } from "@/components/modes/reader-heading"
+
 import { useMemo, useState, useEffect, useRef } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -35,6 +42,7 @@ interface SeriesEntry {
 }
 
 export default function ProjectsClientPage({ initialProjects }: { initialProjects: Project[] }) {
+  const { mode } = useSiteMode()
   const [projects] = useState<Project[]>(initialProjects)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [lightboxImages, setLightboxImages] = useState<Array<{ src: string; alt: string }>>([])
@@ -155,7 +163,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
   }, [filteredEntries, currentPage])
 
   useEffect(() => {
-    if (typeof window === "undefined") return
+    if (typeof window === "undefined" || mode === "studio" || mode === "reader") return
 
     if (topRef.current) {
       topRef.current.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -172,8 +180,17 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
 
   const totalPages = Math.max(1, Math.ceil(filteredEntries.length / ITEMS_PER_PAGE))
 
+  if (mode === "reader") return <SherlockProjects filters={CASEBOOK_FILTERS} filterProjects={filterProjects}/>
+  if (mode === "studio") return <StudioProjects filters={CASEBOOK_FILTERS} filterProjects={filterProjects}/>
   return (
     <PageTransition>
+      {/* Phase 6B: SOC Console (and the default before a mode is set) shows the casebook; other modes keep the original page below. */}
+      <div className="soc-only soc-skin px-4 pt-6 md:px-6 md:pt-8">
+        <SocCasebook entries={seriesEntries} filterEntries={filterProjects} onOpenSeries={openSeriesModal} />
+      </div>
+      <div className="soc-hide">
+      <TerminalPrompt path="~/projects" command="ls -la casebook/" output="builds  labs  investigations" className="pt-8" />
+      <ReaderHeading section="Projects" title="The project archive, as plain documents." dek="Builds, labs and investigations, each written up in full." className="pt-8" />
       <div ref={topRef} className="px-4 pt-12">
         <div className="max-w-7xl mx-auto px-6">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Projects" }]} />
@@ -256,8 +273,10 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
             )
           })}
         </Tabs>
+      </div>
+      </div>
 
-        {/* Modals */}
+        {/* Modals (shared by every mode) */}
         <ProjectLightbox
           isOpen={isLightboxOpen}
           onClose={() => setIsLightboxOpen(false)}
@@ -272,7 +291,6 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
           series={selectedSeries}
           seriesName={selectedSeriesName}
         />
-      </div>
     </PageTransition>
   )
 }

@@ -2,12 +2,46 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
+import "./mode-shell.css"
+import "./soc-investigation.css"
+import "./studio.css"
+import "./sherlock.css"
 import "../styles/prism-tailwind.css"
 import { CyberHeader } from "@/components/cyber-header"
 import Footer from "@/components/footer"
+import { WorkspaceProvider } from "@/components/modes/soc-shell"
+import { SiteShell } from "@/components/modes/site-shell"
+import { modeBoot } from "@/components/modes/mode-settings"
+import { getWorkspaceIndex } from "@/lib/workspace-index"
 import { ThemeProvider } from "@/components/theme-provider"
+import { ModeProvider } from "@/components/modes/mode-context"
 
 const inter = Inter({ subsets: ["latin"] })
+
+// Preview builds (preview.117secops.com, built from redesign/modes by
+// .github/workflows/deploy-preview.yml) set NEXT_PUBLIC_SITE_ENV=preview so
+// every page tells search engines not to index or follow it. Production builds
+// leave the variable unset and keep the normal indexable robots settings.
+const isPreview = process.env.NEXT_PUBLIC_SITE_ENV === 'preview'
+
+const robots: Metadata['robots'] = isPreview
+  ? {
+      index: false,
+      follow: false,
+      nocache: true,
+      googleBot: { index: false, follow: false, noimageindex: true },
+    }
+  : {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    }
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.117secops.com'),
@@ -42,17 +76,7 @@ export const metadata: Metadata = {
     description: '117 SecOps security operations, projects and research.',
         images: ['/images/117-corporation.png'],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots,
   icons: {
     icon: [
       {
@@ -63,14 +87,17 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // Phase 6E: real content summary for the SOC Console workspace (quick jump, counts, status).
+  const workspaceIndex = await getWorkspaceIndex()
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: modeBoot }} />
         {/* Umami Analytics Script */}
         <script defer src="https://cloud.umami.is/script.js" data-website-id="1c0f224c-1fe0-4093-a4e2-c43cb8c84bfa"></script>
         {/* Structured Data - Organization */}
@@ -95,11 +122,13 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
-          <div className="flex min-h-screen flex-col">
-            <CyberHeader />
-            <main className="flex-1 pt-28">{children}</main>
-            <Footer />
-          </div>
+          <ModeProvider>
+            <WorkspaceProvider index={workspaceIndex}>
+              <SiteShell classicHeader={<CyberHeader />} classicFooter={<Footer />}>
+                <main className="site-main flex-1 pt-28">{children}</main>
+              </SiteShell>
+            </WorkspaceProvider>
+          </ModeProvider>
         </ThemeProvider>
       </body>
     </html>
