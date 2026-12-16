@@ -247,3 +247,6 @@ Hermes requested a hosted retest and preview-only fixes for confirmed defects. S
 
 ### 16 December 2026 | Full-width SOC and Studio preview
 Expanded the SOC dashboard with a compact fixed rail, fluid queue, sticky detail column and full-width activity metrics. Studio now has a responsive desk with two projects and one writeup, wide ribbons and a statistics band. Existing assets and mode keys retained. Isolated preview export passed (93 noindex HTML files), 93 command tests passed. Checked desktop and reduced-motion mobile homes at 1440/390, keyboard project navigation and persistence. Adjusted SOC content offset after desktop measurement. Next check the deployed layout and request visual review. Physical touch untested.
+
+### 16 December 2026 | Classic hero cleanup
+Removed the legacy Terminal button and modal from Classic, retaining Projects and Blog. Dedicated Terminal remains in the mode switcher. Hero syntax check and 93 command tests passed. Full-width preview 5590069 verified on both homes at 1440 and 390, including aligned SOC rail and sticky inspector on desktop. Next verify the combined preview.

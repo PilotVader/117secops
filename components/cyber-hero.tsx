@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge"
 import { ArrowDown, Terminal, Shield, Zap } from "lucide-react"
 import Link from "next/link"
 import { useSiteMode } from "./modes/mode-context"
-import { TerminalInterface } from "./terminal-interface"
 
 /**
  * Fixed pseudo-random value in [0, 1) for particle i. Deterministic, so the
@@ -19,10 +18,9 @@ function particle(i: number, salt: number) {
 }
 
 export function CyberHero() {
-  const { mode, setMode } = useSiteMode()
+  const { mode } = useSiteMode()
   const Heading = mode === "studio" || mode === "reader" ? "h2" : "h1"
   const [typedText, setTypedText] = useState("")
-  const [showTerminal, setShowTerminal] = useState(false)
   const [glitchActive, setGlitchActive] = useState(false)
   const [glitchText, setGlitchText] = useState("Check Out My Blog")
   const roles = ["Cybersecurity Analyst", "SOC Analyst", "Security Engineer"]
@@ -152,7 +150,6 @@ export function CyberHero() {
           </p>
 
           {/* Action buttons */}
-          {/* All three buttons share Explore My Work's natural width (13rem = 208px). */}
           <div className="flex flex-col sm:flex-row items-center gap-4 justify-center mb-16">
             <Link href="/projects" className="block w-52">
               <Button 
@@ -163,14 +160,6 @@ export function CyberHero() {
                 Explore My Work
               </Button>
             </Link>
-                         <Button 
-               size="lg"
-               onClick={() => mode === "classic" ? setShowTerminal(true) : setMode("terminal")}
-               className="w-52 cyber-border bg-transparent text-foreground hover:bg-red-600 hover:text-white"
-             >
-               <Shield className="w-5 h-5 mr-2" />
-               Terminal Mode
-             </Button>
             <Link href="/blog" className="block w-52">
               <Button 
                 size="lg"
@@ -199,11 +188,6 @@ export function CyberHero() {
           </div>
         </div>
       </section>
-
-      {/* Terminal Interface */}
-      {mode === "classic" && showTerminal && (
-        <TerminalInterface onClose={() => setShowTerminal(false)} />
-      )}
     </>
   )
 }
