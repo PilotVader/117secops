@@ -53,6 +53,15 @@ export function StudioHome() {
         <img className="ink-laptop" src="/images/modes/studio/laptop.svg" alt=""/>
         <b>Detection</b><b>Cloud security</b><b>Lab notes</b>
       </div>
+      <aside className="ink-index" aria-label="Studio picks">
+        <span className="ink-label">From the desk</span>
+        {[...projects, items.find(i=>i.kind==="intel")].map((item,index)=>item && (
+          <Link key={item.href} href={item.href}>
+            <small>0{index+1} / {item.kind==="intel" ? "Writeup" : "Project"} <ArrowUpRight size={16} aria-hidden="true"/></small>
+            <strong>{item.title}</strong>
+          </Link>
+        ))}
+      </aside>
     </section>
     <Ribbons/>
     <div className="ink-counts">{[[counts.cases,"Project groups"],[counts.files,"Project entries"],[counts.intel,"Writeups"],[counts.credentials,"Certificates"]].map(([n,label])=>

@@ -244,3 +244,6 @@ After that come the rest of the plan's Phase 5 polish (Lighthouse, accessibility
 
 ### 16 December 2026 | Preview cache correction
 Hermes requested a hosted retest and preview-only fixes for confirmed defects. Seven of eight plain routes still returned older layout bundles after forced reload. The inherited two-day public cache lifetime applied to HTML and Next route data. The preview export now opts HTML, TXT and JSON out of storage while preserving assets and crawler protection. Tested repeated generation, noindex and refusal outside preview. Existing edge copies may still require a preview-only purge. Pending hosted route and interaction retest. Final approval remains open.
+
+### 16 December 2026 | Full-width SOC and Studio preview
+Expanded the SOC dashboard with a compact fixed rail, fluid queue, sticky detail column and full-width activity metrics. Studio now has a responsive desk with two projects and one writeup, wide ribbons and a statistics band. Existing assets and mode keys retained. Isolated preview export passed (93 noindex HTML files), 93 command tests passed. Checked desktop and reduced-motion mobile homes at 1440/390, keyboard project navigation and persistence. Adjusted SOC content offset after desktop measurement. Next check the deployed layout and request visual review. Physical touch untested.
