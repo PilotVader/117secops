@@ -124,25 +124,3 @@
 }
 @keyframes ink-drift {50% {translate:0 -7px}}
 @keyframes ink-scroll {to {transform:translateX(-100%)}}
-
-/* Only StudioHome renders this hero. Keep the original reading widths elsewhere. */
-[data-shell="studio"]:has(.ink > .ink-hero) {
-  & :is(.edition-bar,.edition-foot>div,.ink) {max-width:none;padding-inline:clamp(1rem,2vw,2.5rem)}
-  & .ink-index {display:grid;gap:.6rem;background:var(--violet);color:white;padding:1.25rem;border-radius:1.6rem;min-width:0}
-  & .ink-index a {display:grid;gap:.45rem;align-content:center;min-height:48px;padding:.75rem 0;border-top:1px solid #ffffff70;color:inherit;line-height:1.22}
-  & .ink-index small {display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.1em;color:var(--lilac)}
-  & .ink-index a:is(:hover,:focus-visible) strong {color:var(--highlight);text-decoration:underline}
-  & .ink-counts {background:var(--trim);padding:1.25rem;border-radius:1.5rem}
-  @media(min-width:761px) {
-    & .ink-index {grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-    & .ink-index>span {grid-column:1/-1}
-    & .ink-ribbons {margin-inline:calc(-1 * clamp(1rem,2vw,2.5rem));border-radius:0}
-  }
-  @media(min-width:1200px) {
-    & .ink-hero {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(16rem,.66fr);padding:2.4vw;gap:2vw}
-    & .ink-hero h1 {font-size:clamp(5rem,7vw,9rem)}
-    & .ink-stage {width:100%;max-width:36rem;justify-self:center}
-    & .ink-index {grid-column:auto;grid-template-columns:minmax(0,1fr);gap:.5rem;box-shadow:6px 6px var(--ink)}
-    & .ink-index strong {font-size:clamp(1rem,1.15vw,1.35rem)}
-  }
-}

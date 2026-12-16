@@ -253,3 +253,6 @@ Removed the legacy Terminal button and modal from Classic, retaining Projects an
 
 ### 16 December 2026 | Studio reading widths
 Samson requested the original centered project and blog layout. Scoped the entire wide addition to the Studio home hero. Verified the earlier Studio stylesheet remains intact. Next check the hosted Linux monitoring project and blog article at desktop and mobile widths. Other modes unchanged.
+
+### 16 December 2026 | Restore both centered layouts
+Samson clarified that only the Classic cleanup should remain from this round. Restored SOC Console and Studio including Home to 31c0e92. Checked the three restored files against that baseline. Classic retains both links and the dedicated Terminal is unchanged. Next verify the combined preview at desktop and mobile widths.

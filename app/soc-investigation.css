@@ -82,24 +82,3 @@ html.light[data-mode="soc-console"] [data-shell="soc-console"] :is(.soc-home,.so
   }
 }
 body:has(.x-sheet[open]) {overflow:hidden}
-
-/* One rail offset for the fixed controls and every workspace route. */
-@media(min-width:1024px) {
-  html[data-mode="soc-console"] [data-shell="soc-console"] {
-    --rail-width:13rem;
-    & .sws-rail {width:var(--rail-width);padding:.85rem .55rem;gap:1rem}
-    & :is(.sws-top-bar,.pcase-progress) {left:var(--rail-width)}
-    /* Override the higher-specificity pre-hydration fallback in globals.css. */
-    & .site-main {padding-left:var(--rail-width) !important}
-    & :is(.sth,.sab,.scb,.x-desk) {max-width:none;padding-inline:1rem}
-    & .sth {padding-top:.65rem}
-    & .sth-work {grid-template-columns:minmax(0,1fr) clamp(20rem,29vw,32rem);gap:.8rem}
-    & .sth-inspector {top:4.25rem;max-height:calc(100dvh - 5rem);scrollbar-gutter:stable}
-    & .sth-activity .sth-panel-head {align-items:center}
-    & .sth-kpis {flex:1;max-width:60%;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
-    & .sth-kpis div {padding-left:.75rem;border-left:2px solid var(--soc-line-strong)}
-    & .sth-kpis dd {font-size:1.15rem}
-    & .sth :is(.sth-row,.sth-inspector,.sth-queue) {min-width:0;overflow-wrap:anywhere}
-    & :is(.x-desk,.sth-inspector,.x-head) p {max-width:72ch}
-  }
-}
