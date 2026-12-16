@@ -14,7 +14,7 @@ import { PostNavigator, type NavigatorItem } from "@/components/navigation/PostN
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { SocCaseAside, SocCaseHead, SocCaseProgress, SocCaseReportHead, SocCaseTail } from "@/components/modes/soc-case-file"
 import type { CaseFileInfo } from "@/components/modes/case-utils"
-import { StudioBanner } from "@/components/modes/studio-banner"
+import { StudioProject } from "@/components/modes/studio-story"
 import { useSiteMode } from "@/components/modes/mode-context"
 import { TerminalDocument } from "@/components/modes/terminal-document"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
@@ -99,6 +99,7 @@ export default function ProjectClientPage({
     notFound()
   }
 
+  if (mode==="studio") return <StudioProject project={project} info={caseInfo} previous={previousProject} next={nextProject} related={relatedProjects} oldest={oldestProjects} newest={newestProjects}/>
   if (mode==="terminal") return (
     <TerminalDocument title={project.title} content={project.content} image={project.image}
       slug={"project-"+project.slug} meta={[project.date || "", project.category || "project", "Samson Otori"]}>
@@ -134,7 +135,6 @@ export default function ProjectClientPage({
     <PageTransition>
       {/* Phase 6C: SOC Console (also the default before a mode is set) shows the case file;
           other modes keep the original parts (.soc-hide). The write-up and gallery are shared. */}
-      <StudioBanner eyebrow="project" title="Project spotlight" note={project.category === "red" ? "Red team" : project.category === "blue" ? "Blue team" : project.category} chip="Case study" className="pt-8" />
       <TerminalPrompt path="~/projects" command={`cat ${project.slug}/README.md`} output={project.category === "red" ? "team: red" : project.category === "blue" ? "team: blue" : `type: ${project.category ?? "project"}`} className="pt-8" />
       <ReaderHeading section="Project notes" title="Case study" meta={project.category === "red" ? "Red team" : project.category === "blue" ? "Blue team" : project.category} className="pt-8" />
       <div className="soc-hide px-4 pt-8">

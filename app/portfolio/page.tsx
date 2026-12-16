@@ -3,7 +3,7 @@ import { Credentials, Desk } from "@/components/modes/soc-investigation"
 import { useSiteMode } from "@/components/modes/mode-context"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
-import { StudioBanner } from "@/components/modes/studio-banner"
+import { StudioCredentials, StudioNotice } from "@/components/modes/studio"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -25,12 +25,13 @@ export function CertificationsPage() {
 
   const sortedCertifications = useMemo(() => sortCertifications(certifications), [])
 
-  if (useSiteMode().mode === "soc-console") return <Credentials/>
+  const { mode } = useSiteMode()
+  if (mode === "studio") return <StudioCredentials/>
+  if (mode === "soc-console") return <Credentials/>
   return (
     <PageTransition>
       <Background3D />
       <SocConsoleStrip queue="credentials" title="Certifications" status="verified" className="relative pt-8" />
-      <StudioBanner eyebrow="credentials" title="Certifications and the learning path" chip="Certifications" className="relative pt-8" />
       <TerminalPrompt path="~/certs" command="ls certifications/" output="credentials  learning-path" className="relative pt-8" />
       <ReaderHeading section="Credentials" title="Certifications and the learning path behind them." className="relative pt-8" />
       <div className="px-4 pt-8">
@@ -299,6 +300,8 @@ export default function PortfolioRedirect() {
   useEffect(() => {
     window.location.replace("/certifications/")
   }, [])
-  if (useSiteMode().mode === "soc-console") return <Desk title="Record moved"><a href="/certifications/">Open credentials</a></Desk>
+  const { mode } = useSiteMode()
+  if (mode === "studio") return <StudioNotice title="Page moved"><a className="ink-part" href="/certifications/">Open certificates</a></StudioNotice>
+  if (mode === "soc-console") return <Desk title="Record moved"><a href="/certifications/">Open credentials</a></Desk>
   return <p className="p-8 text-center">This page has moved to <a className="underline" href="/certifications/">Certifications</a>.</p>
 }

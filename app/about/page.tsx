@@ -1,7 +1,8 @@
 "use client"
 
 import { SocAbout } from "@/components/modes/soc-about"
-import { StudioBanner } from "@/components/modes/studio-banner"
+import { StudioProfile } from "@/components/modes/studio"
+import { useSiteMode } from "@/components/modes/mode-context"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -33,6 +34,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { profile, educationLine, contactUrl } from "@/lib/profile"
 
 export default function AboutPage() {
+  if (useSiteMode().mode === "studio") return <StudioProfile/>
   return (
     <PageTransition>
       {/* Phase 6E: SOC Console shows the analyst profile; every other mode keeps the original page. */}
@@ -40,7 +42,6 @@ export default function AboutPage() {
         <SocAbout />
       </div>
       <div className="soc-hide flex flex-col min-h-screen pt-20 overflow-x-hidden">
-        <StudioBanner eyebrow="about" title="The person behind 117 SecOps" chip="About" />
         <TerminalPrompt path="~" command="whoami" output="cybersecurity professional / builder / learner" />
         <ReaderHeading section="About" title="Who writes this, and why." dek="A cybersecurity professional, builder and learner." />
         <div className="px-4 pt-4 mb-2">

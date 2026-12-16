@@ -9,6 +9,16 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
+**16 December 2026 | Studio preview review pending.** Samson accepted SOC Console b918821 as the current preview foundation via Hermes. Studio only, no checkpoint tag or release to production. The earlier SOC review note is superseded.
+
+- Replaced Studio's mock counts, status and legacy sections with an illustrated split home, real project and publication totals, crossed ribbons and pause control. The original mode shell, mobile drawer, pointer ring, 220 ms wipe and reduced motion fallback remain. Presenting Seven sits behind a laptop, waving Seven closes the contact band.
+- The archive keeps team filters, all groups, series parts and links. Sheets expose methods and outcomes from explicit fields or available headings and conclusions only. Full project stories preserve the renderer, galleries, captions and neighbouring work. Grouped writeups retain article content, contents navigation, sharing and author. Studio About features the existing portrait, recent work, grouped skills, career, education and certificates. Credentials, archived contact, redirects and missing routes use Studio layouts.
+- New original SVGs under public/images/modes/studio/ are laptop.svg, topic-stickers.svg, ribbon-ends.svg and contact-edge.svg. Existing Seven files, samson.PNG, certificates, blog and project media reused. No paid assets or copied reference artwork.
+- Open item: standalone type check still reports 22 existing errors, including a possibly undefined category in the legacy project badge renderer. The preview build skips those checks. Await Samson's Studio review before Sherlock.
+- Final local build: 93 HTML files with noindex, 93 Terminal tests passed. 88 Studio views across 11 routes, 1440/390, both themes and motion settings. Checked drawers, keyboard, emulated touch, grouped filters, all 62 project destinations, 18 writeups, disclosure panels, captions, gaze, review screenshots, mode persistence and isolation. Physical touch and browser zoom untested.
+
+### Previous stage
+
 **16 December 2026 | SOC Console investigation workspace, preview review pending.** Samson approved the shared shell (9db39a5) as the foundation via Hermes. The SOC pass retains the navigation rail, Quick jump, contact links, pointer and existing case/report renderers. No other mode redesign, new character art or deployment outside preview.
 
 - Overview now opens on published investigations with month chart and table, search, scopes, per-tab review marks, empty-state reset, phone filter and inspector dialogs. Counts refer to publications, never live detections. Only the two explicitly rated CVE reports carry source-specific severity. Maintain the slug mapping in soc-investigation.tsx if those articles change.

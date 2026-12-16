@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowUpRight, Fingerprint, Menu, Sparkles, X } from "lucide-react"
 import { motion, useMotionValue, useReducedMotion } from "framer-motion"
+import { Seven } from "./seven-rig"
 import { ModeToggle } from "@/components/mode-toggle"
 import { navItems, profile } from "@/lib/profile"
 import { useSiteMode } from "./mode-context"
@@ -73,6 +74,7 @@ function EditionFooter({ files }: { files: boolean }) {
       <div><small>{files ? "117 SECOPS / CORRESPONDENCE" : "117 SecOps Studio"}</small>
         <p>{files ? "Contact the investigator" : "Let’s talk security."}</p>
       </div>
+      {!files && <span className="ink-wave"><Seven pose="waving" label="Seven waving goodbye" height={124} mobileHeight={98}/></span>}
       <Channels/>
     </div>
   </footer>

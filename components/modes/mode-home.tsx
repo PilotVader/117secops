@@ -1,44 +1,21 @@
 "use client"
 
 import Link from "next/link"
-import { Activity, ArrowUpRight, BookOpen, FileText, ShieldCheck, TerminalSquare } from "lucide-react"
 import { useSiteMode } from "./mode-context"
-import { Seven } from "./seven-rig"
+import { StudioHome } from "./studio"
 import { SocHome, type SocHomeData } from "./soc-home"
 
 
-const cards = [
-  { label: "Projects", value: "61", note: "documented builds", icon: ShieldCheck },
-  { label: "Research", value: "18", note: "published field notes", icon: FileText },
-  { label: "Status", value: "ONLINE", note: "lab systems nominal", icon: Activity },
-]
+export function LegacyHome({children}:{children:React.ReactNode}) {
+  return useSiteMode().mode==="studio" ? null : <div className="home-legacy">{children}</div>
+}
 
-/**
- * `soc` carries the real home data (featured projects and posts, counts) for the
- * Phase 6A SOC Console home. Other modes do not use it yet.
- */
 export function ModeHomeMockup({ soc }: { soc?: SocHomeData }) {
   const { mode } = useSiteMode()
 
   if (mode === "classic") return null
 
-  if (mode === "studio") {
-    return (
-      <div className="mode-home mode-studio mx-auto max-w-7xl px-5 pb-20 pt-10 md:px-8 md:pt-16">
-        <section className="studio-hero grid items-end gap-6 rounded-[2rem] p-7 md:grid-cols-[1fr_auto] md:p-14">
-          <div>
-          <p className="text-sm font-bold uppercase tracking-[0.24em]">117 SecOps / Studio</p>
-          <h1 className="mt-5 max-w-4xl text-5xl font-black tracking-tight md:text-8xl">Security work, explained like a human.</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 md:text-xl">A practical portfolio of labs, investigations and lessons from building a defensive security practice.</p>
-          <div className="mt-9 flex flex-wrap gap-3"><Link className="studio-button" href="/projects">Explore projects <ArrowUpRight size={16} /></Link><Link className="studio-quiet" href="/blog">Read the field notes</Link></div>
-          </div>
-          <Seven pose="waving" label="Seven waving hello" height={360} mobileHeight={220} priority />
-        </section>
-        <section className="mt-8 grid gap-5 md:grid-cols-3">{cards.map(({ label, value, note, icon: Icon }) => <article key={label} className="studio-card"><Icon size={22} /><p className="mt-8 text-sm font-semibold uppercase tracking-widest">{label}</p><p className="mt-2 text-4xl font-black">{value}</p><p className="mt-2 opacity-70">{note}</p></article>)}</section>
-      </div>
-    )
-  }
-
+  if (mode === "studio") return <StudioHome/>
   if (mode === "terminal") return null
 
   if (mode === "reader") {

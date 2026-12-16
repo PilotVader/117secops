@@ -2,7 +2,7 @@
 import { MissingRoute } from "@/components/modes/soc-investigation"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
-import { StudioBanner } from "@/components/modes/studio-banner"
+import { StudioNotice } from "@/components/modes/studio"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -15,13 +15,13 @@ import { Seven } from "@/components/modes/seven-rig"
 
 export default function NotFound() {
   const { mode } = useSiteMode()
+  if (mode === "studio") return <StudioNotice title="404 / Off the page."><p>We could not find this page. Try the project collection or head home.</p></StudioNotice>
   if (mode === "soc-console") return <MissingRoute/>
   // Seven appears in the animated modes only; Classic keeps the original page and Reader stays text-only.
   const showSeven = mode !== "classic" && mode !== "reader"
   return (
     <PageTransition>
       <SocConsoleStrip queue="triage" title="404 / route not found" status="unresolved" className="pt-8" />
-      <StudioBanner eyebrow="lost" title="This page wandered off" chip="404" className="pt-8" />
       <TerminalPrompt path="~" command="cd requested-page" output="bash: cd: requested-page: No such file or directory" error className="pt-8" />
       <ReaderHeading section="Not found" title="This page is not in the archive." dek="Check the address, or go back to the home page." className="pt-8" />
       <div className="container flex flex-col items-center justify-center min-h-[70vh] px-4 md:px-6 py-12 text-center">

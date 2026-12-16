@@ -1,7 +1,7 @@
 "use client"
 
 import { useSiteMode } from "@/components/modes/mode-context"
-import { StudioBanner } from "@/components/modes/studio-banner"
+import { StudioArticle } from "@/components/modes/studio-story"
 import { TerminalDocument } from "@/components/modes/terminal-document"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
@@ -71,6 +71,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
     window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`, '_blank')
   }
 
+  if (mode==="studio") return <StudioArticle post={postData} related={relatedPosts} share={{X:shareOnTwitter,LinkedIn:shareOnLinkedIn,Facebook:shareOnFacebook}}/>
   if (mode==="terminal") return (
     <TerminalDocument title={postData.title} content={postData.content} image={postData.image}
       slug={"blog-"+postData.slug} meta={[postData.date, postData.category, postData.readTime+" min read", "Samson Otori"]}/>
@@ -80,7 +81,6 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
     <>
       
       <article className="min-h-screen bg-white dark:bg-slate-950">
-        <StudioBanner eyebrow="field note" title="A story from the lab notebook" chip={`${postData.readTime} min read`} className="pt-4" />
         <TerminalPrompt path="~/blog" command={`less ${postData.slug ?? "field-note"}.md`} output={`${postData.readTime} min read`} className="pt-4" />
         <ReaderHeading section="Article" title="A quiet copy for careful reading." meta={`${postData.readTime} min read`} className="pt-4" />
         <SocArticle post={postData} allPosts={allPosts} active={socActive} />

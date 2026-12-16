@@ -3,7 +3,7 @@ import { ArchivedContact } from "@/components/modes/soc-investigation"
 import { useSiteMode } from "@/components/modes/mode-context"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
-import { StudioBanner } from "@/components/modes/studio-banner"
+import { StudioNotice } from "@/components/modes/studio"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -59,11 +59,12 @@ export default function ArchivedContactPage() {
     setSubmitted(true)
   }
 
-  if (useSiteMode().mode === "soc-console") return <ArchivedContact/>
+  const { mode } = useSiteMode()
+  if (mode === "studio") return <StudioNotice title="Say hello."><p>The form is archived. Find Samson on LinkedIn or GitHub below.</p></StudioNotice>
+  if (mode === "soc-console") return <ArchivedContact/>
   return (
     <PageTransition>
       <SocConsoleStrip queue="contact desk" title="Get in touch" status="open" className="pt-8" />
-      <StudioBanner eyebrow="say hello" title="Let us talk security" chip="Contact" className="pt-8" />
       <TerminalPrompt path="~/contact" command="./say-hello.sh" output="opening message form below" className="pt-8" />
       <ReaderHeading section="Correspondence" title="Write a note." dek="The message form is below." className="pt-8" />
       <div className="container mx-auto px-4 md:px-6 py-12">
@@ -306,4 +307,4 @@ export default function ArchivedContactPage() {
       </div>
     </PageTransition>
   )
-} 
+}

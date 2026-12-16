@@ -1,7 +1,8 @@
 "use client"
 
-import { SocCasebook } from "@/components/modes/soc-casebook"
-import { StudioBanner } from "@/components/modes/studio-banner"
+import { SocCasebook, CASEBOOK_FILTERS } from "@/components/modes/soc-casebook"
+import { StudioProjects } from "@/components/modes/studio"
+import { useSiteMode } from "@/components/modes/mode-context"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -40,6 +41,7 @@ interface SeriesEntry {
 }
 
 export default function ProjectsClientPage({ initialProjects }: { initialProjects: Project[] }) {
+  const { mode } = useSiteMode()
   const [projects] = useState<Project[]>(initialProjects)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [lightboxImages, setLightboxImages] = useState<Array<{ src: string; alt: string }>>([])
@@ -160,7 +162,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
   }, [filteredEntries, currentPage])
 
   useEffect(() => {
-    if (typeof window === "undefined") return
+    if (typeof window === "undefined" || mode === "studio") return
 
     if (topRef.current) {
       topRef.current.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -177,6 +179,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
 
   const totalPages = Math.max(1, Math.ceil(filteredEntries.length / ITEMS_PER_PAGE))
 
+  if (mode === "studio") return <StudioProjects filters={CASEBOOK_FILTERS} filterProjects={filterProjects}/>
   return (
     <PageTransition>
       {/* Phase 6B: SOC Console (and the default before a mode is set) shows the casebook; other modes keep the original page below. */}
@@ -184,7 +187,6 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
         <SocCasebook entries={seriesEntries} filterEntries={filterProjects} onOpenSeries={openSeriesModal} />
       </div>
       <div className="soc-hide">
-      <StudioBanner eyebrow="portfolio" title="Things I have built, broken and secured" chip="Projects" className="pt-8" />
       <TerminalPrompt path="~/projects" command="ls -la casebook/" output="builds  labs  investigations" className="pt-8" />
       <ReaderHeading section="Projects" title="The project archive, as plain documents." dek="Builds, labs and investigations, each written up in full." className="pt-8" />
       <div ref={topRef} className="px-4 pt-12">

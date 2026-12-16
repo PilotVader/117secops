@@ -4,7 +4,7 @@ import { CyberFeaturedBlogPosts } from "@/components/cyber-featured-blog-posts"
 import { getSortedProjectsData } from "@/lib/project"
 import { getAllBlogPosts } from "@/lib/blog"
 import type { Metadata } from "next"
-import { ModeHomeMockup } from "@/components/modes/mode-home"
+import { ModeHomeMockup, LegacyHome } from "@/components/modes/mode-home"
 
 export const metadata: Metadata = {
   title: 'Home',
@@ -43,11 +43,11 @@ export default async function Home() {
         <ModeHomeMockup soc={soc} />
         {/* The original home sections. Hidden in SOC Console, whose full home (Phase 6A) already
             carries this content; other modes keep them unchanged. See `.home-legacy` in globals.css. */}
-        <div className="home-legacy">
+        <LegacyHome>
           <CyberHero />
           <CyberFeaturedProjects projects={featuredProjects} />
           <CyberFeaturedBlogPosts blogPosts={featuredBlogPosts} />
-        </div>
+        </LegacyHome>
       </div>
     </div>
   )
