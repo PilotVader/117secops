@@ -250,3 +250,6 @@ Expanded the SOC dashboard with a compact fixed rail, fluid queue, sticky detail
 
 ### 16 December 2026 | Classic hero cleanup
 Removed the legacy Terminal button and modal from Classic, retaining Projects and Blog. Dedicated Terminal remains in the mode switcher. Hero syntax check and 93 command tests passed. Full-width preview 5590069 verified on both homes at 1440 and 390, including aligned SOC rail and sticky inspector on desktop. Next verify the combined preview.
+
+### 16 December 2026 | Studio reading widths
+Samson requested the original centered project and blog layout. Scoped the entire wide addition to the Studio home hero. Verified the earlier Studio stylesheet remains intact. Next check the hosted Linux monitoring project and blog article at desktop and mobile widths. Other modes unchanged.

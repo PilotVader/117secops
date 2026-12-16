@@ -125,7 +125,8 @@
 @keyframes ink-drift {50% {translate:0 -7px}}
 @keyframes ink-scroll {to {transform:translateX(-100%)}}
 
-[data-shell="studio"] {
+/* Only StudioHome renders this hero. Keep the original reading widths elsewhere. */
+[data-shell="studio"]:has(.ink > .ink-hero) {
   & :is(.edition-bar,.edition-foot>div,.ink) {max-width:none;padding-inline:clamp(1rem,2vw,2.5rem)}
   & .ink-index {display:grid;gap:.6rem;background:var(--violet);color:white;padding:1.25rem;border-radius:1.6rem;min-width:0}
   & .ink-index a {display:grid;gap:.45rem;align-content:center;min-height:48px;padding:.75rem 0;border-top:1px solid #ffffff70;color:inherit;line-height:1.22}
