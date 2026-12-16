@@ -1,7 +1,7 @@
 # SITE.md — 117secops.com
 
 Handover file for the Website Agent. Read this before every job on this site.
-Last updated: 12 December 2026 (Stage 6a: Terminal Mode rebuild, shared profile data, draft handling).
+Last updated 16 December 2026 for the five-mode release.
 
 ## 1. What this site is
 
@@ -30,13 +30,24 @@ Source: his LinkedIn, December 2026.
 
 ## 3. How the code is laid out
 
+### Five modes
+
+Fresh visits and reloads start in Classic, ignoring earlier saved preferences. A valid mode query overrides this. The switcher updates the URL, and client-side navigation keeps the active shell. See `components/modes/mode-settings.ts`, `mode-context.tsx` and `site-shell.tsx`.
+
+- Classic uses `components/cyber-hero.tsx` and the original page sections. The hero links to Projects and Blog.
+- Under `components/modes/`, SOC Console uses `soc-*.tsx`, Studio uses `studio*.tsx`, and Sherlock Investigator uses `sherlock*.tsx`. Their query values are `soc-console`, `studio` and `reader`.
+- Terminal uses `?mode=terminal` and the dedicated desktop. Seven uses `seven-rig.tsx`.
+- Add posts and projects once through the content sources below. Rebuild the generated indexes with `npm run build` and check the new route in all five modes.
+- Production leaves NEXT_PUBLIC_SITE_ENV unset. Only the redesign branch preview workflow sets it to preview and applies crawler blocking.
+
+
 Next.js 15 (App Router), TypeScript, Tailwind, Framer Motion, Radix UI. `output: 'export'`, `trailingSlash: true`, images unoptimised.
 
 | What | Where |
 |---|---|
 | Pages | `app/` (`about`, `blog`, `blog/[slug]`, `projects`, `projects/[slug]`, `portfolio`, `builds`, `builds/[slug]`, `firewall`, home = `app/page.tsx` + `app/HomeClientPage.tsx`) |
 | Header / navigation (desktop + mobile menu) | `components/cyber-header.tsx` |
-| Terminal Mode | `components/terminal-interface.tsx` (screen) + `lib/terminal/engine.ts` (commands); reads `public/data/terminal-index.json` |
+| Terminal Mode | `components/modes/terminal-shell.tsx` (screen) + `lib/terminal/engine.ts` (commands); reads `public/data/terminal-index.json` |
 | Project write-ups | `content/projects/*.md` (62 files) |
 | Blog posts | `content/blog/*.md` **and** `public/data/blog-posts.json` (see warning below) |
 | Builds | `content/builds/*.md` (only `rialwrites.md`) |
@@ -52,8 +63,8 @@ Next.js 15 (App Router), TypeScript, Tailwind, Framer Motion, Radix UI. `output:
 2. **All data generators run automatically.** `package.json` `prebuild` runs the project, blog and builds generators, then `generate-terminal-index.js`, before every build. `predev` runs the same generators with `--include-drafts` for local preview.
 3. **Nothing in Terminal Mode is hard-coded (keep it that way).** The terminal reads only `public/data/terminal-index.json` (a small index, about 70 KB; it never loads the full `projects.json` or `profile.json`). Folders mirror the menu (`navigation.json`); project folders mirror the Projects page tabs and blog folders mirror the blog categories, with names taken from the data. A new post or project appears in `ls`, `find`, `open` and tab completion on the next build with no terminal code change. `npm run test:terminal` checks the terminal against the pages' data.
    - **Adding a new section** (for example Videos): add its data to `scripts/generate-terminal-index.js` (the index already has an empty `videos` list that turns on a `videos/` folder when filled) and add the page to `navigation.json`. Don't add lists to the terminal component.
-   - **Terminal identity is anonymous:** the prompt is always `user@117secops:<folder>$` and the terminal shows no personal name, photo or ID card. The left panel (desktop) and the `tree` button (phone) show a folder tree built from the same index; it follows `cd` and every click runs a terminal command. The `about`, `experience` and similar commands still print the About page content.
-   - **Profile facts** (jobs, education, certifications, contact links) are edited once in `content/site/profile.json`; the About page, the Certifications page and the header read it. Terminal Mode is anonymous: `about`, `experience`, `education` and `contact` print short summaries that point to the About page, never the name, handle, employers, schools, dates or profile links (`npm run test:terminal` scans every command for them).
+   - **Terminal desktop** uses the samson@kali prompt. Its file browser and child document windows share the same content routes.
+   - **Profile facts** (jobs, education, certifications, contact links) are edited once in `content/site/profile.json`; the About page, the Certifications page and the header read it. The command engine summaries omit personal details even though the desktop identifies Samson. The commands `about`, `experience`, `education` and `contact` print short summaries that point to the About page, never the name, handle, employers, schools, dates or profile links (`npm run test:terminal` scans every command for them).
 4. **Drafts:** a project, build or post with `draft: true` in its front matter shows up locally (`npm run dev` / `predev`, marked `[draft]` in the terminal) but is left out of the production build: pages, JSON and terminal index. Note: `predev` writes drafts into the tracked `public/data/*.json`; `prebuild` rewrites them without drafts, so don't commit data files straight after a dev run with drafts present; run `npm run prebuild` first.
 5. **Build checks are switched off.** `next.config.mjs` ignores TypeScript and ESLint errors during build. A build passing does not prove the code is fine — open the built pages and check them.
 
@@ -98,7 +109,7 @@ Coding items go to the **Dev agent** as clearly written tasks. The Website agent
 
 **New features**
 14. **Videos section:** show the latest 117 SecOps YouTube videos on the home page (and a Videos page), pulled automatically from the channel's RSS feed at build time. Show them as thumbnails that play on the site when clicked. Use the cartoon host there. [Dev]
-15. **Terminal Mode rebuild:** reads the generated JSON, so `ls`/`cd projects`, `blog`, `certs` always list everything. **Built locally (Stage 6a, branch `stage-6a-terminal`), waiting for Samson's review.** [Dev]
+15. **Terminal Mode rebuild:** reads the generated JSON, so `ls`/`cd projects`, `blog`, `certs` always list everything. **Approved for the five-mode release.** [Dev]
 16. **Automatic deployment** to Hostinger (section 5). **DONE**: GitHub Actions builds and deploys `out/` over SSH on pushes to `main`. [Dev + Samson]
 17. **Redesign:** better colours and layout. Show Samson a mockup before building it. [Dev]
 

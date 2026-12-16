@@ -1,5 +1,5 @@
-/* The static export starts in SOC. Hide that tree only while hydrating a different view. */
-html[data-mode]:not([data-mode="soc-console"]) [data-shell="soc-console"] { visibility:hidden }
+/* The static export starts in Classic. Hide that tree only while hydrating a different view. */
+html[data-mode]:not([data-mode="classic"]) [data-shell="classic"] { visibility:hidden }
 html[data-mode="terminal"] body { background-color:#030c17 }
 html[data-mode="studio"] { --paper:#fff9ee; --type:#211631; --accent:#6826be; --trim:#e9dbff; --highlight:#ffe984 }
 html[data-mode="reader"] { --paper:#faefd5; --type:#30241b; --accent:#8b2635; --trim:#dccaa5; --highlight:#f3ca58 }

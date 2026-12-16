@@ -2,7 +2,7 @@
 
 import { MotionConfig } from "framer-motion"
 import { createContext, useContext, useLayoutEffect, useRef, useState } from "react"
-import { DEFAULT_MODE, MODE_KEY, MODES, type SiteMode } from "./mode-settings"
+import { DEFAULT_MODE, MODES, type SiteMode } from "./mode-settings"
 
 export { MODES, type SiteMode }
 
@@ -28,10 +28,7 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
     setModeState(isSiteMode(initial) ? initial : DEFAULT_MODE)
     function restore() {
       const query = new URLSearchParams(location.search).get("mode")
-      let saved = null
-      try { saved = localStorage.getItem(MODE_KEY) } catch {}
-      if (isSiteMode(query)) setModeState(query)
-      else if (isSiteMode(saved)) setModeState(saved)
+      setModeState(isSiteMode(query) ? query : DEFAULT_MODE)
     }
     window.addEventListener("popstate", restore)
     return () => window.removeEventListener("popstate", restore)
@@ -49,7 +46,6 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
 
   const setMode = (next: SiteMode, destination?: string) => {
     if (mode === next) return
-    try { localStorage.setItem(MODE_KEY, next) } catch {}
     const url = new URL(location.href)
     url.searchParams.set("mode", next)
     // A virtual Terminal folder may differ from the last document in the address bar.

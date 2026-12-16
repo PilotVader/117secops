@@ -256,3 +256,6 @@ Samson requested the original centered project and blog layout. Scoped the entir
 
 ### 16 December 2026 | Restore both centered layouts
 Samson clarified that only the Classic cleanup should remain from this round. Restored SOC Console and Studio including Home to 31c0e92. Checked the three restored files against that baseline. Classic retains both links and the dedicated Terminal is unchanged. Next verify the combined preview at desktop and mobile widths.
+
+### 16 December 2026 | Phase 6 release candidate
+Samson approved production release of 3f8191b with Classic as the default for new and returning visitors. Full loads ignore the legacy preference. Explicit mode URLs and interactive selection remain available. Updated SITE.md. All 42 boot combinations and 93 command tests passed. Rollback v1-before-modes resolves to 9b203229e275a0e15ebf4a2ce8d80dd568e0d0cb, the last successful main deployment. Require indexable production export, candidate review checks, PR merge, production workflow and hosted verification. Preview noindex stays isolated to its workflow.
