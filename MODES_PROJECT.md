@@ -9,6 +9,16 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
+**16 December 2026 | Terminal desktop awaiting review.** Samson reviewed progress through Studio 1fd7e02 and approved continuing to Terminal via Hermes. Preview only, no new art, tags or production work.
+
+- Shifted Projects and Blog into the parent shell. Numbered tabs, launcher, commands and directory links share a working path. The listing shows real groups, dates, tags, summaries and a filter. Neofetch separates 62 files, 28 project groups and 18 writeups.
+- About and certificates use the public profile in terminal documents. This removes the inherited particle field from reduced-motion certificates. Reused all 14 local Terminal SVGs, Seven and existing content media. No changes to other mode code.
+- Child windows preserve parent draft, position and list scroll. Arrow keys move the title bar or resize with the grip. Mode changes follow the current folder. Document scroll restoration ignores empty panes during route switches.
+- Local preview checks across this pass: 93 Terminal tests, 93 noindex pages, 80 archive destinations, 7 routes at 1440 and 390 with normal and reduced motion. Tested keyboard, simulated touch, launcher, directory filters, task controls, mode persistence and isolation. No broken rendered images or horizontal overflow observed. Standalone type checking still reports 22 unrelated existing errors. Physical devices and production build untested.
+- Next: review Terminal on the versioned preview before proceeding. Hostinger may cache unversioned URLs.
+
+### Previous stage
+
 **16 December 2026 | Studio preview review pending.** Samson accepted SOC Console b918821 as the current preview foundation via Hermes. Studio only, no checkpoint tag or release to production. The earlier SOC review note is superseded.
 
 - Replaced Studio's mock counts, status and legacy sections with an illustrated split home, real project and publication totals, crossed ribbons and pause control. The original mode shell, mobile drawer, pointer ring, 220 ms wipe and reduced motion fallback remain. Presenting Seven sits behind a laptop, waving Seven closes the contact band.

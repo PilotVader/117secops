@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion"
 import profile from "@/content/site/profile.json"
 
 
-export function TerminalHome() {
+export function TerminalHome({total}:{total?:number}) {
   const {counts}=useWorkspace()
   const reduced = useReducedMotion()
   return <motion.section className="tty-home" initial={reduced ? false : {opacity:0.4,y:6}} animate={{opacity:1,y:0}}>
@@ -21,7 +21,8 @@ export function TerminalHome() {
           <dt>Terminal</dt><dd>simulated, in your browser</dd>
           <dt>Focus</dt><dd>Cybersecurity · detection · secure engineering</dd>
           <dt>Role</dt><dd>{profile.headline}</dd>
-          <dt>Archive</dt><dd>{counts.cases} project groups · {counts.intel} writeups</dd>
+          <dt>Projects</dt><dd>{total != null && total+" files · "}{counts.cases} groups</dd>
+          <dt>Writeups</dt><dd>{counts.intel} published</dd>
         </dl>
         <div className="tty-colors" aria-hidden="true"/>
       </div>
