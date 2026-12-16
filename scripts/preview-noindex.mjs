@@ -26,7 +26,8 @@ if (!existsSync(join(outDir, 'index.html'))) {
   process.exit(1)
 }
 if (process.env.NEXT_PUBLIC_SITE_ENV !== 'preview') {
-  problems.push('NEXT_PUBLIC_SITE_ENV is not "preview" in this step')
+  console.error('NEXT_PUBLIC_SITE_ENV is not "preview" in this step')
+  process.exit(1)
 }
 
 // 1. robots.txt: block everything.
@@ -38,6 +39,18 @@ const previewBlock = [
   '',
   '# --- Preview only (added by scripts/preview-noindex.mjs) ---',
   '# preview.117secops.com must never appear in search results.',
+  '# HTML and Next navigation data must come from the same release.',
+  '# Keep the normal long lifetime for fingerprinted JS, CSS and media.',
+  '<FilesMatch "[.](html?|txt|json)$">',
+  '  <IfModule mod_expires.c>',
+  '    ExpiresActive Off',
+  '  </IfModule>',
+  '  <IfModule mod_headers.c>',
+  '    Header unset Cache-Control',
+  '    Header always set Cache-Control "private, no-store, no-cache, max-age=0, must-revalidate"',
+  '    Header unset Expires',
+  '  </IfModule>',
+  '</FilesMatch>',
   '<IfModule mod_headers.c>',
   '  Header always set X-Robots-Tag "noindex, nofollow, noarchive"',
   '</IfModule>',
