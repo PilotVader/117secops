@@ -2579,3 +2579,7 @@ html[data-mode="terminal"] .shell-paper .blog-content :is(h1,h2,h3,h4) {font-siz
 .kdesk .kprofile ul {padding-left:2ch;list-style:square}
 .kdesk .kprofile details img {max-height:55dvh;object-fit:contain}
 .kdesk .kwin[data-app="child"] .kpane {overflow-anchor:none}
+
+/* Keep sticky directory controls below the child and its title bar. */
+.kdesk .kwin[data-app=shell] {isolation:isolate;z-index:1}
+.kdesk .kwin .kraise {z-index:4}

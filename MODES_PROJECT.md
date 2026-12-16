@@ -15,6 +15,7 @@ Every agent reads this file before starting any task on this project, and update
 - About and certificates use the public profile in terminal documents. This removes the inherited particle field from reduced-motion certificates. Reused all 14 local Terminal SVGs, Seven and existing content media. No changes to other mode code.
 - Child windows preserve parent draft, position and list scroll. Arrow keys move the title bar or resize with the grip. Mode changes follow the current folder. Document scroll restoration ignores empty panes during route switches.
 - Local preview checks across this pass: 93 Terminal tests, 93 noindex pages, 80 archive destinations, 7 routes at 1440 and 390 with normal and reduced motion. Tested keyboard, simulated touch, launcher, directory filters, task controls, mode persistence and isolation. No broken rendered images or horizontal overflow observed. Standalone type checking still reports 22 unrelated existing errors. Physical devices and production build untested.
+- Follow-up to 63e3f43: isolated the parent stacking order so sticky folder filters cannot paint over child controls. Verified the 390 px reduced-motion screenshot, maximize, restore, minimize and task switch.
 - Next: review Terminal on the versioned preview before proceeding. Hostinger may cache unversioned URLs.
 
 ### Previous stage
