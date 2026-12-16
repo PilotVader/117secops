@@ -2,6 +2,7 @@
 
 import { SocCasebook, CASEBOOK_FILTERS } from "@/components/modes/soc-casebook"
 import { StudioProjects } from "@/components/modes/studio"
+import { SherlockProjects } from "@/components/modes/sherlock"
 import { useSiteMode } from "@/components/modes/mode-context"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
@@ -162,7 +163,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
   }, [filteredEntries, currentPage])
 
   useEffect(() => {
-    if (typeof window === "undefined" || mode === "studio") return
+    if (typeof window === "undefined" || mode === "studio" || mode === "reader") return
 
     if (topRef.current) {
       topRef.current.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -179,6 +180,7 @@ export default function ProjectsClientPage({ initialProjects }: { initialProject
 
   const totalPages = Math.max(1, Math.ceil(filteredEntries.length / ITEMS_PER_PAGE))
 
+  if (mode === "reader") return <SherlockProjects filters={CASEBOOK_FILTERS} filterProjects={filterProjects}/>
   if (mode === "studio") return <StudioProjects filters={CASEBOOK_FILTERS} filterProjects={filterProjects}/>
   return (
     <PageTransition>

@@ -3,6 +3,7 @@ import { MissingRoute } from "@/components/modes/soc-investigation"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioNotice } from "@/components/modes/studio"
+import { SherlockNotice } from "@/components/modes/sherlock"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -15,10 +16,10 @@ import { Seven } from "@/components/modes/seven-rig"
 
 export default function NotFound() {
   const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockNotice title="404 / File not found"><p>We could not find this page. Try the project collection or head home.</p></SherlockNotice>
   if (mode === "studio") return <StudioNotice title="404 / Off the page."><p>We could not find this page. Try the project collection or head home.</p></StudioNotice>
   if (mode === "soc-console") return <MissingRoute/>
-  // Seven appears in the animated modes only; Classic keeps the original page and Reader stays text-only.
-  const showSeven = mode !== "classic" && mode !== "reader"
+  const showSeven = mode !== "classic"
   return (
     <PageTransition>
       <SocConsoleStrip queue="triage" title="404 / route not found" status="unresolved" className="pt-8" />

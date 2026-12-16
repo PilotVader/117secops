@@ -15,6 +15,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { SocCaseAside, SocCaseHead, SocCaseProgress, SocCaseReportHead, SocCaseTail } from "@/components/modes/soc-case-file"
 import type { CaseFileInfo } from "@/components/modes/case-utils"
 import { StudioProject } from "@/components/modes/studio-story"
+import { SherlockProject } from "@/components/modes/sherlock-report"
 import { useSiteMode } from "@/components/modes/mode-context"
 import { TerminalDocument } from "@/components/modes/terminal-document"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
@@ -99,6 +100,7 @@ export default function ProjectClientPage({
     notFound()
   }
 
+  if (mode==="reader") return <SherlockProject project={project} info={caseInfo} previous={previousProject} next={nextProject} related={relatedProjects} oldest={oldestProjects} newest={newestProjects}/>
   if (mode==="studio") return <StudioProject project={project} info={caseInfo} previous={previousProject} next={nextProject} related={relatedProjects} oldest={oldestProjects} newest={newestProjects}/>
   if (mode==="terminal") return (
     <TerminalDocument title={project.title} content={project.content} image={project.image}

@@ -2,6 +2,7 @@
 
 import { useSiteMode } from "@/components/modes/mode-context"
 import { StudioArticle } from "@/components/modes/studio-story"
+import { SherlockArticle } from "@/components/modes/sherlock-report"
 import { TerminalDocument } from "@/components/modes/terminal-document"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
@@ -71,6 +72,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
     window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`, '_blank')
   }
 
+  if (mode==="reader") return <SherlockArticle post={postData} related={relatedPosts} share={{X:shareOnTwitter,LinkedIn:shareOnLinkedIn,Facebook:shareOnFacebook}}/>
   if (mode==="studio") return <StudioArticle post={postData} related={relatedPosts} share={{X:shareOnTwitter,LinkedIn:shareOnLinkedIn,Facebook:shareOnFacebook}}/>
   if (mode==="terminal") return (
     <TerminalDocument title={postData.title} content={postData.content} image={postData.image}

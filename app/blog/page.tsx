@@ -2,6 +2,7 @@
 
 import { SocIntelFeed } from "@/components/modes/soc-intel-feed"
 import { StudioWriteups } from "@/components/modes/studio"
+import { SherlockWriteups } from "@/components/modes/sherlock"
 import { useSiteMode } from "@/components/modes/mode-context"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
@@ -10,7 +11,9 @@ import { BlogHomePage } from "@/components/blog/BlogHomePage"
 import PageTransition from "@/components/page-transition"
 
 export default function BlogPage() {
-  if (useSiteMode().mode === "studio") return <StudioWriteups/>
+  const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockWriteups/>
+  if (mode === "studio") return <StudioWriteups/>
   return (
     <PageTransition>
       {/* Phase 6C: SOC Console gets the full intel feed; the other modes keep the original blog list. */}

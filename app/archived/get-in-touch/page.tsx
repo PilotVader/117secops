@@ -4,6 +4,7 @@ import { useSiteMode } from "@/components/modes/mode-context"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioNotice } from "@/components/modes/studio"
+import { SherlockNotice } from "@/components/modes/sherlock"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -60,6 +61,7 @@ export default function ArchivedContactPage() {
   }
 
   const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockNotice title="Tip line"><p>The form is archived. Find Samson on LinkedIn or GitHub below.</p></SherlockNotice>
   if (mode === "studio") return <StudioNotice title="Say hello."><p>The form is archived. Find Samson on LinkedIn or GitHub below.</p></StudioNotice>
   if (mode === "soc-console") return <ArchivedContact/>
   return (

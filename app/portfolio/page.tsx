@@ -4,6 +4,7 @@ import { useSiteMode } from "@/components/modes/mode-context"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioCredentials, StudioNotice } from "@/components/modes/studio"
+import { SherlockCredentials, SherlockNotice } from "@/components/modes/sherlock"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
 
@@ -26,6 +27,7 @@ export function CertificationsPage() {
   const sortedCertifications = useMemo(() => sortCertifications(certifications), [])
 
   const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockCredentials/>
   if (mode === "studio") return <StudioCredentials/>
   if (mode === "soc-console") return <Credentials/>
   return (
@@ -298,9 +300,10 @@ const awards = [
 
 export default function PortfolioRedirect() {
   useEffect(() => {
-    window.location.replace("/certifications/")
+    window.location.replace(document.documentElement.dataset.mode === "reader" ? "/certifications/?mode=reader" : "/certifications/")
   }, [])
   const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockNotice title="Page moved"><a href="/certifications/">Open certificates</a></SherlockNotice>
   if (mode === "studio") return <StudioNotice title="Page moved"><a className="ink-part" href="/certifications/">Open certificates</a></StudioNotice>
   if (mode === "soc-console") return <Desk title="Record moved"><a href="/certifications/">Open credentials</a></Desk>
   return <p className="p-8 text-center">This page has moved to <a className="underline" href="/certifications/">Certifications</a>.</p>

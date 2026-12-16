@@ -9,6 +9,15 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
+**16 December 2026 | Sherlock Investigator awaiting preview review.** Hermes requested the Sherlock build while Terminal 6675d90 remains available for Samson's review. No checkpoint tags or production changes.
+
+- Reader keeps its reader URL and storage key. The dark file index, drawer, magnifier notes, caution tape and tip line frame the subject dossier, case archive, evidence viewer, logbook, toolkit, credentials and archived notices. The legacy portfolio redirect retains Reader.
+- Board exhibits come from a real multipart case. Earlier/later controls and reset work without dragging. Keyboard and tap open the same dialog. Evidence and certificates preserve captions, supplied links and original images. Only optional notes have reveal bars. No fictional records or verification claims.
+- Reused presenting Seven, thinking still, Samson portrait, certificate scans and project/report images. No new artwork. Local checks covered 88 views (11 routes, 1440/390, light/dark, normal/reduced), 62 project destinations, 18 writeups, filters, 31-part links, keyboard, emulated touch, dialogs, mode persistence and other modes' home isolation. No horizontal overflow, missing rendered images or hydration warnings observed. All 93 exported pages noindex, 93 Terminal tests passed.
+- Standalone type check still reports 22 existing errors in the previous five files. No physical touch or production build tested. Next: review the versioned Sherlock preview with Samson.
+
+### Previous stage
+
 **16 December 2026 | Terminal desktop awaiting review.** Samson reviewed progress through Studio 1fd7e02 and approved continuing to Terminal via Hermes. Preview only, no new art, tags or production work.
 
 - Shifted Projects and Blog into the parent shell. Numbered tabs, launcher, commands and directory links share a working path. The listing shows real groups, dates, tags, summaries and a filter. Neofetch separates 62 files, 28 project groups and 18 writeups.

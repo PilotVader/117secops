@@ -21,7 +21,7 @@ function Links({ files, close }: { files: boolean; close?: () => void }) {
   const path = usePathname()
   return <nav aria-label={files ? "File index" : "Studio navigation"}>
     {navItems.map(({ href, name }, i) => {
-      const current = path === href || (href !== "/" && path?.startsWith(href + "/"))
+      const current = files ? (path === href || path === href + "/" || (href !== "/" && path?.startsWith(href.replace(/\/$/, "") + "/"))) : path === href || (href !== "/" && path?.startsWith(href + "/"))
       return <Link key={href} href={href} onClick={close} aria-current={current ? "page" : undefined}>
         {files && <small aria-hidden="true">0{i + 1}</small>}
         {files ? fileNames[name] ?? name : name === "Blog" ? "Writeups" : name}
@@ -58,7 +58,7 @@ function EditionHeader({ files }: { files: boolean }) {
       if (e.target === e.currentTarget) close()
     }}>
       <div>
-        <div className="edition-tools"><strong>{files ? "File index" : "Explore Studio"}</strong>
+        <div className="edition-tools"><strong>{files ? "Investigator’s index" : "Explore Studio"}</strong>
           <ModeToggle/><button aria-label="Close navigation" onClick={close}><X/></button>
         </div>
         <Links files={files} close={close}/>
@@ -72,7 +72,7 @@ function EditionFooter({ files }: { files: boolean }) {
   return <footer className="edition-foot">
     <div>
       <div><small>{files ? "117 SECOPS / CORRESPONDENCE" : "117 SecOps Studio"}</small>
-        <p>{files ? "Contact the investigator" : "Let’s talk security."}</p>
+        <p>{files ? "Tip line · Contact Samson" : "Let’s talk security."}</p>
       </div>
       {!files && <span className="ink-wave"><Seven pose="waving" label="Seven waving goodbye" height={124} mobileHeight={98}/></span>}
       <Channels/>
@@ -89,6 +89,7 @@ function PointerAccent() {
     function hide() { x.set(-100) }
     function move(e: PointerEvent) {
       if (e.pointerType !== "mouse" || !(e.target instanceof Element)) return hide()
+      if (document.documentElement.dataset.mode==="reader" && !e.target.closest(".sh-note")) return hide()
       x.set(e.clientX - 12)
       y.set(e.clientY - 12)
       ref.current?.toggleAttribute("data-link", !!e.target.closest("a,button,select,summary"))

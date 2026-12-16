@@ -2,6 +2,7 @@
 
 import { SocAbout } from "@/components/modes/soc-about"
 import { StudioProfile } from "@/components/modes/studio"
+import { SherlockProfile } from "@/components/modes/sherlock"
 import { useSiteMode } from "@/components/modes/mode-context"
 import { TerminalPrompt } from "@/components/modes/terminal-prompt"
 import { ReaderHeading } from "@/components/modes/reader-heading"
@@ -34,7 +35,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { profile, educationLine, contactUrl } from "@/lib/profile"
 
 export default function AboutPage() {
-  if (useSiteMode().mode === "studio") return <StudioProfile/>
+  const { mode } = useSiteMode()
+  if (mode === "reader") return <SherlockProfile/>
+  if (mode === "studio") return <StudioProfile/>
   return (
     <PageTransition>
       {/* Phase 6E: SOC Console shows the analyst profile; every other mode keeps the original page. */}
