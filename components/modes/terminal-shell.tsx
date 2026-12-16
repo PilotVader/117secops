@@ -62,6 +62,7 @@ function Desktop({children}:{children:ReactNode}) {
   const first=taskFor(path)
   const [tasks,setTasks]=useState(first==="shell" ? [first] : ["shell",first])
   const [active,setActive]=useState(first)
+  const destination = active === "projects" || active === "blog" ? "/"+active+"/" : undefined
   const [engine,setEngine]=useState<Terminal>()
   const [failed,setFailed]=useState(false)
   const [time,setTime]=useState("")
@@ -127,10 +128,10 @@ function Desktop({children}:{children:ReactNode}) {
       <nav aria-label="Applications">{apps.slice(0,5).map(([id],i)=>
         <button key={id} aria-pressed={active===id} onClick={()=>launch(id)}><small>{i+1}</small>{["home","projects","about","blog","skills"][i]}</button>)}</nav>
       <span className="kpalette" aria-hidden="true">● <b>●</b> <i>●</i></span>
-      <button className="kquick" onClick={()=>setMode("studio")}>Studio</button>
-      <button className="kquick" onClick={()=>setMode("soc-console")}>SOC</button>
+      <button className="kquick" onClick={()=>setMode("studio", destination)}>Studio</button>
+      <button className="kquick" onClick={()=>setMode("soc-console", destination)}>SOC</button>
       <button className="kstatus" onClick={()=>setQuiet(!quiet)} aria-label="Toggle desktop effects" aria-pressed={!quiet}><Glyph name="tasks"/>{tasks.length}</button>
-      <time><Glyph name="clock"/>{time} UTC</time><ModeSwitcher/>
+      <time><Glyph name="clock"/>{time} UTC</time><ModeSwitcher destination={destination}/>
     </header>
     <dialog ref={menu} className="tty-menu" aria-label="Applications" onClick={event=>{
       if(event.target!==event.currentTarget)return

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowDown, Terminal, Shield, Zap } from "lucide-react"
 import Link from "next/link"
+import { useSiteMode } from "./modes/mode-context"
 import { TerminalInterface } from "./terminal-interface"
 
 /**
@@ -18,6 +19,8 @@ function particle(i: number, salt: number) {
 }
 
 export function CyberHero() {
+  const { mode, setMode } = useSiteMode()
+  const Heading = mode === "studio" || mode === "reader" ? "h2" : "h1"
   const [typedText, setTypedText] = useState("")
   const [showTerminal, setShowTerminal] = useState(false)
   const [glitchActive, setGlitchActive] = useState(false)
@@ -126,13 +129,13 @@ export function CyberHero() {
           </div>
 
           {/* Main heading */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 font-mono">
+          <Heading className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 font-mono">
             <span className="text-cyber-glow">Hi, I'm</span>
             <br />
             <span className="text-cyber-glow">
               Samson Otori
             </span>
-          </h1>
+          </Heading>
 
           {/* Typing animation for roles */}
           <div className="text-2xl md:text-3xl lg:text-4xl mb-8 h-16 flex items-center justify-center">
@@ -162,7 +165,7 @@ export function CyberHero() {
             </Link>
                          <Button 
                size="lg"
-               onClick={() => setShowTerminal(true)}
+               onClick={() => mode === "classic" ? setShowTerminal(true) : setMode("terminal")}
                className="w-52 cyber-border bg-transparent text-foreground hover:bg-red-600 hover:text-white"
              >
                <Shield className="w-5 h-5 mr-2" />
@@ -198,7 +201,7 @@ export function CyberHero() {
       </section>
 
       {/* Terminal Interface */}
-      {showTerminal && (
+      {mode === "classic" && showTerminal && (
         <TerminalInterface onClose={() => setShowTerminal(false)} />
       )}
     </>

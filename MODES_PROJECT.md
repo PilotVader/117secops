@@ -9,11 +9,16 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
+**16 December 2026 | Shared shell preview review.** This supersedes the design-only hold below for shell work. The five-mode spec remains the target for later page builds. Terminal assets and folder model retained. No checkpoint approval.
+
 **15 December 2026 | Design review before more implementation.** [Five-mode asset and interaction specification](docs/modes/ASSETS_AND_INTERACTIONS.md) supersedes earlier sequencing and Reader styling proposals. The Terminal preview remains at e8f4da8, awaiting review. No checkpoint or launch approval.
 
 **Phase 7A: full Terminal workstation** (started 2026-12-15, preview only; built, pushed and awaiting Samson's review). Phase 6E (SOC Console workspace, `modes-phase-6e`) is checkpointed and approved. Phase 6D (SOC article, `modes-phase-6d`) and Phase 6C (case file and intel feed, `modes-phase-6c`) are closed and approved. Phase 6B (SOC Console shell and Casebook, `modes-phase-6b`) is closed and approved. Phase 6A (SOC Console home, `modes-phase-6a`) is closed and approved. Page phases are the full page-by-page redesign, not the launch. Phases 5A (SOC Console, `modes-phase-5a`), 5B (Studio, `modes-phase-5b`), 5C (Terminal, `modes-phase-5c`) and 5D (Reader, `modes-phase-5d`) are closed and approved. This work is the foundation and mode identity, not the final full-site redesign.
 
 ## Done
+
+- 2026-12-16 | Active-only navigation and contact surfaces. Studio and Sherlock Investigator have distinct type, accents, mobile dialogs and reduced-motion-aware Framer Motion transitions. Reader key retained. Initial mode boot hides mismatched static SOC content. Switching preserves URLs and focus, with archive handoff for Terminal folders. Classic keeps its own header, footer and popup. Fixed nested home landmarks and dark archive heading contrast.
+- Local export 93/93 noindex, 93 shell tests. First pass 40 combinations across Home, Projects, Blog and About at 1440 light normal and 390 dark reduced. Follow-up checks on final heading, Terminal shortcut, keyboard, draft-independent archive handoff, reload, pointer, synthetic touch and Escape. No physical device. Existing 22 TypeScript errors in five unchanged files remain.
 
 - 2026-12-15 | Documented five mode layouts, interaction and accessibility requirements, approved inventory, proposed local originals, exclusions and sign-off gates. Documentation only. No app, asset or workflow changes.
 
@@ -110,6 +115,8 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Next
 
+**Shell review first.** Check the preview across modes, then obtain direction on page-specific implementation. No launch or main changes.
+
 **Current next action:** Review the proposed Reader compatibility key, shell directory model, assets and build order with Samson before coding. Earlier task lists below are historical.
 
 1. "Before" screenshots of every live page at desktop and phone width (Site Manager).
@@ -154,6 +161,8 @@ Proposed scope ("Phase 5: build the modes", matching plan Phase 4), preview only
 After that come the rest of the plan's Phase 5 polish (Lighthouse, accessibility, security headers, custom cursors, textures) and Phase 6 launch. Both need separate approval.
 
 ## Decisions approved by Samson
+
+- 2026-12-16 | Via Hermes, proceed with the shared shell and mode switching on redesign/modes, preview only. Classic preserved. No authorisation for subsequent page rebuilds in this step.
 
 - 2026-12-15 | Direction approved via Hermes. SOC Console is an XDR workspace, Studio a creative portfolio, Terminal a Kali-style desktop, Reader becomes Sherlock Investigator for cases, evidence and reports, and Classic stays unchanged. This task covers design documentation only.
 

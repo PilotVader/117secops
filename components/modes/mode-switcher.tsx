@@ -6,11 +6,11 @@ const labels: Record<SiteMode, string> = {
   "soc-console": "SOC Console",
   studio: "Studio",
   terminal: "Terminal",
-  reader: "Reader",
+  reader: "Sherlock Investigator",
   classic: "Classic",
 }
 
-export function ModeSwitcher() {
+export function ModeSwitcher({ destination }: { destination?: string }) {
   const { mode, setMode } = useSiteMode()
 
   return (
@@ -19,7 +19,7 @@ export function ModeSwitcher() {
       <span aria-hidden="true">VIEW</span>
       <select
         value={mode}
-        onChange={(event) => setMode(event.target.value as SiteMode)}
+        onChange={(event) => setMode(event.target.value as SiteMode, destination)}
         className="bg-transparent outline-none"
         aria-label="Choose site mode"
       >

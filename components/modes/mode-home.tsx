@@ -24,7 +24,7 @@ export function ModeHomeMockup({ soc }: { soc?: SocHomeData }) {
 
   if (mode === "studio") {
     return (
-      <main className="mode-home mode-studio mx-auto max-w-7xl px-5 pb-20 pt-10 md:px-8 md:pt-16">
+      <div className="mode-home mode-studio mx-auto max-w-7xl px-5 pb-20 pt-10 md:px-8 md:pt-16">
         <section className="studio-hero grid items-end gap-6 rounded-[2rem] p-7 md:grid-cols-[1fr_auto] md:p-14">
           <div>
           <p className="text-sm font-bold uppercase tracking-[0.24em]">117 SecOps / Studio</p>
@@ -35,14 +35,14 @@ export function ModeHomeMockup({ soc }: { soc?: SocHomeData }) {
           <Seven pose="waving" label="Seven waving hello" height={360} mobileHeight={220} priority />
         </section>
         <section className="mt-8 grid gap-5 md:grid-cols-3">{cards.map(({ label, value, note, icon: Icon }) => <article key={label} className="studio-card"><Icon size={22} /><p className="mt-8 text-sm font-semibold uppercase tracking-widest">{label}</p><p className="mt-2 text-4xl font-black">{value}</p><p className="mt-2 opacity-70">{note}</p></article>)}</section>
-      </main>
+      </div>
     )
   }
 
   if (mode === "terminal") return null
 
   if (mode === "reader") {
-    return <main className="mode-home mode-reader mx-auto max-w-3xl px-6 pb-24 pt-12"><p className="text-sm font-semibold uppercase tracking-[0.22em]">117 SecOps</p><h1 className="mt-8 text-5xl font-bold tracking-tight md:text-7xl">Practical security work, documented.</h1><p className="mt-8 text-xl leading-9">Projects, research and lessons from building a defensive security practice in public.</p><div className="mt-12 border-t pt-8"><Link className="underline underline-offset-4" href="/projects">Browse projects</Link><span className="mx-3 opacity-40">/</span><Link className="underline underline-offset-4" href="/blog">Read research</Link></div></main>
+    return <div className="mode-home mode-reader mx-auto max-w-3xl px-6 pb-24 pt-12"><p className="text-sm font-semibold uppercase tracking-[0.22em]">117 SecOps</p><h1 className="mt-8 text-5xl font-bold tracking-tight md:text-7xl">Practical security work, documented.</h1><p className="mt-8 text-xl leading-9">Projects, research and lessons from building a defensive security practice in public.</p><div className="mt-12 border-t pt-8"><Link className="underline underline-offset-4" href="/projects">Browse projects</Link><span className="mx-3 opacity-40">/</span><Link className="underline underline-offset-4" href="/blog">Read research</Link></div></div>
   }
 
   // Phase 6A: the SOC Console home is now one full composed page (components/modes/soc-home.tsx).

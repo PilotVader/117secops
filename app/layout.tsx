@@ -2,11 +2,13 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
+import "./mode-shell.css"
 import "../styles/prism-tailwind.css"
 import { CyberHeader } from "@/components/cyber-header"
 import Footer from "@/components/footer"
-import { SocWorkspaceShell, WorkspaceProvider } from "@/components/modes/soc-shell"
-import { TerminalWorkspaceShell } from "@/components/modes/terminal-shell"
+import { WorkspaceProvider } from "@/components/modes/soc-shell"
+import { SiteShell } from "@/components/modes/site-shell"
+import { modeBoot } from "@/components/modes/mode-settings"
 import { getWorkspaceIndex } from "@/lib/workspace-index"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ModeProvider } from "@/components/modes/mode-context"
@@ -92,11 +94,7 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(() => { try { const q = new URLSearchParams(location.search).get('mode'); const saved = localStorage.getItem('117secops-mode'); const allowed = ['soc-console','studio','terminal','reader','classic']; const mode = allowed.includes(q) ? q : (allowed.includes(saved) ? saved : 'soc-console'); document.documentElement.dataset.mode = mode; } catch (_) {} })()`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: modeBoot }} />
         {/* Umami Analytics Script */}
         <script defer src="https://cloud.umami.is/script.js" data-website-id="1c0f224c-1fe0-4093-a4e2-c43cb8c84bfa"></script>
         {/* Structured Data - Organization */}
@@ -123,15 +121,9 @@ export default async function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
           <ModeProvider>
             <WorkspaceProvider index={workspaceIndex}>
-              <div className="flex min-h-screen flex-col">
-                <div className="shell-default"><CyberHeader /></div>
-                {/* Phase 6E: SOC Console workspace (left rail, top bar, drawer, quick jump); no portfolio footer in SOC Console. */}
-                <div className="shell-soc"><SocWorkspaceShell /></div>
-                <TerminalWorkspaceShell>
-                  <main className="site-main flex-1 pt-28">{children}</main>
-                </TerminalWorkspaceShell>
-                <div className="shell-default"><Footer /></div>
-              </div>
+              <SiteShell classicHeader={<CyberHeader />} classicFooter={<Footer />}>
+                <main className="site-main flex-1 pt-28">{children}</main>
+              </SiteShell>
             </WorkspaceProvider>
           </ModeProvider>
         </ThemeProvider>
