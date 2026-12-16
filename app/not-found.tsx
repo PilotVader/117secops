@@ -1,4 +1,5 @@
 "use client"
+import { MissingRoute } from "@/components/modes/soc-investigation"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
@@ -14,6 +15,7 @@ import { Seven } from "@/components/modes/seven-rig"
 
 export default function NotFound() {
   const { mode } = useSiteMode()
+  if (mode === "soc-console") return <MissingRoute/>
   // Seven appears in the animated modes only; Classic keeps the original page and Reader stays text-only.
   const showSeven = mode !== "classic" && mode !== "reader"
   return (

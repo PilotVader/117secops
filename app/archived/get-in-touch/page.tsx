@@ -1,4 +1,6 @@
 "use client"
+import { ArchivedContact } from "@/components/modes/soc-investigation"
+import { useSiteMode } from "@/components/modes/mode-context"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
@@ -57,6 +59,7 @@ export default function ArchivedContactPage() {
     setSubmitted(true)
   }
 
+  if (useSiteMode().mode === "soc-console") return <ArchivedContact/>
   return (
     <PageTransition>
       <SocConsoleStrip queue="contact desk" title="Get in touch" status="open" className="pt-8" />

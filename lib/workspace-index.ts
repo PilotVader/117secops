@@ -33,7 +33,7 @@ export type WorkspaceItem = {
   /** Tools for cases, tags for intel (at most 6). */
   chips: string[]
   /** Series parts (cases only, more than one part). */
-  parts?: { slug: string; title: string; part: number }[]
+  parts?: { slug: string; title: string; date: string; part: number }[]
   readTime?: number
 }
 
@@ -93,7 +93,7 @@ export async function getWorkspaceIndex(): Promise<WorkspaceIndex> {
       image: first.image || undefined,
       chips: tools,
       parts: entry.projects.length > 1
-        ? entry.projects.map((p) => ({ slug: p.slug, title: cleanName(p.title), part: p.series?.part ?? 1 }))
+        ? entry.projects.map((p) => ({ slug: p.slug, title: cleanName(p.title), date: day(p.date), part: p.series?.part ?? 1 }))
         : undefined,
     }
   })

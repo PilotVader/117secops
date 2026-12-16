@@ -1,4 +1,5 @@
 "use client"
+import { Evidence } from "./soc-investigation"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -144,6 +145,7 @@ export function SocCaseAside({ project, info, related }: { project: Project; inf
   return (
     <MotionConfig reducedMotion="user">
       <div className="pcase-side">
+            <Evidence slug={project.slug}/>
         <motion.div className="soc-panel" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0.15 }}>
           <span className="soc-eyebrow">case details</span>
           <dl className="pcase-details">

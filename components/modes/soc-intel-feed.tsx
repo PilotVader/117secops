@@ -1,4 +1,5 @@
 "use client"
+import { RecordSearch } from "./soc-investigation"
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
@@ -13,7 +14,7 @@ import { caseDate, intelIdMap, scrollBehavior } from "./case-utils"
  *
  * Every article is a report in the feed with an intel ID (INT-nnn, oldest =
  * 001), its category as the source tag, date and read time, all from the real
- * blog data. The newest article is the priority bulletin. Filters, counts and
+ * blog data. The newest article is the latest bulletin. Filters, counts and
  * page size (8) match the original Blog page, and every link goes to the same
  * article page. Seven sits in the side panel on alert. Layout reuses the
  * Casebook (.scb-*) styles; motion is Framer Motion with reducedMotion="user".
@@ -40,6 +41,8 @@ export function SocIntelFeed() {
   const counts = getCategoryCounts()
   const categories = useMemo(() => Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)), [counts])
   const [filter, setFilter] = useState("All")
+  const [query, setQuery] = useState("")
+  const term = query.trim().toLowerCase()
   const [page, setPage] = useState(1)
   const topRef = useRef<HTMLDivElement | null>(null)
   const moved = useRef(false)
@@ -49,7 +52,7 @@ export function SocIntelFeed() {
 
   const featured = posts[0]
   // Same rule as the original page: "All" lists everything after the featured article.
-  const filtered = filter === "All" ? posts.slice(1) : posts.filter((p) => p.category === filter)
+  const filtered = (filter === "All" ? posts.slice(term ? 0 : 1) : posts.filter(p => p.category === filter)).filter(p => [ids.get(p.slug), p.title].join(" ").toLowerCase().includes(term))
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const current = Math.min(page, totalPages)
   const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
@@ -87,19 +90,19 @@ export function SocIntelFeed() {
               </dl>
             </motion.div>
 
-            {filter === "All" && featured && (
+            {!term && filter === "All" && featured && (
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
               >
-                <Link href={`/blog/${featured.slug}/`} className="soc-panel sif-feature" aria-label={`Priority bulletin ${ids.get(featured.slug)}: ${featured.title}`}>
+                <Link href={`/blog/${featured.slug}/`} className="soc-panel sif-feature" aria-label={`Latest bulletin ${ids.get(featured.slug)}: ${featured.title}`}>
                   <span className="sif-feature-img">
                     <img src={featured.image} alt="" loading="eager" />
                   </span>
                   <span className="sif-feature-body">
                     <span className="sif-feature-top">
-                      <span className="sif-flag">priority bulletin</span>
+                      <span className="sif-flag">latest bulletin</span>
                       <span className="scb-id-code">{ids.get(featured.slug)}</span>
                       <span className={`soc-tag soc-tag-${tone(featured.category)}`}>{featured.category}</span>
                     </span>
@@ -117,6 +120,8 @@ export function SocIntelFeed() {
             )}
 
             <div ref={topRef} className="scb-anchor" />
+            <RecordSearch value={query} count={filtered.length + (!term && filter === "All" && featured ? 1 : 0)} change={s=>{setQuery(s);setPage(1)}}/>
+            {!filtered.length && <button className="soc-btn" onClick={()=>{setQuery("");choose("All")}}>No records. Clear filters</button>}
             <div className="scb-filters" role="group" aria-label="Filter reports by source">
               {filters.map((f) => {
                 const on = f === filter

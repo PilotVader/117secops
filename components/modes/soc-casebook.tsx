@@ -1,4 +1,5 @@
 "use client"
+import { RecordSearch } from "./soc-investigation"
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
@@ -44,6 +45,8 @@ interface SocCasebookProps {
 
 export function SocCasebook({ entries, filterEntries, onOpenSeries }: SocCasebookProps) {
   const [filter, setFilter] = useState("all")
+  const [query, setQuery] = useState("")
+  const term = query.trim().toLowerCase()
   const [page, setPage] = useState(1)
   const topRef = useRef<HTMLDivElement | null>(null)
   const moved = useRef(false)
@@ -59,7 +62,7 @@ export function SocCasebook({ entries, filterEntries, onOpenSeries }: SocCaseboo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entries])
 
-  const filtered = useMemo(() => filterEntries(filter), [filter, entries]) // eslint-disable-line react-hooks/exhaustive-deps
+  const filtered = useMemo(() => filterEntries(filter).filter(e => [caseIds.get(e.name), cleanName(e.name), ...e.projects.map(p=>p.title)].join(" ").toLowerCase().includes(term)), [filter, entries, term, caseIds]) // eslint-disable-line react-hooks/exhaustive-deps
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const current = Math.min(page, totalPages)
   const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
@@ -102,6 +105,8 @@ export function SocCasebook({ entries, filterEntries, onOpenSeries }: SocCaseboo
             </motion.div>
 
             <div ref={topRef} className="scb-anchor" />
+            <RecordSearch value={query} count={filtered.length} change={s=>{setQuery(s);setPage(1)}}/>
+            {!filtered.length && <button className="soc-btn" onClick={()=>{setQuery("");choose("all")}}>No records. Clear filters</button>}
             <div className="scb-filters" role="group" aria-label="Filter cases by team">
               {CASEBOOK_FILTERS.map((f) => {
                 const on = f.value === filter

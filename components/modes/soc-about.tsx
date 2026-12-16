@@ -29,13 +29,13 @@ function expertisePose(area: string): SevenPoseId {
 export function SocAbout() {
   const [job, setJob] = useState(0)
   const [area, setArea] = useState(0)
-  const [pose, setPose] = useState<SevenPoseId>("waving")
+  const [pose, setPose] = useState<SevenPoseId>("presenting")
   const [line, setLine] = useState("Seven is introducing the analyst.")
   const current = profile.experience[job]
   const expertise = profile.expertise[area]
 
   const react = (next: SevenPoseId, text: string) => { setPose(next); setLine(text) }
-  const rest = () => react("waving", "Seven is introducing the analyst.")
+  const rest = () => react("presenting", "Seven is introducing the analyst.")
 
   const onJobKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0
@@ -55,6 +55,7 @@ export function SocAbout() {
             <h1 id="sab-title" className="sab-name">{profile.name}</h1>
             <span className="sab-headline">{profile.headline}</span>
             <span className="sab-summary">{profile.summary}</span>
+            <Link className="x-reference" href="/archived/get-in-touch/">Open contact directory</Link>
             <dl className="sab-card">
               <div><dt>role</dt><dd>{profile.idCard.role}</dd></div>
               <div><dt>specialty</dt><dd>{profile.idCard.specialty}</dd></div>

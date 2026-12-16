@@ -1,4 +1,5 @@
 "use client"
+import { Evidence } from "./soc-investigation"
 
 import Link from "next/link"
 import { MotionConfig, motion } from "framer-motion"
@@ -84,6 +85,7 @@ export function SocArticle({ post, allPosts, active }: { post: BlogPost; allPost
             {related.length > 0 && <section className="soc-article-related" aria-label="Related reports"><span className="soc-eyebrow">related reports</span>{related.map((item) => <Link key={item.slug} href={`/blog/${item.slug}/`}><span className="soc-article-id">{item.category}</span><span>{item.title}</span><ArrowRight size={14} aria-hidden="true" /></Link>)}</section>}
           </div>
           <aside className="soc-article-side" aria-label="Report context">
+            <Evidence slug={post.slug}/>
             <div className="soc-panel soc-article-analyst"><span className="soc-eyebrow">analyst on watch</span><span>{incident ? "Seven is flagging this incident write-up." : "Seven is reading this field report."}</span><Seven pose={incident ? "alert" : "thinking"} label={incident ? "Seven, alert pose" : "Seven, thinking pose"} height={220} mobileHeight={170} /></div>
             <div className="soc-panel soc-article-brief"><span className="soc-eyebrow">report brief</span><dl><div><dt>report</dt><dd>{id}</dd></div><div><dt>category</dt><dd>{post.category}</dd></div><div><dt>published</dt><dd>{caseDate(post.date)}</dd></div><div><dt>reading</dt><dd>{post.readTime} minutes</dd></div></dl><a href="#soc-report" className="soc-btn soc-btn-primary">Read full report <ArrowRight size={15} aria-hidden="true" /></a></div>
           </aside>

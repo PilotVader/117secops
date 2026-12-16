@@ -206,7 +206,17 @@ function QuickJump({ open, onClose, index }: { open: boolean; onClose: () => voi
   const listRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
-    if (open) { setQuery(""); setCursor(0); window.setTimeout(() => inputRef.current?.focus(), 10) }
+    if (!open) return
+    const origin = document.activeElement
+    setQuery("")
+    setCursor(0)
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 10)
+    return () => {
+      window.clearTimeout(timer)
+      const target = origin instanceof HTMLElement && origin !== document.body && !origin.closest(".sws-drawer") && origin.isConnected
+        ? origin : document.querySelector<HTMLButtonElement>(".sws-top-bar .sws-search")
+      target?.focus({preventScroll:true})
+    }
   }, [open])
 
   const rows = useMemo(() => {

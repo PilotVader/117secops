@@ -1,4 +1,6 @@
 "use client"
+import { Desk } from "@/components/modes/soc-investigation"
+import { useSiteMode } from "@/components/modes/mode-context"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
@@ -12,6 +14,7 @@ export function LegacyRedirect({ destination, label }: { destination: string; la
     window.location.replace(destination)
   }, [destination])
 
+  if (useSiteMode().mode === "soc-console") return <Desk title="Record moved"><a href={destination}>Continue to {label}</a></Desk>
   return (
     <>
       <SocConsoleStrip queue="redirect" title={`Moved to ${label}`} status="forwarding" className="pt-8" />

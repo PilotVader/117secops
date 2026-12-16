@@ -1,4 +1,6 @@
 "use client"
+import { Credentials, Desk } from "@/components/modes/soc-investigation"
+import { useSiteMode } from "@/components/modes/mode-context"
 
 import { SocConsoleStrip } from "@/components/modes/soc-console-strip"
 import { StudioBanner } from "@/components/modes/studio-banner"
@@ -23,6 +25,7 @@ export function CertificationsPage() {
 
   const sortedCertifications = useMemo(() => sortCertifications(certifications), [])
 
+  if (useSiteMode().mode === "soc-console") return <Credentials/>
   return (
     <PageTransition>
       <Background3D />
@@ -296,5 +299,6 @@ export default function PortfolioRedirect() {
   useEffect(() => {
     window.location.replace("/certifications/")
   }, [])
+  if (useSiteMode().mode === "soc-console") return <Desk title="Record moved"><a href="/certifications/">Open credentials</a></Desk>
   return <p className="p-8 text-center">This page has moved to <a className="underline" href="/certifications/">Certifications</a>.</p>
 }

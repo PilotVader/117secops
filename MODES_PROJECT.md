@@ -9,6 +9,15 @@ Every agent reads this file before starting any task on this project, and update
 
 ## Current phase
 
+**16 December 2026 | SOC Console investigation workspace, preview review pending.** Samson approved the shared shell (9db39a5) as the foundation via Hermes. The SOC pass retains the navigation rail, Quick jump, contact links, pointer and existing case/report renderers. No other mode redesign, new character art or deployment outside preview.
+
+- Overview now opens on published investigations with month chart and table, search, scopes, per-tab review marks, empty-state reset, phone filter and inspector dialogs. Counts refer to publications, never live detections. Only the two explicitly rated CVE reports carry source-specific severity. Maintain the slug mapping in soc-investigation.tsx if those articles change.
+- Casebook and feed now filter by title or ID. Inspector, case files and reports share publication timelines and links based on exact tool/tag matches. Credentials use the four profile records with source links where present. Archived contact uses published channels instead of simulating form delivery. Redirect and missing-route panels provide recovery links.
+- Assets: original public/images/modes/soc/activity-grid.svg only behind the histogram. Existing Seven WebPs, profile certificates, project and article media, Inter, monospace IDs and Lucide controls reused.
+- Local verification: preview export, 93 noindex pages, 93 Terminal tests. Desktop and phone, both themes, keyboard and emulated touch. Standalone tsc still reports 22 existing errors in five untouched files. No physical device check. Next: Samson review before a checkpoint or Studio work.
+
+### Prior handoff
+
 **16 December 2026 | Shared shell preview review.** This supersedes the design-only hold below for shell work. The five-mode spec remains the target for later page builds. Terminal assets and folder model retained. No checkpoint approval.
 
 **15 December 2026 | Design review before more implementation.** [Five-mode asset and interaction specification](docs/modes/ASSETS_AND_INTERACTIONS.md) supersedes earlier sequencing and Reader styling proposals. The Terminal preview remains at e8f4da8, awaiting review. No checkpoint or launch approval.
