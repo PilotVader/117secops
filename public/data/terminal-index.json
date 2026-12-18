@@ -68,7 +68,7 @@
       {
         "name": "incidents",
         "label": "Incidents",
-        "count": 5
+        "count": 8
       },
       {
         "name": "insights",
@@ -100,7 +100,7 @@
   "counts": {
     "projects": 62,
     "projectCards": 28,
-    "blog": 18,
+    "blog": 21,
     "certifications": 4,
     "videos": 0
   },
@@ -1619,6 +1619,66 @@
     }
   ],
   "blog": [
+    {
+      "slug": "cisco-secure-email-gateway-email-filter-foothold",
+      "title": "When the Email Filter Becomes the Foothold",
+      "category": "Incidents",
+      "folder": "incidents",
+      "date": "2026-12-18",
+      "year": "2026",
+      "readTime": 7,
+      "excerpt": "A Cisco Secure Email Gateway flaw shows why security appliances need the same urgent patching, logging and incident-response attention as the systems they protect.",
+      "tags": [
+        "Cisco Secure Email Gateway",
+        "CVE-2026-131530",
+        "email security",
+        "patch management",
+        "incident response",
+        "blue team",
+        "CVSS"
+      ],
+      "route": "/blog/cisco-secure-email-gateway-email-filter-foothold/"
+    },
+    {
+      "slug": "redis-supply-chain-incident-without-package-tampering",
+      "title": "A Supply-Chain Incident Without Package Tampering Is Still a Supply-Chain Warning",
+      "category": "Incidents",
+      "folder": "incidents",
+      "date": "2026-12-18",
+      "year": "2026",
+      "readTime": 8,
+      "excerpt": "Redis’s development-system breach shows why the software supply chain includes repositories, CI workflows, signing keys and release controls, not only the packages customers download.",
+      "tags": [
+        "Redis",
+        "software supply chain",
+        "CI/CD security",
+        "GitHub Actions",
+        "signing keys",
+        "credential rotation",
+        "blue team"
+      ],
+      "route": "/blog/redis-supply-chain-incident-without-package-tampering/"
+    },
+    {
+      "slug": "vcenter-control-plane-never-internet-facing",
+      "title": "Why the Hypervisor Control Plane Must Never Be Internet-Facing",
+      "category": "Incidents",
+      "folder": "incidents",
+      "date": "2026-12-18",
+      "year": "2026",
+      "readTime": 7,
+      "excerpt": "A critical VMware vCenter authentication bypass shows why infrastructure management interfaces belong behind restricted admin access, and why patching must be followed by careful review.",
+      "tags": [
+        "VMware vCenter",
+        "CVE-2026-123903",
+        "virtualisation security",
+        "patch management",
+        "infrastructure security",
+        "homelab",
+        "blue team"
+      ],
+      "route": "/blog/vcenter-control-plane-never-internet-facing/"
+    },
     {
       "slug": "cve-2026-105519-iis-configuration-risk",
       "title": "The Same CVE Can Be Urgent on One IIS Server and Less Relevant on Another: What Configuration Changes",
