@@ -120,13 +120,7 @@ For CVE-2026-131530, the safe message is straightforward: identify affected appl
 
 The filter is part of the security programme. It is not outside it.
 
-## Sources and claim ledger
+## Sources
 
-- **Claim:** CVE-2026-131530 affects the Anti-Spam engine of Cisco AsyncOS for Secure Email Gateway **Source:** [Cisco advisory](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html) **Status:** Confirmed vendor claim
-- **Claim:** An unauthenticated remote attacker could inject code and reach root-level command execution **Source:** [Cisco advisory](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html) **Status:** Confirmed vendor claim; mechanics intentionally not expanded
-- **Claim:** Cisco assigned CVSS 6.5 and a Critical Security Impact Rating **Source:** [Cisco advisory](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html) **Status:** Confirmed vendor claim
-- **Claim:** Cisco PSIRT became aware of active exploitation in December 2026; CERT-EU repeats the warning **Source:** [Cisco advisory](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html), [CERT-EU advisory](https://cert.europa.eu/publications/security-advisories/2026-026/pdf) **Status:** Confirmed vendor and government reporting
-- **Claim:** Physical and virtual Secure Email Gateway devices are in scope when Anti-Spam is earlier than 3.13.3-118; Secure Email/Web Manager and Secure Web Appliance are not affected **Source:** [Cisco advisory](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html) **Status:** Confirmed vendor scope
-- **Claim:** Anti-Spam engine 3.13.3-118 or later fixes the issue; the update needs no AsyncOS upgrade or product restart; no workaround addresses it **Source:** [Cisco advisory](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html) **Status:** Confirmed vendor remediation guidance
-- **Claim:** Automatic-update customers need no action; disabled-auto-update customers apply manually; Secure Email Cloud Gateway needs no customer action **Source:** [Cisco advisory](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html) **Status:** Confirmed vendor service guidance
-- **Claim:** Named actors, victims or universal compromise **Source:** No approved primary source supplied **Status:** Not claimed; uncertain
+- [Cisco advisory](https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-esa-code-inj-8zUTerfW.html)
+- [CERT-EU advisory](https://cert.europa.eu/publications/security-advisories/2026-026/pdf)
