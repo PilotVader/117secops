@@ -2108,8 +2108,8 @@
     ],
     "expertise": [
       {
-        "area": "Offensive Security",
-        "description": "Specialized in identifying vulnerabilities and security weaknesses through ethical hacking and penetration testing.",
+        "area": "Security Testing",
+        "description": "Identifying security weaknesses through vulnerability assessments and penetration testing.",
         "skills": [
           "Penetration Testing",
           "Vulnerability Assessment",

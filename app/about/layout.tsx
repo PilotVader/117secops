@@ -2,10 +2,10 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Samson Otori - Cybersecurity analyst and engineer based in the UK. Currently pursuing MSc in Cybersecurity at Edge Hill University. Background in SOC operations, threat hunting, DFIR, and security infrastructure.',
+  description: 'Samson Otori is a UK cybersecurity professional who shares his projects, lab updates and cybersecurity news on 117 SecOps.',
   openGraph: {
     title: 'About | 117 SecOps',
-    description: 'Cybersecurity analyst and engineer with hands-on experience in SOC operations, threat hunting, DFIR, and security infrastructure. Currently pursuing MSc in Cybersecurity at Edge Hill University, UK.',
+    description: 'Samson Otori is a UK cybersecurity professional who shares his projects, lab updates and cybersecurity news on 117 SecOps.',
     url: 'https://www.117secops.com/about',
     type: 'profile',
   },

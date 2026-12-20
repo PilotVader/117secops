@@ -457,7 +457,7 @@ export function createTerminal(index: TerminalIndex): Terminal {
       line(seg("About this portfolio", "head")),
       line(seg("Site owner: ", "dim"), seg("security practitioner", "accent")),
       blank(),
-      line(`A public lab notebook for defensive and offensive security work: ${plural(c.projects, "project write-up", "project write-ups")}, ${plural(c.blog, "blog post", "blog posts")} and ${plural(c.certifications, "certification", "certifications")}.`),
+      line(`117 SecOps features projects, lab updates, security news and incident write-ups. Explore ${plural(c.projects, "project write-up", "project write-ups")}, ${plural(c.blog, "blog post", "blog posts")} and ${plural(c.certifications, "certification", "certifications")}.`),
       line(seg("The full profile is on the ", "dim"), aboutLink(), seg(".", "dim")),
       blank(),
       line(seg("more: ", "dim"), run("experience"), seg(" · ", "dim"), run("education"), seg(" · ", "dim"), run("skills"), seg(" · ", "dim"), run("certs"), seg(" · ", "dim"), run("contact")),

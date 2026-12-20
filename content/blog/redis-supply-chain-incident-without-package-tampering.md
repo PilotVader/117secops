@@ -135,15 +135,8 @@ The reassuring statement is that Redis found no modification, replacement or pub
 
 The supply chain starts before the package exists.
 
-## Sources and claim ledger
+## Sources
 
-- **Claim:** An attacker entered a test-result service on 13 December and read stored credentials **Source:** [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/) **Status:** Confirmed Redis statement
-- **Claim:** Redis’s official incident post was updated on 17 December at 23:26 UTC **Source:** [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/) **Status:** Source freshness metadata
-- **Claim:** Compromised GitHub tokens were used to add malicious workflows on 14 December **Source:** [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/) **Status:** Confirmed Redis statement
-- **Claim:** Malicious workflow files were found in nine public repositories and never ran because GitHub held them for approval; internal malicious workflows did run and exposed limited credentials; Actions was disabled across 208 repositories in the incident inventory by 15 December **Source:** [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/) **Status:** Confirmed Redis statement
-- **Claim:** 8.4 MB of backup data from 26 entry-level Redis databases held through third parties was retrieved **Source:** [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/) **Status:** Confirmed Redis statement
-- **Claim:** Redis says the attacker did not modify, replace or publish Redis Open Source, Redis Software, Redis Cloud, modules, official container images, client libraries or the Terraform provider; no rollback, pin or reinstall is needed because of this incident **Source:** [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/) **Status:** Confirmed completed Redis finding
-- **Claim:** Redis replaced three GitHub App release keys, revoked or rotated at-risk credentials, revoked the crates.io token as a precaution, replaced the old APT key, created separate APT/RPM keys, re-signed repositories and is moving signing into AWS KMS outside GitHub Actions; releases remain paused during restoration **Source:** [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/) **Status:** Confirmed Redis response statement
-- **Claim:** No Redis Cloud production database or service was affected and no attacker access to systems running customer databases was found; packages.redis.io users need the new signing key before their next install or update **Source:** [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/) **Status:** Confirmed Redis customer guidance
-- **Claim:** The event represents broader software-supply-chain risk despite no confirmed package tampering **Source:** [BleepingComputer](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/), [SecurityWeek](https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/) **Status:** Secondary interpretation
-- **Claim:** Any impact beyond Redis’s completed findings, including broad downstream compromise, actors or victims **Source:** No approved primary source supplied **Status:** Not claimed; uncertain
+- [Redis incident update](https://redis.io/blog/security-incident-redis-development-systems-122026/)
+- [BleepingComputer](https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/)
+- [SecurityWeek](https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/)

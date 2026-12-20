@@ -49,7 +49,7 @@ export function StudioHome() {
         <div className="ink-actions"><StudioLink href="/projects/">Projects</StudioLink><StudioLink href="/blog/">Writeups</StudioLink></div>
       </div>
       <div className="ink-stage">
-        <Seven pose="presenting" label="Seven presenting the lab notebook" height={465} mobileHeight={320} priority/>
+        <Seven pose="presenting" label="Seven presenting 117 SecOps projects" height={465} mobileHeight={320} priority/>
         <img className="ink-laptop" src="/images/modes/studio/laptop.svg" alt=""/>
         <b>Detection</b><b>Cloud security</b><b>Lab notes</b>
       </div>

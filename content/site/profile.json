@@ -1,14 +1,14 @@
 {
   "name": "Samson Otori",
   "handle": "samson_otori",
-  "headline": "Junior SOC Engineer",
+  "headline": "Cybersecurity Professional",
   "idCard": {
-    "role": "Cybersecurity Analyst",
+    "role": "Cybersecurity Professional",
     "specialty": "SOC Analyst | Security Engineer",
     "portfolio": "www.117secops.com",
     "status": "Active"
   },
-  "summary": "Junior SOC Engineer focused on detection, investigation and practical security engineering. 117secops is my public lab notebook for defensive and offensive security work.",
+  "summary": "I'm a cybersecurity professional with a passion for understanding how systems work and how to protect them. On 117 SecOps, I document my projects and share updates from my lab and cybersecurity news.",
   "story": [
     "My journey into cybersecurity wasn't planned; it evolved from curiosity, determination, and a deep desire to solve real-world problems.",
     "I started out working behind the scenes, fixing backend issues at Reelin formerly Versuspay, learning how systems run, and helping to keep things working smoothly. Over time, I found myself drawn to the deeper layers, how things could break, what made them vulnerable, and how to protect them.",
@@ -35,7 +35,7 @@
   ],
   "experience": [
     {
-      "title": "Junior SOC Engineer",
+      "title": "Cybersecurity Professional",
       "company": "Tailor Made Technologies",
       "period": "Jul 2026 - Present",
       "description": "United Kingdom (Full-time)",
@@ -158,8 +158,8 @@
   ],
   "expertise": [
     {
-      "area": "Offensive Security",
-      "description": "Specialized in identifying vulnerabilities and security weaknesses through ethical hacking and penetration testing.",
+      "area": "Security Testing",
+      "description": "Identifying security weaknesses through vulnerability assessments and penetration testing.",
       "skills": [
         "Penetration Testing",
         "Vulnerability Assessment",
