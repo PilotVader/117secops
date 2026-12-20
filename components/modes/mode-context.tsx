@@ -24,14 +24,10 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
   const switched = useRef(false)
 
   useLayoutEffect(() => {
+    // Only a new document reads the URL. Back and Forward navigate content
+    // within this provider, even when a history entry has an older mode query.
     const initial = document.documentElement.dataset.mode
     setModeState(isSiteMode(initial) ? initial : DEFAULT_MODE)
-    function restore() {
-      const query = new URLSearchParams(location.search).get("mode")
-      setModeState(isSiteMode(query) ? query : DEFAULT_MODE)
-    }
-    window.addEventListener("popstate", restore)
-    return () => window.removeEventListener("popstate", restore)
   }, [])
 
   useLayoutEffect(() => {

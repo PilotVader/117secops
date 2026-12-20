@@ -164,7 +164,7 @@ export default function BlogPostPage({ slug }: BlogPostPageProps) {
               </span>
               <span className="flex items-center gap-1">
                 <User className="w-4 h-4" />
-                By: Otori Samson, Cybersecurity Analyst
+                By: Samson Otori, Cybersecurity Professional
               </span>
             </div>
 

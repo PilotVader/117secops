@@ -30,7 +30,7 @@ export function AuthorBio() {
         </div>
       </div>
       <div className="mt-3 text-[14px] leading-6 text-zinc-600 dark:text-zinc-400 md:text-[15px]">
-        Shares practical defensive security and real-world incident analysis through 117SecOps.
+        I’m passionate about cybersecurity. On 117 SecOps, I document my projects, share updates from my lab and cover cybersecurity news.
       </div>
     </section>
   )

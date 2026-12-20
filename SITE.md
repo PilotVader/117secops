@@ -18,7 +18,7 @@ Last updated 16 December 2026 for the five-mode release.
 
 Source: his LinkedIn, December 2026.
 
-- **Current role:** Junior SOC Engineer, Tailor Made Technologies (full-time, UK), Jul 2026 to present. Work covers SIEM/EDR/IDS monitoring and investigation, client incident reports, security guidance, and Cyber Essentials / Cyber Essentials Plus assessments.
+- **Current role:** Cybersecurity Professional, Tailor Made Technologies (full-time, UK), Jul 2026 to present. Work covers SIEM/EDR/IDS monitoring and investigation, client incident reports, security guidance, and Cyber Essentials / Cyber Essentials Plus assessments.
 - **SOC Analyst (internship), MYDFIR**, Jan 2026 to Jun 2026, remote (Canada). Defender XDR, Sentinel, Splunk, Sysmon, Windows Event Logs, incident reports.
 - **Cyber Security Analyst (internship), LOG(N) Pacific**, Aug 2025 to Dec 2025, remote. Vulnerability management, DISA STIG compliance with Tenable, PowerShell remediation, EDR threat hunting, custom MDE rules, NSG hardening, Azure Workbooks.
 - **Earlier roles** (already on the About page): Softdroom (May 2022 to Oct 2023), Transmission Company of Nigeria (Jun 2021 to Apr 2022), Versuspay / Reelin (Mar 2020 to May 2021), HiiT plc internship (2018).

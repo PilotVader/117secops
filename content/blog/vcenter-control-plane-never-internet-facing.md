@@ -111,10 +111,8 @@ The more systems a tool can control, the less acceptable it is to expose that to
 
 The control plane is where the estate takes instructions. Protecting it is not an optional extra. It is the foundation underneath the rest of the security programme.
 
-## Sources and claim ledger
+## Sources
 
-- **Claim:** VMSA-2026-0011 remains open; CVE-2026-123903 is Critical with maximum CVSSv3 9.8, an authentication bypass in VMware Directory Service, network access may bypass authentication, and no workaround is listed **Source:** [Broadcom security advisory](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626) **Status:** Confirmed vendor claim
-- **Claim:** Fixed targets are vCenter 9.1.2 for 9.1.x, 9.0.2.0300 for 9.0.x, 8.0 U3m and VMware Cloud Foundation 5.x 5.2.5; vCenter 7.0 follows Broadcom Support under extended support **Source:** [Broadcom security advisory](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626) **Status:** Confirmed vendor remediation guidance
-- **Claim:** The Canadian Centre reports that CISA added CVE-2026-123903 to KEV on 15 December **Source:** [Canadian Centre for Cyber Security advisory](https://www.cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1203) **Status:** Confirmed government reporting; not an actor or victim claim
-- **Claim:** Control of vCenter can expose the virtual machines and hosts it manages **Source:** [Cal-CSIC advisory](https://www.caloes.ca.gov/wp-content/uploads/CSIC_Cyber_Advisory_Authentication-Bypass-Vulnerability-in-Broadcom-VMware-vCenter-Server.pdf) **Status:** Government explanation of operational impact, not evidence of a named incident
-- **Claim:** A specific actor, victim list or universal guest-VM compromise **Source:** No primary source supplied **Status:** Not claimed; uncertain
+- [Broadcom security advisory](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626)
+- [Canadian Centre for Cyber Security advisory](https://www.cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1203)
+- [Cal-CSIC advisory](https://www.caloes.ca.gov/wp-content/uploads/CSIC_Cyber_Advisory_Authentication-Bypass-Vulnerability-in-Broadcom-VMware-vCenter-Server.pdf)
