@@ -4,6 +4,7 @@ import { useState, useMemo, useRef } from "react"
 import { motion } from "framer-motion"
 import { BlogCard } from "./BlogCard"
 import { CategoryFilter } from "./CategoryFilter"
+import { useBlogCategory } from "@/components/blog/useBlogCategory"
 import { getAllBlogPosts, getCategoryCounts } from "@/lib/blog"
 import type { BlogPost } from "./BlogCard"
 import Link from "next/link"
@@ -17,22 +18,22 @@ import { BlogPagination } from "./BlogPagination"
 const POSTS_PER_PAGE = 8
 
 export function BlogHomePage() {
-  const [selectedCategory, setSelectedCategory] = useState("All")
   const [currentPage, setCurrentPage] = useState(1)
   const listTopRef = useRef<HTMLDivElement>(null)
 
   const allPosts = getAllBlogPosts()
   const categoryCounts = getCategoryCounts()
+  const [selectedCategory, setSelectedCategory] = useBlogCategory(categoryCounts)
 
   const getCategoryColor = (category: string) => {
     switch (category.toLowerCase()) {
       case "foundations":
         return "bg-blue-600/20 text-blue-400 border-blue-600/30"
-      case "incidents":
+      case "threats & incidents":
         return "bg-red-600/20 text-red-400 border-red-600/30"
-      case "trends":
+      case "trends & analysis":
         return "bg-purple-600/20 text-purple-400 border-purple-600/30"
-      case "insights":
+      case "tools & technology":
         return "bg-green-600/20 text-green-400 border-green-600/30"
       case "resources":
         return "bg-orange-600/20 text-orange-400 border-orange-600/30"

@@ -89,11 +89,11 @@ export function blogBadgeClass(category: string) {
   switch (category.toLowerCase()) {
     case "foundations":
       return "border-blue-600/30 bg-blue-600/10 text-blue-700 dark:text-blue-300"
-    case "incidents":
+    case "threats & incidents":
       return "border-red-600/30 bg-red-600/10 text-red-700 dark:text-red-300"
-    case "trends":
+    case "trends & analysis":
       return "border-purple-600/30 bg-purple-600/10 text-purple-700 dark:text-purple-300"
-    case "insights":
+    case "tools & technology":
       return "border-green-600/30 bg-green-600/10 text-green-700 dark:text-green-300"
     case "resources":
       return "border-orange-600/30 bg-orange-600/10 text-orange-700 dark:text-orange-300"

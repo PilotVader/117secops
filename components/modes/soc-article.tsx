@@ -13,9 +13,11 @@ import type { BlogPost } from "@/components/blog/BlogCard"
 
 function tone(category: string) {
   switch (category.toLowerCase()) {
-    case "incidents": return "red"
+    case "threats & incidents": return "red"
     case "foundations": return "blue"
-    case "insights": return "green"
+    case "tools & technology": return "green"
+    case "trends & analysis": return "amber"
+    case "resources": return "amber"
     case "ai & automation": return "violet"
     default: return "amber"
   }
@@ -39,7 +41,7 @@ export function SocArticle({ post, allPosts, active }: { post: BlogPost; allPost
   const related = allPosts.filter((item) => item.category === post.category && item.slug !== post.slug).slice(0, 3)
   const previous = allPosts[index + 1]
   const next = allPosts[index - 1]
-  const incident = post.category.toLowerCase() === "incidents"
+  const incident = post.category.toLowerCase() === "threats & incidents"
 
   const pageUrl = () => (typeof window !== "undefined" ? window.location.href.split("?")[0] : `https://117secops.com/blog/${post.slug}/`)
   const share = (target: "x" | "linkedin" | "facebook") => {

@@ -66,18 +66,18 @@
     ],
     "blog": [
       {
-        "name": "incidents",
-        "label": "Incidents",
-        "count": 8
-      },
-      {
-        "name": "insights",
-        "label": "Insights",
-        "count": 5
+        "name": "threats-incidents",
+        "label": "Threats & Incidents",
+        "count": 9
       },
       {
         "name": "foundations",
         "label": "Foundations",
+        "count": 4
+      },
+      {
+        "name": "trends-analysis",
+        "label": "Trends & Analysis",
         "count": 4
       },
       {
@@ -91,8 +91,8 @@
         "count": 1
       },
       {
-        "name": "trends",
-        "label": "Trends",
+        "name": "tools-technology",
+        "label": "Tools & Technology",
         "count": 1
       }
     ]
@@ -1622,8 +1622,8 @@
     {
       "slug": "cisco-secure-email-gateway-email-filter-foothold",
       "title": "When the Email Filter Becomes the Foothold",
-      "category": "Incidents",
-      "folder": "incidents",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2026-12-18",
       "year": "2026",
       "readTime": 7,
@@ -1642,8 +1642,8 @@
     {
       "slug": "redis-supply-chain-incident-without-package-tampering",
       "title": "A Supply-Chain Incident Without Package Tampering Is Still a Supply-Chain Warning",
-      "category": "Incidents",
-      "folder": "incidents",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2026-12-18",
       "year": "2026",
       "readTime": 8,
@@ -1662,8 +1662,8 @@
     {
       "slug": "vcenter-control-plane-never-internet-facing",
       "title": "Why the Hypervisor Control Plane Must Never Be Internet-Facing",
-      "category": "Incidents",
-      "folder": "incidents",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2026-12-18",
       "year": "2026",
       "readTime": 7,
@@ -1729,8 +1729,8 @@
     {
       "slug": "nemesiis-asp-net-iis-patch-restart-investigate",
       "title": "NemesIIS: Patch, Restart, Then Investigate Your ASP.NET Servers",
-      "category": "Incidents",
-      "folder": "incidents",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2026-12-13",
       "year": "2026",
       "readTime": 8,
@@ -1753,8 +1753,8 @@
     {
       "slug": "one-email-mailbox-access-exchange-xss",
       "title": "How One Email Can Become Mailbox Access Without Stealing a Password",
-      "category": "Incidents",
-      "folder": "incidents",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2026-12-12",
       "year": "2026",
       "readTime": 8,
@@ -1776,8 +1776,8 @@
     {
       "slug": "ai-powered-attacks-2026",
       "title": "AI-Powered Attacks: How Threat Actors Are Using AI in 2026",
-      "category": "Insights",
-      "folder": "insights",
+      "category": "Trends & Analysis",
+      "folder": "trends-analysis",
       "date": "2026-04-24",
       "year": "2026",
       "readTime": 10,
@@ -1816,8 +1816,8 @@
     {
       "slug": "practical-soc-analyst-toolkit-2026",
       "title": "A Practical SOC Analyst Toolkit: What to Bookmark, Automate, and Ignore in 2026",
-      "category": "Insights",
-      "folder": "insights",
+      "category": "Tools & Technology",
+      "folder": "tools-technology",
       "date": "2026-03-08",
       "year": "2026",
       "readTime": 12,
@@ -1854,8 +1854,8 @@
     {
       "slug": "moveit-transfer-exploitation-2026",
       "title": "MOVEit Transfer Exploitation: How One Zero-Day Caused Hundreds of Data Breaches",
-      "category": "Incidents",
-      "folder": "incidents",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2026-02-23",
       "year": "2026",
       "readTime": 10,
@@ -1874,8 +1874,8 @@
     {
       "slug": "alert-fatigue-process-problem-2026",
       "title": "Alert Fatigue Is a Process Problem, Not a Tool Problem",
-      "category": "Insights",
-      "folder": "insights",
+      "category": "Trends & Analysis",
+      "folder": "trends-analysis",
       "date": "2026-02-16",
       "year": "2026",
       "readTime": 9,
@@ -1892,8 +1892,8 @@
     {
       "slug": "identity-based-attacks-primary-breach-vector-2026",
       "title": "Why Identity-Based Attacks Are Replacing Exploits as the Primary Breach Vector",
-      "category": "Insights",
-      "folder": "insights",
+      "category": "Trends & Analysis",
+      "folder": "trends-analysis",
       "date": "2026-02-09",
       "year": "2026",
       "readTime": 10,
@@ -1910,8 +1910,8 @@
     {
       "slug": "snowflake-customer-data-breaches-2024",
       "title": "Snowflake Customer Data Breaches: How Stolen Credentials Led to Mass Data Exposure",
-      "category": "Incidents",
-      "folder": "incidents",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2026-02-02",
       "year": "2026",
       "readTime": 10,
@@ -1947,8 +1947,8 @@
     {
       "slug": "detection-speed-over-prevention-2026",
       "title": "Detection Speed Over Prevention: The Security Mindset Defining 2026",
-      "category": "Trends",
-      "folder": "trends",
+      "category": "Trends & Analysis",
+      "folder": "trends-analysis",
       "date": "2026-01-19",
       "year": "2026",
       "readTime": 8,
@@ -1965,8 +1965,8 @@
     {
       "slug": "goshen-medical-centre-data-breach-sep-2025",
       "title": "Goshen Medical Centre Data Breach (Sep 2025): What Happened, Why Healthcare Is a High-Risk Target, and Incident Response Lessons",
-      "category": "Incidents",
-      "folder": "incidents",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2026-01-12",
       "year": "2026",
       "readTime": 8,
@@ -1984,8 +1984,8 @@
     {
       "slug": "cve-2025-9074-docker-desktop-vulnerability",
       "title": "Breaking Out: Understanding CVE-2025-9074 in Docker Desktop",
-      "category": "Insights",
-      "folder": "insights",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
       "date": "2025-09-04",
       "year": "2025",
       "readTime": 5,

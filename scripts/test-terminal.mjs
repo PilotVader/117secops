@@ -85,12 +85,12 @@ const pageAllCards = cards(pageProjects)
     if (up.cwd.join("/") !== f.slice(0, -1).join("/")) bad.push(f.join("/") + " (cd ..)")
   }
   check(`cd into all ${folders.length} folders, ls, cd ..`, bad.length === 0, bad.join(", "))
-  check("cd ~ goes home", exec("cd ~", ["blog", "incidents"]).cwd.length === 0)
-  check("cd / goes home", exec("cd /", ["blog", "incidents"]).cwd.length === 0)
+  check("cd ~ goes home", exec("cd ~", ["blog", "threats-incidents"]).cwd.length === 0)
+  check("cd / goes home", exec("cd /", ["blog", "threats-incidents"]).cwd.length === 0)
   check("cd with no argument goes home", exec("cd", ["blog"]).cwd.length === 0)
-  check("cd blog/incidents then pwd", text(exec("pwd", exec("cd blog/incidents").cwd).lines) === "~/blog/incidents")
-  check("prompt shape", term.prompt(["blog", "incidents"]) === "user@117secops:~/blog/incidents$", term.prompt(["blog", "incidents"]))
-  check("cd projects works from another folder", exec("cd projects", ["blog", "incidents"]).cwd.join("/") === "projects")
+  check("cd blog/threats-incidents then pwd", text(exec("pwd", exec("cd blog/threats-incidents").cwd).lines) === "~/blog/threats-incidents")
+  check("prompt shape", term.prompt(["blog", "threats-incidents"]) === "user@117secops:~/blog/threats-incidents$", term.prompt(["blog", "threats-incidents"]))
+  check("cd projects works from another folder", exec("cd projects", ["blog", "threats-incidents"]).cwd.join("/") === "projects")
   check("cd into a file is refused", text(exec("cd about/bio").lines).includes("not a folder"))
 }
 
@@ -110,7 +110,7 @@ const pageAllCards = cards(pageProjects)
   e = nav(`open ${post.slug}`)
   check(`open <post slug> -> /blog/${post.slug}/`, e && e.route === `/blog/${post.slug}/`, JSON.stringify(e))
   for (const page of index.pages) {
-    e = nav(`open ${page.slug}`, ["blog", "incidents"])
+    e = nav(`open ${page.slug}`, ["blog", "threats-incidents"])
     check(`open ${page.slug} -> ${page.route}`, e && e.route === page.route, JSON.stringify(e))
   }
   e = nav("open rialwrites")
@@ -180,7 +180,7 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   check("tab: 'cd projects/blu' -> 'cd projects/blue-team/'", term.complete("cd projects/blu", st).value === "cd projects/blue-team/", term.complete("cd projects/blu", st).value)
   const c = term.complete("open project-6-4", st)
   check("tab: slug completion for open", c.value.startsWith("open project-6-4-"), c.value)
-  check("tab: blog/inc -> blog/incidents/", term.complete("ls blog/inc", st).value === "ls blog/incidents/")
+  check("tab: blog/thr -> blog/threats-incidents/", term.complete("ls blog/thr", st).value === "ls blog/threats-incidents/")
   check("did-you-mean for 'lss'", /Did you mean ls/.test(text(exec("lss").lines)), text(exec("lss").lines))
   check("did-you-mean for 'cd projcts'", /Did you mean projects/.test(text(exec("cd projcts").lines)), text(exec("cd projcts").lines))
   check("did-you-mean for 'open abuot'", /about/.test(text(exec("open abuot").lines)), text(exec("open abuot").lines))
@@ -220,8 +220,8 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   const personal = new RegExp(`${first}|${last}|${profile.handle}`, "i")
   check("prompt is user@117secops:~/projects$", term.prompt(["projects"]) === "user@117secops:~/projects$", term.prompt(["projects"]))
   check("prompt at root is user@117secops:~$", term.prompt([]) === "user@117secops:~$")
-  const r = exec("cd blog/incidents")
-  check("prompt follows cwd after cd", term.prompt(r.cwd) === "user@117secops:~/blog/incidents$", term.prompt(r.cwd))
+  const r = exec("cd blog/threats-incidents")
+  check("prompt follows cwd after cd", term.prompt(r.cwd) === "user@117secops:~/blog/threats-incidents$", term.prompt(r.cwd))
   check("welcome text has no personal name", !personal.test(text(term.welcome())), text(term.welcome()).split("\n")[0])
   check("index user is anonymous", index.user.name === "user" && !personal.test(JSON.stringify(index.user)), JSON.stringify(index.user))
   const ui = fs.readFileSync(path.join(root, "components/terminal-interface.tsx"), "utf8")
@@ -326,8 +326,8 @@ for (const word of ["wazuh", "ransomware", "soc"]) {
   const item = items[0]
   const res2 = term.execute(item.command, { cwd: [], history: [] })
   check("clicking a tree item runs cat through the engine", item.command.startsWith("cat ~/projects/blue-team/") && text(res2.lines).includes("link: /projects/"), item.command)
-  const deep = term.treeRows(["blog", "incidents"])
-  check("tree follows a deeper cd (blog/incidents current, blog open)", deep.find((r) => r.current)?.key === "blog/incidents" && deep.find((r) => r.key === "blog").expanded && !deep.find((r) => r.key === "projects").expanded)
+  const deep = term.treeRows(["blog", "threats-incidents"])
+  check("tree follows a deeper cd (blog/threats-incidents current, blog open)", deep.find((r) => r.current)?.key === "blog/threats-incidents" && deep.find((r) => r.key === "blog").expanded && !deep.find((r) => r.key === "projects").expanded)
   check("tree keys are unique", new Set(rows2.map((r) => r.key)).size === rows2.length)
 }
 

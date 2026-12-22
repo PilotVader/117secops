@@ -18,11 +18,11 @@ export function CyberFeaturedBlogPosts({ blogPosts }: CyberFeaturedBlogPostsProp
     switch (category.toLowerCase()) {
       case "foundations":
         return { color: '#2563eb' } // blue-600
-      case "incidents":
+      case "threats & incidents":
         return { color: '#dc2626' } // red-600
-      case "trends":
+      case "trends & analysis":
         return { color: '#a855f7' } // purple-600
-      case "insights":
+      case "tools & technology":
         return { color: '#16a34a' } // green-600
       case "resources":
         return { color: '#ea580c' } // orange-600

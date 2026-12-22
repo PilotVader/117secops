@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, MotionConfig, motion } from "framer-motion"
 import { ArrowRight, ChevronLeft, ChevronRight, Clock } from "lucide-react"
+import { useBlogCategory } from "@/components/blog/useBlogCategory"
 import { getAllBlogPosts, getCategoryCounts } from "@/lib/blog"
 import { Seven } from "./seven-rig"
 import { caseDate, intelIdMap, scrollBehavior } from "./case-utils"
@@ -28,9 +29,11 @@ type Tone = "blue" | "red" | "green" | "amber" | "violet"
 
 function tone(category: string): Tone {
   switch (category.toLowerCase()) {
-    case "incidents": return "red"
+    case "threats & incidents": return "red"
     case "foundations": return "blue"
-    case "insights": return "green"
+    case "tools & technology": return "green"
+    case "trends & analysis": return "amber"
+    case "resources": return "amber"
     case "ai & automation": return "violet"
     default: return "amber"
   }
@@ -40,7 +43,7 @@ export function SocIntelFeed() {
   const posts = getAllBlogPosts()
   const counts = getCategoryCounts()
   const categories = useMemo(() => Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)), [counts])
-  const [filter, setFilter] = useState("All")
+  const [filter, setFilter] = useBlogCategory(counts)
   const [query, setQuery] = useState("")
   const term = query.trim().toLowerCase()
   const [page, setPage] = useState(1)
@@ -85,7 +88,7 @@ export function SocIntelFeed() {
               <dl className="scb-metrics">
                 <div><dt>reports</dt><dd>{posts.length}</dd></div>
                 <div><dt>sources</dt><dd>{categories.length}</dd></div>
-                <div><dt>incidents</dt><dd>{counts["Incidents"] ?? 0}</dd></div>
+                <div><dt>incidents</dt><dd>{counts["Threats & Incidents"] ?? 0}</dd></div>
                 <div><dt>read time</dt><dd>{minutes}m</dd></div>
               </dl>
             </motion.div>

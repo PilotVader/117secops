@@ -21,11 +21,11 @@ const getCategoryColor = (category: string) => {
   switch (category.toLowerCase()) {
     case "foundations":
       return "bg-blue-600/20 text-blue-400 border-blue-600/30"
-    case "incidents":
+    case "threats & incidents":
       return "bg-red-600/20 text-red-400 border-red-600/30"
-    case "trends":
+    case "trends & analysis":
       return "bg-purple-600/20 text-purple-400 border-purple-600/30"
-    case "insights":
+    case "tools & technology":
       return "bg-green-600/20 text-green-400 border-green-600/30"
     case "resources":
       return "bg-orange-600/20 text-orange-400 border-orange-600/30"
