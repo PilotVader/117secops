@@ -3,7 +3,7 @@ title: "AI-Powered Attacks: How Threat Actors Are Using AI in 2026"
 date: "2026-04-24"
 excerpt: "Launching a sophisticated cyberattack once required great technical skill and patience. In 2026, the primary barrier is a small amount of capital. AI has not created new categories of attack — it has removed the friction that used to slow attackers down."
 author: "Samson Otori"
-category: "Insights"
+category: "Trends & Analysis"
 image: "/images/blog/ai-powered-attacks-2026/header.png"
 tags: ["AI", "Cybersecurity", "Threat Actors", "2026"]
 readTime: 10

@@ -3,7 +3,7 @@ title: "A Practical SOC Analyst Toolkit: What to Bookmark, Automate, and Ignore 
 date: "2026-03-08"
 excerpt: "As the attack surface expands across identity, complex cloud and SaaS environments, and AI-assisted threats, SOC analysts face severe tool sprawl that has dramatically increased their cognitive load."
 author: "Samson Otori"
-category: "Insights"
+category: "Tools & Technology"
 image: "/images/blog/practical-soc-analyst-toolkit-2026/header.png"
 tags: [
     "SOC Operations",

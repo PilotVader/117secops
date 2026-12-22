@@ -4,7 +4,7 @@ date: "2026-12-18"
 excerpt: "Redis’s development-system breach shows why the software supply chain includes repositories, CI workflows, signing keys and release controls, not only the packages customers download."
 seoDescription: "The Redis development-system breach explained in plain English: what happened, why CI and signing systems matter, and how defenders can reduce software supply-chain risk."
 author: "Samson Otori"
-category: "Incidents"
+category: "Threats & Incidents"
 readTime: 8
 image: "/images/blog/redis-development-systems/redis-hero-code-to-release-16x9.png"
 imageAlt: "Software pipeline from source repository through CI workflow, build and signing key to release. The upstream area is marked as investigated, keys are shown replaced, and the release stays intact. Caption: Redis found no modified or published products; the pipeline still matters."

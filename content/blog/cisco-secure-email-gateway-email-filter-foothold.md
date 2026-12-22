@@ -4,7 +4,7 @@ date: "2026-12-18"
 excerpt: "A Cisco Secure Email Gateway flaw shows why security appliances need the same urgent patching, logging and incident-response attention as the systems they protect."
 seoDescription: "Cisco Secure Email Gateway CVE-2026-131530 explained: why a CVSS 6.5 flaw received a Critical impact rating, what defenders should check, and what not to assume."
 author: "Samson Otori"
-category: "Incidents"
+category: "Threats & Incidents"
 readTime: 7
 image: "/images/blog/cisco-secure-email-gateway/cisco-seg-hero-filter-boundary-16x9.png"
 imageAlt: "Inbound email flows through a Cisco Secure Email Gateway on the network boundary. The gateway shows an applied update and sends logs to an external collector. Caption: a security control is still an attack surface."

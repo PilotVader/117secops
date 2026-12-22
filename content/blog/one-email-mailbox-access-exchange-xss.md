@@ -4,7 +4,7 @@ date: "2026-12-12"
 excerpt: "A critical Microsoft Exchange Server flaw shows how a crafted email can turn a normal Outlook on the web session into a mailbox-access risk. Here is what beginners, small organisations, and home-lab builders need to know."
 seoDescription: "A beginner-friendly guide to CVE-2026-145693, an actively exploited Exchange Server XSS flaw that can let attackers read or send email through a victim’s OWA session."
 author: "Samson Otori"
-category: "Incidents"
+category: "Threats & Incidents"
 readTime: 8
 image: "/images/blog/exchange-owa-session-hijack-2026/email-to-mailbox-access.svg"
 imageAlt: "How one email turns into mailbox access"
