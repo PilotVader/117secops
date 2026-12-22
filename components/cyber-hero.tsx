@@ -17,6 +17,43 @@ function particle(i: number, salt: number) {
   return Math.round((x - Math.floor(x)) * 1000) / 1000
 }
 
+function ClassicBackground() {
+  // Wait for hydration and the motion preference before requesting any media.
+  const [reduceMotion, setReduceMotion] = useState<boolean | null>(null)
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => setReduceMotion(preference.matches)
+    sync()
+    preference.addEventListener("change", sync)
+    return () => preference.removeEventListener("change", sync)
+  }, [])
+
+  if (reduceMotion === null) return null
+  const poster = "/media/room-anime-poster.jpg"
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+      {reduceMotion ? (
+        <img src={poster} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster={poster}
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          <source src="/media/room-anime-loop-1080p.webm" type="video/webm" />
+          <source src="/media/room-anime-loop-1080p.mp4" type="video/mp4" />
+        </video>
+      )}
+      <div className="absolute inset-0 bg-background/70" />
+    </div>
+  )
+}
+
 export function CyberHero() {
   const { mode } = useSiteMode()
   const Heading = mode === "studio" || mode === "reader" ? "h2" : "h1"
@@ -90,24 +127,30 @@ export function CyberHero() {
   return (
     <>
       <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-        {/* Matrix background effect */}
-        <div className="absolute inset-0 matrix-bg opacity-50" />
-        
-        {/* Floating particles */}
-        <div className="absolute inset-0">
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-1 h-1 bg-primary rounded-full opacity-20 animate-float"
-              style={{
-                left: `${particle(i, 1) * 100}%`,
-                top: `${particle(i, 2) * 100}%`,
-                animationDelay: `${particle(i, 3) * 3}s`,
-                animationDuration: `${3 + particle(i, 4) * 2}s`,
-              }}
-            />
-          ))}
-        </div>
+        {mode === "classic" ? (
+          <ClassicBackground />
+        ) : (
+          <>
+            {/* Matrix background effect */}
+            <div className="absolute inset-0 matrix-bg opacity-50" />
+
+            {/* Floating particles */}
+            <div className="absolute inset-0">
+              {[...Array(20)].map((_, i) => (
+                <div
+                  key={i}
+                  className="absolute w-1 h-1 bg-primary rounded-full opacity-20 animate-float"
+                  style={{
+                    left: `${particle(i, 1) * 100}%`,
+                    top: `${particle(i, 2) * 100}%`,
+                    animationDelay: `${particle(i, 3) * 3}s`,
+                    animationDuration: `${3 + particle(i, 4) * 2}s`,
+                  }}
+                />
+              ))}
+            </div>
+          </>
+        )}
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
           {/* Status badges */}
