@@ -3,7 +3,7 @@ title: "Snowflake Customer Data Breaches: How Stolen Credentials Led to Mass Dat
 date: "2026-02-02"
 excerpt: "An analysis of the mid-2024 identity-centric campaign that targeted Snowflake customer environments, highlighting the shift toward identity as the new perimeter."
 author: "Samson Otori"
-category: "Incidents"
+category: "Threats & Incidents"
 image: "/images/blog/snowflake-breach-2024/header.jpg"
 tags: [
   "Data Breach",

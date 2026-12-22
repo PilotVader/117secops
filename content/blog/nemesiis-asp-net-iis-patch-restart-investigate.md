@@ -4,7 +4,7 @@ date: "2026-12-13"
 excerpt: "CVE-2026-142748 is a critical, actively exploited flaw in the runtime-compilation pipeline used by classic ASP.NET on .NET Framework. Learn who is exposed, why a reboot matters, and what to investigate after patching."
 seoDescription: "A beginner-friendly guide to NemesIIS, CVE-2026-142748: affected classic ASP.NET/.NET Framework systems, patching, reboot requirements, and safe post-compromise checks."
 author: "Samson Otori"
-category: "Incidents"
+category: "Threats & Incidents"
 readTime: 8
 image: "/images/blog/nemesiis-iis-2026/nemesiis-hero-v2-16x9.png"
 imageAlt: "Illustration of a glowing server rack in a dark server room, with a network cable running out of frame. A green protective shield covers the rack and a circular restart symbol glows above it. A security analyst in a purple hoodie studies a tablet beside a cart of log printouts lit by an amber lamp. Patch, restart, then investigate."

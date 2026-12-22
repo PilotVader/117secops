@@ -3,7 +3,7 @@ title: "Alert Fatigue Is a Process Problem, Not a Tool Problem"
 date: "2026-02-16"
 excerpt: "Alert fatigue persists not because detection technologies are incapable, but because detection engineering, triage processes, prioritisation models and ownership structures are misaligned with operational reality."
 author: "Samson Otori"
-category: "Insights"
+category: "Trends & Analysis"
 image: "/images/blog/alert-fatigue-2026/header.png"
 tags: [
     "Alert Fatigue",

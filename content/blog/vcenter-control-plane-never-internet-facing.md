@@ -4,7 +4,7 @@ date: "2026-12-18"
 excerpt: "A critical VMware vCenter authentication bypass shows why infrastructure management interfaces belong behind restricted admin access, and why patching must be followed by careful review."
 seoDescription: "VMware vCenter CVE-2026-123903 explained in plain English: affected versions, why the control plane matters, and safe defensive checks for teams and homelabs."
 author: "Samson Otori"
-category: "Incidents"
+category: "Threats & Incidents"
 readTime: 7
 image: "/images/blog/vcenter-control-plane/vcenter-hero-control-plane-16x9.png"
 imageAlt: "Diagram of a vCenter control plane behind a network boundary. The public internet stops at the wall; only an admin access path reaches the control desk, which manages a row of virtual machines. Caption: keep management off the internet, patch, then review."

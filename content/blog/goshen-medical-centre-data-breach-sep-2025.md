@@ -3,7 +3,7 @@ title: "Goshen Medical Centre Data Breach (Sep 2025): What Happened, Why Healthc
 date: "2026-01-12"
 excerpt: "An analysis of the Goshen Medical Centre data breach, exposing 456,385 records. We explore the timeline, the risks of PHI, and key incident response lessons for SOC teams."
 author: "Samson Otori"
-category: "Incidents"
+category: "Threats & Incidents"
 image: "/images/blog/goshen-medical-breach/IMG-20260110-WA0009.jpg"
 tags: ["Data Breach", "Healthcare Security", "Incident Response", "Ransomware", "HIPAA", "SOC Analysis"]
 readTime: 8

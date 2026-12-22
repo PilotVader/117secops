@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
-import { Shield, TrendingUp, Lightbulb, BookOpen, AlertTriangle, Zap, Sparkles } from "lucide-react"
+import { Shield, TrendingUp, Wrench, BookOpen, AlertTriangle, Zap, Sparkles } from "lucide-react"
 
 export interface CategoryFilterProps {
   selectedCategory: string
@@ -13,9 +13,9 @@ export interface CategoryFilterProps {
 const categories = [
   { id: "All", label: "All", icon: Shield },
   { id: "Foundations", label: "Foundations", icon: BookOpen },
-  { id: "Incidents", label: "Incidents", icon: AlertTriangle },
-  { id: "Trends", label: "Trends", icon: TrendingUp },
-  { id: "Insights", label: "Insights", icon: Lightbulb },
+  { id: "Threats & Incidents", label: "Threats & Incidents", icon: AlertTriangle },
+  { id: "Trends & Analysis", label: "Trends & Analysis", icon: TrendingUp },
+  { id: "Tools & Technology", label: "Tools & Technology", icon: Wrench },
   { id: "Resources", label: "Resources", icon: Zap },
   { id: "AI & Automation", label: "AI & Automation", icon: Sparkles },
 ]
@@ -34,11 +34,11 @@ export function CategoryFilter({ selectedCategory, onCategoryChange, categoryCou
     switch (categoryId) {
       case "Foundations":
         return "hover:bg-blue-600/20 hover:text-blue-400 hover:border-blue-600/30"
-      case "Incidents":
+      case "Threats & Incidents":
         return "hover:bg-red-600/20 hover:text-red-400 hover:border-red-600/30"
-      case "Trends":
+      case "Trends & Analysis":
         return "hover:bg-purple-600/20 hover:text-purple-400 hover:border-purple-600/30"
-      case "Insights":
+      case "Tools & Technology":
         return "hover:bg-green-600/20 hover:text-green-400 hover:border-green-600/30"
       case "Resources":
         return "hover:bg-orange-600/20 hover:text-orange-400 hover:border-orange-600/30"
@@ -55,11 +55,11 @@ export function CategoryFilter({ selectedCategory, onCategoryChange, categoryCou
     switch (categoryId) {
       case "Foundations":
         return "bg-blue-600/20 text-blue-400 border-blue-600/30"
-      case "Incidents":
+      case "Threats & Incidents":
         return "bg-red-600/20 text-red-400 border-red-600/30"
-      case "Trends":
+      case "Trends & Analysis":
         return "bg-purple-600/20 text-purple-400 border-purple-600/30"
-      case "Insights":
+      case "Tools & Technology":
         return "bg-green-600/20 text-green-400 border-green-600/30"
       case "Resources":
         return "bg-orange-600/20 text-orange-400 border-orange-600/30"

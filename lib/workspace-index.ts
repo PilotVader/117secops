@@ -56,9 +56,11 @@ const clip = (text: string, size: number) => {
 
 function intelTone(category: string) {
   switch (category.toLowerCase()) {
-    case "incidents": return "red"
+    case "threats & incidents": return "red"
     case "foundations": return "blue"
-    case "insights": return "green"
+    case "tools & technology": return "green"
+    case "trends & analysis": return "amber"
+    case "resources": return "amber"
     case "ai & automation": return "violet"
     default: return "amber"
   }

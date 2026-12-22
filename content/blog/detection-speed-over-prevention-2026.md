@@ -3,7 +3,7 @@ title: "Detection Speed Over Prevention: The Security Mindset Defining 2026"
 date: "2026-01-19"
 excerpt: "A deep dive into why 2026 marks the shift from prevention-first to detection-first security strategies, and how SOC teams must adapt."
 author: "Samson Otori"
-category: "Trends"
+category: "Trends & Analysis"
 image: "/images/blog/detection-speed-2026/header.jpg"
 tags: ["SOC Strategy", "Detection Engineering", "Cybersecurity Trends", "Incident Response", "Threat Hunting"]
 readTime: 8
