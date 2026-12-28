@@ -1,3 +1,4 @@
+import { SiteCopyright } from "@/components/site-copyright"
 import Link from "next/link"
 import Image from "next/image"
 import { Github, Linkedin } from "lucide-react"
@@ -53,7 +54,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-4 flex items-center justify-between border-t border-zinc-300 pt-4 dark:border-white/10">
-          <div className="text-[14px] leading-5 text-zinc-600 dark:text-zinc-400">&copy; {new Date().getFullYear()} 117SecOps</div>
+          <div className="text-[14px] leading-5 text-zinc-600 dark:text-zinc-400"><SiteCopyright /></div>
           <BackToTop />
         </div>
       </div>
@@ -133,7 +134,7 @@ export default function Footer() {
 
           <div className="mt-10 border-t-0 pt-0 text-center md:border-t md:border-border md:pt-4 md:text-left">
             <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} 117SecOps
+              <SiteCopyright />
             </p>
           </div>
         </div>

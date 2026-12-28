@@ -1,5 +1,6 @@
 "use client"
 
+import { SiteCopyright } from "@/components/site-copyright"
 import { useEffect, useRef, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -73,6 +74,7 @@ function EditionFooter({ files }: { files: boolean }) {
     <div>
       <div><small>{files ? "117 SECOPS / CORRESPONDENCE" : "117 SecOps Studio"}</small>
         <p>{files ? "Tip line · Contact Samson" : "Let’s talk security."}</p>
+        <div className="mt-3 text-xs"><SiteCopyright /></div>
       </div>
       {!files && <span className="ink-wave"><Seven pose="waving" label="Seven waving goodbye" height={124} mobileHeight={98}/></span>}
       <Channels/>
