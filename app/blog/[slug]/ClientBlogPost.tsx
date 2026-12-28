@@ -167,7 +167,7 @@ export function ClientBlogPost({ postData, allPosts }: ClientBlogPostProps) {
               <img
                 src={postData.image}
                 alt={postData.imageAlt || postData.title}
-                className="w-full h-auto max-h-[500px] object-cover rounded-2xl shadow-xl"
+                className="block w-full h-auto object-contain rounded-2xl shadow-xl"
               />
             </div>
           </div>

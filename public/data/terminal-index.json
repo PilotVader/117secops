@@ -68,12 +68,12 @@
       {
         "name": "threats-incidents",
         "label": "Threats & Incidents",
-        "count": 9
+        "count": 11
       },
       {
         "name": "foundations",
         "label": "Foundations",
-        "count": 4
+        "count": 5
       },
       {
         "name": "trends-analysis",
@@ -100,7 +100,7 @@
   "counts": {
     "projects": 62,
     "projectCards": 28,
-    "blog": 21,
+    "blog": 24,
     "certifications": 4,
     "videos": 0
   },
@@ -1619,6 +1619,67 @@
     }
   ],
   "blog": [
+    {
+      "slug": "ikea-yotpo-third-party-review-data-breach-phishing-risk",
+      "title": "The Review Widget Was Not the Shop, but It Still Held Useful Customer Data",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
+      "date": "2026-12-28",
+      "year": "2026",
+      "readTime": 5,
+      "excerpt": "IKEA Australia says Yotpo's systems were breached while IKEA's own systems were not affected. The case shows why third-party review and order-linked data can still create a tailored phishing risk for customers.",
+      "tags": [
+        "IKEA",
+        "Yotpo",
+        "third-party risk",
+        "data breach",
+        "phishing awareness",
+        "customer data",
+        "supply-chain security",
+        "cyber security basics"
+      ],
+      "route": "/blog/ikea-yotpo-third-party-review-data-breach-phishing-risk/"
+    },
+    {
+      "slug": "passkeys-phishing-resistance-less-to-steal",
+      "title": "Why a Passkey Gives a Phishing Page Less to Steal",
+      "category": "Foundations",
+      "folder": "foundations",
+      "date": "2026-12-28",
+      "year": "2026",
+      "readTime": 5,
+      "excerpt": "Passwords and one-time codes can be copied or relayed. A correctly implemented passkey uses a device-held cryptographic proof tied to the real service, so a fake page has much less useful material to collect.",
+      "tags": [
+        "passkeys",
+        "phishing",
+        "FIDO2",
+        "MFA",
+        "account security",
+        "cyber security basics",
+        "authentication"
+      ],
+      "route": "/blog/passkeys-phishing-resistance-less-to-steal/"
+    },
+    {
+      "slug": "vodafone-limited-breach-communications-services-not-affected",
+      "title": "A Breach Does Not Need to Take the Network Down to Hurt Customers",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
+      "date": "2026-12-28",
+      "year": "2026",
+      "readTime": 5,
+      "excerpt": "Vodafone says limited customer information was accessed while communications services continued operating. That distinction is a useful lesson in how data breaches can happen without a visible outage.",
+      "tags": [
+        "Vodafone",
+        "data breach",
+        "cyber security basics",
+        "customer data",
+        "incident response",
+        "phishing awareness",
+        "blue team"
+      ],
+      "route": "/blog/vodafone-limited-breach-communications-services-not-affected/"
+    },
     {
       "slug": "cisco-secure-email-gateway-email-filter-foothold",
       "title": "When the Email Filter Becomes the Foothold",

@@ -1,5 +1,6 @@
 "use client"
 
+import { SiteCopyright } from "@/components/site-copyright"
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -439,7 +440,6 @@ export function SocWorkspaceShell() {
   const menuRef = useRef<HTMLButtonElement>(null)
   const closeDrawer = useCallback(() => setDrawer(false), [])
   const closeJump = useCallback(() => setJump(false), [])
-  const year = new Date().getFullYear()
 
   useEffect(() => { setDrawer(false); setJump(false) }, [pathname])
   useDrawerFocus(drawer, closeDrawer, drawerRef, menuRef)
@@ -466,7 +466,7 @@ export function SocWorkspaceShell() {
         <div className="sws-rail-foot">
           <Channels />
           <div className="sws-rail-meta">
-            <span>&copy; {year} 117SecOps</span>
+            <span><SiteCopyright /></span>
             <button type="button" className="sws-top" onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })} aria-label="Back to top"><ArrowUp size={13} aria-hidden="true" /> top</button>
           </div>
         </div>
@@ -536,7 +536,7 @@ export function SocWorkspaceShell() {
               <Channels onNavigate={closeDrawer} />
               <div className="sws-drawer-foot">
                 <span className="sws-theme-row">Theme <ModeToggle /></span>
-                <span>&copy; {year} 117SecOps</span>
+                <span><SiteCopyright /></span>
               </div>
             </motion.div>
           </motion.div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { SiteCopyright } from "@/components/site-copyright"
 import { motion, useReducedMotion } from "framer-motion"
 import { Prompt, TerminalProfile } from "./terminal-document"
 import { X } from "lucide-react"
@@ -180,6 +181,7 @@ function Desktop({children}:{children:ReactNode}) {
       <button title="Launch terminal" aria-label="Launch terminal" onClick={()=>show("shell")}><Icon name="shell"/></button>
       {tasks.map(id=><button key={id} title={app(id)[1]} aria-pressed={active===id} onClick={()=>active===id?hide(id):id==="shell"?show(id):launch(id)}>
         <Icon name={app(id)[2]}/><span>{id==="shell"?"zsh ~ kali":app(id)[1]}</span></button>)}
+      <small className="ml-auto shrink-0 whitespace-nowrap px-1"><SiteCopyright /></small>
       <time>{time} UTC</time>
     </div>
   </div>
