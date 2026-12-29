@@ -68,12 +68,12 @@
       {
         "name": "threats-incidents",
         "label": "Threats & Incidents",
-        "count": 11
+        "count": 13
       },
       {
         "name": "foundations",
         "label": "Foundations",
-        "count": 5
+        "count": 7
       },
       {
         "name": "trends-analysis",
@@ -88,7 +88,7 @@
       {
         "name": "resources",
         "label": "Resources",
-        "count": 1
+        "count": 2
       },
       {
         "name": "tools-technology",
@@ -100,7 +100,7 @@
   "counts": {
     "projects": 62,
     "projectCards": 28,
-    "blog": 24,
+    "blog": 29,
     "certifications": 4,
     "videos": 0
   },
@@ -1619,6 +1619,112 @@
     }
   ],
   "blog": [
+    {
+      "slug": "holiday-scams-qr-support-deepfakes",
+      "title": "Holiday Scams Borrow QR Codes, Fake Support Numbers and Deepfakes",
+      "category": "Resources",
+      "folder": "resources",
+      "date": "2026-12-29",
+      "year": "2026",
+      "readTime": 4,
+      "excerpt": "Google’s December 2026 advisory describes several scam patterns worth recognising during the holidays, from fake QR codes and support numbers to AI-assisted grooming.",
+      "tags": [
+        "holiday scams",
+        "QR codes",
+        "fake support",
+        "deepfakes",
+        "romance scams",
+        "investment scams",
+        "online safety",
+        "beginners"
+      ],
+      "route": "/blog/holiday-scams-qr-support-deepfakes/"
+    },
+    {
+      "slug": "mfa-is-not-one-thing",
+      "title": "MFA Is Not One Thing: A Beginner's Guide to Phishing-Resistant Login Protection",
+      "category": "Foundations",
+      "folder": "foundations",
+      "date": "2026-12-29",
+      "year": "2026",
+      "readTime": 4,
+      "excerpt": "Multi-factor authentication is a major improvement over passwords alone, but the method matters. Here is a plain-English route from basic MFA to phishing-resistant protection.",
+      "tags": [
+        "MFA",
+        "phishing-resistant MFA",
+        "passkeys",
+        "FIDO",
+        "WebAuthn",
+        "security keys",
+        "identity security",
+        "beginners",
+        "blue team"
+      ],
+      "route": "/blog/mfa-is-not-one-thing/"
+    },
+    {
+      "slug": "papercut-holiday-security-release",
+      "title": "PaperCut Holiday Security Release: What Internet-Facing Print Servers Should Check",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
+      "date": "2026-12-29",
+      "year": "2026",
+      "readTime": 4,
+      "excerpt": "PaperCut’s December 2026 security release gives administrators a defensive checklist for internet-facing NG and MF servers, before and after upgrading.",
+      "tags": [
+        "PaperCut",
+        "print server security",
+        "NG",
+        "MF",
+        "patching",
+        "internet-facing services",
+        "incident response",
+        "blue team"
+      ],
+      "route": "/blog/papercut-holiday-security-release/"
+    },
+    {
+      "slug": "rocket-rte-web-network-proxy",
+      "title": "When a Trusted Host Becomes a Network Proxy",
+      "category": "Threats & Incidents",
+      "folder": "threats-incidents",
+      "date": "2026-12-29",
+      "year": "2026",
+      "readTime": 5,
+      "excerpt": "CVE-2026-155261 is a useful reminder that internet-facing terminal-emulation services need both fast patching and a careful post-patch review.",
+      "tags": [
+        "Rocket RTE Web",
+        "CVE-2026-155261",
+        "CISA KEV",
+        "patching",
+        "mainframe security",
+        "terminal emulation",
+        "homelab",
+        "blue team"
+      ],
+      "route": "/blog/rocket-rte-web-network-proxy/"
+    },
+    {
+      "slug": "small-incident-response-plan",
+      "title": "The Small Incident-Response Plan Every Homelab or Small Team Should Rehearse",
+      "category": "Foundations",
+      "folder": "foundations",
+      "date": "2026-12-29",
+      "year": "2026",
+      "readTime": 4,
+      "excerpt": "A one-page incident-response plan does not need a corporate budget. It needs clear roles, contacts, decision paths, offline copies and a rehearsal that exposes gaps before a real incident.",
+      "tags": [
+        "incident response",
+        "NIST SP 800-61 Rev. 3",
+        "CSF 2.0",
+        "homelab",
+        "tabletop exercise",
+        "blue team",
+        "playbook",
+        "small teams"
+      ],
+      "route": "/blog/small-incident-response-plan/"
+    },
     {
       "slug": "ikea-yotpo-third-party-review-data-breach-phishing-risk",
       "title": "The Review Widget Was Not the Shop, but It Still Held Useful Customer Data",

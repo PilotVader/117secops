@@ -14,8 +14,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { MobileCompactCard, blogBadgeClass, formatCardDate } from "@/components/mobile-compact-card"
 import { BlogPagination } from "./BlogPagination"
 
-// Articles per page in the "Latest Articles" list (8 = 4 tidy rows in the 2-column desktop grid).
-const POSTS_PER_PAGE = 8
+// Articles per page in the "Latest Articles" list (9 fills three rows in the 2xl grid).
+const POSTS_PER_PAGE = 9
 
 export function BlogHomePage() {
   const [currentPage, setCurrentPage] = useState(1)
